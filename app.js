@@ -1,12 +1,13 @@
 (()=>{
-const bank=window.QUESTION_BANK, app=document.getElementById('app');
+const bank=Array.isArray(window.QUESTION_BANK)?window.QUESTION_BANK:[], app=document.getElementById('app');
+if(!bank.length){if(app)app.innerHTML='<section class="panel"><h2>İçerik yüklenemedi</h2><p class="muted">Soru verileri tarayıcıya ulaşmadı. Sayfayı yenileyin; sorun sürerse bağlantınızı kontrol edin.</p><button class="btn btn-primary btn-block" onclick="location.reload()">Yeniden yükle</button></section>';console.error('AeroGuard: QUESTION_BANK is missing or empty.');return;}
 const categories=[...new Set(bank.map(q=>categoryName(q.category)))];
 let state={page:'home',mode:'learn',list:bank.map(q=>q.id),index:0,selected:null,checked:false,answers:{},runAnswers:{},runTimes:{},attempts:[],attemptSaved:false,filter:'Tümü',timer:null,seconds:0,started:false,questionStartedAt:0};
 const $=s=>document.querySelector(s);
 function categoryName(s){if(s.includes('Hava Kargo'))return 'Hava Kargo ve Tedarik Güvenliği';if(s.includes('Tarayıcı Personel'))return 'Tarayıcı Personel Gereklilikleri';if(s.includes('Kontrol Noktası'))return 'Kontrol Noktası Yönetimi';return 'Tarama Uygulamaları'}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function load(){try{return JSON.parse(localStorage.getItem('hg-progress')||'{}')}catch{return {}}}
-let saved=load();state.answers=saved.answers||{};state.mistakes=saved.mistakes||{};state.attempts=saved.attempts||[];if(window.AeroGuardLocalDB)window.AeroGuardLocalDB.migrateLegacyAttempts(state.attempts);let savedSession=saved.session||null;let dailyHistory=saved.dailyHistory||[];let dayKey=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};let daily=saved.daily||{date:'',ids:[],goal:15};if(daily.date!==dayKey())daily={date:dayKey(),ids:[],goal:daily.goal||15};if(daily.goal<10)daily.goal=15;
+let saved=load();state.answers=saved.answers||{};state.mistakes=saved.mistakes||{};state.attempts=saved.attempts||[];if(window.AeroGuardLocalDB){try{window.AeroGuardLocalDB.migrateLegacyAttempts(state.attempts)}catch(error){console.error('Legacy attempt migration failed; continuing without migration.',error)}}let savedSession=saved.session||null;let dailyHistory=saved.dailyHistory||[];let dayKey=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};let daily=saved.daily||{date:'',ids:[],goal:15};if(daily.date!==dayKey())daily={date:dayKey(),ids:[],goal:daily.goal||15};if(daily.goal<10)daily.goal=15;
 function dailyProgress(){return daily.date===dayKey()?daily.ids.length:0}
 function updateDailyHistory(){if(dailyProgress()>=daily.goal&&!dailyHistory.includes(daily.date)){dailyHistory.push(daily.date);dailyHistory=dailyHistory.slice(-90)}}
 function dailyStreak(){let set=new Set(dailyHistory),d=new Date();if(!set.has(dayKey()))return 0;let n=0;while(set.has(dayKeyFor(d))){n++;d.setDate(d.getDate()-1)}return n}
