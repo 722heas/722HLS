@@ -315,3 +315,30 @@ body.light .bottom-nav{background:#fffffff5;box-shadow:0 20px 55px #17334a25}
 .daily-result-message{margin:17px 0 12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.65}
 .daily-lock-note{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:center;font-size:12px;color:var(--muted)}
 @media(max-width:380px){.daily-challenge-panel .daily-simple-intro{font-size:12px}.daily-modal-rules{font-size:11px}}
+
+/* Two-stage learning journey */
+.journey-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:25px 2px 13px}
+.journey-heading h2{font:800 19px Manrope;margin:5px 0 0}
+.journey-count{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:var(--muted);font-size:10px;font-weight:800}
+.journey-card{position:relative;overflow:hidden;margin:12px 0;padding:17px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,var(--panel),var(--panel2));box-shadow:var(--shadow)}
+.journey-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.journey-card h3{font:800 18px Manrope;margin:5px 0 0;letter-spacing:-.3px}
+.stage-kicker{font-size:9px;letter-spacing:.12em;font-weight:900;color:var(--accent)}
+.stage-state{flex:0 0 auto;padding:7px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.04em}
+.stage-state.done{background:#20b98118;color:#20b981;border:1px solid #20b98155}
+.journey-art{display:block;width:100%;height:auto;max-height:155px;object-fit:cover;border-radius:13px;margin:15px 0 12px}
+.journey-card>p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.journey-rule{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:13px 0 2px;padding:11px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.journey-rule b{font-size:12px}.journey-rule span{font-size:10px;color:var(--muted);text-align:right}
+.stage-success-note{margin-top:12px;padding:11px 12px;border-radius:11px;background:#20b98112;border:1px solid #20b98144;color:#20b981;font-size:11px;line-height:1.5;font-weight:700}
+.stage-two.is-locked{border-style:dashed}
+.stage-two.is-locked .journey-art{filter:saturate(.65)}
+.stage-two.is-locked .stage-progress-box{opacity:.78}
+.stage-progress-box{margin:14px 0;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.stage-progress-box>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stage-progress-box b{font-size:11px}.stage-progress-box strong{font:800 16px Manrope;color:var(--accent);white-space:nowrap}
+.stage-progress-track{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:11px 0 8px}
+.stage-progress-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#299eaa,#65d5d1);transition:width .25s}
+.stage-progress-box small{display:block;color:var(--muted);font-size:10px;line-height:1.5}
+.stage-two button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:380px){.journey-card{padding:14px}.journey-card h3{font-size:16px}.journey-art{max-height:130px}.journey-rule{align-items:flex-start;flex-direction:column}.journey-rule span{text-align:left}}
