@@ -281,3 +281,26 @@ body.light .bottom-nav{background:#fffffff5;box-shadow:0 20px 55px #17334a25}
 .exam-access-progress b{font:800 18px Manrope;color:var(--accent)}
 .exam-access-progress span{font-size:10px;color:var(--muted);text-align:right}
 .exam-access-progress .progress{margin:0;height:8px}
+
+/* Daily goal card refresh */
+.daily-panel{position:relative;overflow:hidden;padding:19px;border:1px solid #65d5d155;background:radial-gradient(ellipse at 92% 0%,#65d5d11b 0%,transparent 48%),linear-gradient(135deg,var(--panel),var(--panel2));box-shadow:0 12px 30px #00000012}
+.daily-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.daily-card-top h3{margin:5px 0 0;font:800 17px Manrope;letter-spacing:-.3px}
+.daily-status{flex:0 0 auto;padding:7px 9px;border-radius:999px;border:1px solid #65d5d155;background:#65d5d114;color:var(--accent);font:800 9px 'DM Sans';letter-spacing:.35px}
+.daily-status.is-complete{color:#20b981;background:#20b98118;border-color:#20b98155}
+.daily-main{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:19px 0 4px}
+.daily-score strong{display:block;font:800 clamp(34px,9vw,44px) Manrope;line-height:1;color:var(--accent);letter-spacing:-1.5px}
+.daily-score span,.daily-target-box>span{display:block;margin-top:6px;color:var(--muted);font:700 9px 'DM Sans';letter-spacing:.65px}
+.daily-target-box{min-width:118px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:right}
+.daily-target-box strong{display:block;margin-top:3px;font:800 25px Manrope;color:var(--text)}
+.daily-target-box strong small{font-size:13px;color:var(--muted);font-weight:700}
+.daily-target-box>span:last-child{margin-top:1px;font-size:10px;letter-spacing:0}
+.daily-panel .daily-track{height:10px;margin:16px 0 9px;background:var(--line)}
+.daily-panel .daily-track i{background:linear-gradient(90deg,#259eaa,#65d5d1)}
+.daily-progress-line{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font:600 11px 'DM Sans'}
+.daily-options-label{margin:18px 0 8px;color:var(--muted);font:700 10px 'DM Sans';letter-spacing:.3px}
+.daily-panel .daily-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.daily-panel .daily-option{padding:10px 4px;border-radius:11px;font-size:11px}
+.daily-panel .daily-option.active{box-shadow:inset 0 0 0 1px var(--accent);background:#65d5d122}
+.daily-panel .daily-explain{margin:13px 0 0;padding:10px 11px;border-radius:11px;background:var(--panel);color:var(--muted);font-size:11px;line-height:1.55}
+@media(max-width:380px){.daily-panel{padding:15px}.daily-card-top{align-items:flex-start;flex-direction:column}.daily-status{align-self:flex-start}.daily-target-box{min-width:105px;padding:9px}.daily-progress-line{font-size:10px}}
