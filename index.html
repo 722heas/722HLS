@@ -4,16 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#081525"><meta name="description" content="Havacılık Güvenliği interaktif sınav ve öğrenme uygulaması">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=21"><title>AeroGuard | Havacılık Güvenliği Akademisi</title>
+<link rel="stylesheet" href="styles.css?v=22"><title>AeroGuard | Havacılık Güvenliği Akademisi</title>
 </head>
 <body>
 <div class="app-shell">
 <header class="topbar">
   <a class="brand" href="#" aria-label="AeroGuard ana sayfa"><span class="brand-mark">✈</span><span><b>AEROGUARD</b><small>AVIATION SECURITY ACADEMY</small></span></a>
-  <button class="icon-btn" id="themeBtn" aria-label="Temayı değiştir">☼</button>
+  <div class="topbar-actions"><button class="icon-btn menu-toggle" id="navMenuBtn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mainNav">☰</button><button class="icon-btn" id="themeBtn" aria-label="Temayı değiştir">☼</button></div>
 </header>
 <main id="app" class="main"></main>
-<nav class="bottom-nav" aria-label="Ana gezinme">
+<nav class="bottom-nav" id="mainNav" aria-label="Ana gezinme">
 <button class="nav-item active" data-page="home"><span>⌂</span><small>Kontrol Merkezi</small></button>
 <button class="nav-item" data-page="training"><span>✈</span><small>Eğitime Başla</small></button>
 <button class="nav-item" data-page="stats"><span>▥</span><small>Performans</small></button>
@@ -22,5 +22,5 @@
 <button class="nav-item" data-page="admin"><span>⚙</span><small>Yönetim</small></button>
 </nav>
 </div>
-<script src="questions.js?v=21"></script><script src="local-db.js?v=21"></script><script src="app.js?v=21"></script>
+<script src="questions.js?v=22"></script><script src="local-db.js?v=22"></script><script src="app.js?v=22"></script>
 </body></html>
