@@ -152,7 +152,9 @@
     return { users: db.users.length, attempts: db.attempts.length };
   }
 
-  ensureDefaultUser();
+  // Storage restrictions or a full browser quota must not prevent the training UI from starting.
+  try { ensureDefaultUser(); }
+  catch (error) { console.error('AeroGuard local profile initialization failed; continuing with in-memory data.', error); }
   global.AeroGuardLocalDB = Object.freeze({
     version: VERSION, currentUser, listUsers, createUser, updateUser, deleteUser,
     setActiveUser, addAttempt, listAttempts, migrateLegacyAttempts,
