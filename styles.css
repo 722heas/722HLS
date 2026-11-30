@@ -342,3 +342,8 @@ body.light .bottom-nav{background:#fffffff5;box-shadow:0 20px 55px #17334a25}
 .stage-progress-box small{display:block;color:var(--muted);font-size:10px;line-height:1.5}
 .stage-two button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:380px){.journey-card{padding:14px}.journey-card h3{font-size:16px}.journey-art{max-height:130px}.journey-rule{align-items:flex-start;flex-direction:column}.journey-rule span{text-align:left}}
+
+/* Emphasize the daily question-count choice */
+.stage-one .daily-options-label{margin:18px 0 10px;color:var(--text);font:800 14px Manrope;letter-spacing:0}
+.stage-one .daily-options{margin-bottom:14px}
+.stage-one .journey-rule{margin:15px 0 0}
