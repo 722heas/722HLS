@@ -347,3 +347,12 @@ body.light .bottom-nav{background:#fffffff5;box-shadow:0 20px 55px #17334a25}
 .stage-one .daily-options-label{margin:18px 0 10px;color:var(--text);font:800 14px Manrope;letter-spacing:0}
 .stage-one .daily-options{margin-bottom:14px}
 .stage-one .journey-rule{margin:15px 0 0}
+
+
+/* Compact, refined home welcome card */
+.home-welcome{padding:19px 20px 12px;border-radius:20px;box-shadow:0 12px 30px #02071238}
+.home-welcome h1{font-size:clamp(23px,6.2vw,30px);line-height:1.13;margin:9px 0 8px;letter-spacing:-.5px}
+.home-welcome p{max-width:440px;font-size:12px;line-height:1.5;margin:0}
+.home-flight{height:30px;margin-top:10px;gap:8px}
+.home-flight>span:nth-child(2){font-size:18px}
+.home-flight small{font-size:7px;letter-spacing:1.1px}
