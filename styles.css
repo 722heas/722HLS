@@ -273,3 +273,11 @@ body.light .review-flashcard{background:linear-gradient(145deg,#fff,#eaf6f5)}
 body.light .bottom-nav{background:#fffffff5;box-shadow:0 20px 55px #17334a25}
 .app-shell{padding-bottom:24px}
 @media(min-width:600px){.app-shell{padding-bottom:30px}}
+
+
+/* Exam entry requirement notice */
+.exam-access-progress{margin:18px 0 20px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.exam-access-progress>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.exam-access-progress b{font:800 18px Manrope;color:var(--accent)}
+.exam-access-progress span{font-size:10px;color:var(--muted);text-align:right}
+.exam-access-progress .progress{margin:0;height:8px}
