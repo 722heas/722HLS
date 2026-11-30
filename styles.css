@@ -260,3 +260,16 @@ body.light .review-flashcard{background:linear-gradient(145deg,#fff,#eaf6f5)}
 
 /* Separate exam review report sections */
 .result-summary{padding:22px}.report-mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0 5px}.report-mini-grid>div{display:grid;gap:3px;text-align:center;padding:10px 5px;border-radius:11px;background:var(--panel2)}.report-mini-grid b{font:800 18px Manrope;color:var(--accent)}.report-mini-grid span{font-size:10px;color:var(--muted)}.report-section{margin:22px 0}.report-section .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.report-section .section-head h2{margin:0}.report-section .section-head p{margin:4px 0 0}.report-count{display:grid;place-items:center;min-width:32px;height:32px;border-radius:50%;background:var(--panel2);font-weight:800}.report-question{margin:10px 0}.report-question-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.report-status{font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;background:var(--panel2)}.report-status.wrong{color:#ed6a68}.report-status.blank{color:#d69b32}.report-status.marked{color:var(--accent)}.blank-answer{padding:10px;border-radius:10px;background:var(--panel2);margin:8px 0}.blank-answer small,.review-answer small{display:block;font-size:9px;color:var(--muted);margin-bottom:4px}.report-empty{padding:16px;color:var(--muted);font-size:12px}
+
+
+/* Compact navigation: one-row header controls + single-column menu */
+.topbar-actions{display:flex;align-items:center;gap:9px}
+.menu-toggle{font-size:19px;font-weight:700;cursor:pointer}
+.bottom-nav{position:fixed;top:calc(64px + env(safe-area-inset-top));bottom:auto;left:auto;right:max(14px,calc((100vw - 760px)/2 + 14px));transform:none;width:min(290px,calc(100vw - 28px));height:auto;max-height:calc(100dvh - 88px);overflow-y:auto;display:none;grid-template-columns:1fr;gap:5px;padding:9px;background:#0b1a2bf7;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 55px #02091499;backdrop-filter:blur(22px);z-index:30}
+.bottom-nav.open{display:grid}
+.bottom-nav .nav-item{min-height:48px;display:flex;flex-direction:row;justify-content:flex-start;gap:13px;padding:0 14px;text-align:left}
+.bottom-nav .nav-item span{width:24px;flex:0 0 24px;font-size:20px;text-align:center}
+.bottom-nav .nav-item small{font-size:12px;letter-spacing:0;white-space:normal}
+body.light .bottom-nav{background:#fffffff5;box-shadow:0 20px 55px #17334a25}
+.app-shell{padding-bottom:24px}
+@media(min-width:600px){.app-shell{padding-bottom:30px}}
