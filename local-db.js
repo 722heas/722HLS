@@ -93,7 +93,7 @@
       total: Number(record.total) || 0, answered: Number(record.answered) || 0,
       correct: Number(record.correct) || 0, wrong: Number(record.wrong) || 0,
       blank: Number(record.blank) || 0, score: Number(record.score) || 0,
-      seconds: Number(record.seconds) || 0, createdAt: now()
+      seconds: Number(record.seconds) || 0, marked: Number(record.marked) || 0, questionDetails: Array.isArray(record.questionDetails) ? record.questionDetails : [], createdAt: now()
     };
     db.attempts.push(entry);
     write();
