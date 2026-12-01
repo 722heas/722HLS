@@ -455,3 +455,13 @@ body.light .exam-select-menu{box-shadow:0 14px 30px #20384420}
 body.light .exam-duration-modern{background:#54bda515;border-color:#54bda52b}
 body.light .exam-setup-note-modern{background:#edf2f5}
 @media(max-width:380px){.exam-setup-hero{min-height:116px;padding:14px}.exam-setup-hero-copy>b{font-size:15px}.exam-setup-illustration{width:92px;height:84px}.exam-setup-modern{padding:15px}}
+
+
+/* Subtle quotation treatment for active learning questions */
+.question-card{position:relative;margin:17px 0 16px;padding:20px 19px 18px;border:1px solid color-mix(in srgb,var(--accent) 15%,var(--line));border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 6%,var(--panel)),var(--panel));box-shadow:0 7px 20px #02071212}
+.question-card .question{position:relative;z-index:1;margin:0;padding:5px 7px;font:800 clamp(19px,4.8vw,22px)/1.52 Manrope;letter-spacing:-.35px;color:var(--text)}
+.question-quote{position:absolute;color:var(--accent);opacity:.34;font:800 43px/1 Georgia,serif;pointer-events:none}
+.question-quote-open{top:5px;left:10px}
+.question-quote-close{right:11px;bottom:-7px}
+body.light .question-card{background:linear-gradient(135deg,#eaf5f3,#f5f8fa);border-color:#d7e9e6;box-shadow:0 7px 18px #243b4b0d}
+@media(max-width:380px){.question-card{padding:17px 14px 16px}.question-card .question{font-size:18px;line-height:1.5}.question-quote{font-size:38px}}
