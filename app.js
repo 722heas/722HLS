@@ -215,8 +215,18 @@ function stats(){
  $('#exportExcel').onclick=exportExamExcel;$('#exportPdf').onclick=exportExamPdf;
 }
 const navMenu=$('#mainNav'),navMenuBtn=$('#navMenuBtn');function closeNavMenu(){navMenu.classList.remove('open');navMenuBtn.setAttribute('aria-expanded','false');navMenuBtn.setAttribute('aria-label','Menüyü aç');navMenuBtn.textContent='☰'}document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();closeNavMenu();go('home')});navMenuBtn.onclick=()=>{let open=!navMenu.classList.contains('open');navMenu.classList.toggle('open',open);navMenuBtn.setAttribute('aria-expanded',String(open));navMenuBtn.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');navMenuBtn.textContent=open?'✕':'☰'};document.addEventListener('click',e=>{if(navMenu.classList.contains('open')&&!navMenu.contains(e.target)&&!navMenuBtn.contains(e.target))closeNavMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNavMenu()});document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>{let destination=b.dataset.page;closeNavMenu();if(state.page==='practice'&&state.started&&state.mode==='exam'&&destination!=='practice'){showExitConfirm(destination);return}go(destination)});
-$('#themeBtn').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('hg-theme',document.body.classList.contains('light')?'light':'dark')};
+const themeBtn=$('#themeBtn');
+function updateThemeButton(){
+ const isLight=document.body.classList.contains('light');
+ themeBtn.innerHTML=isLight
+  ? '<svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>'
+  : '<svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56m11.02 11.02 1.56 1.56M2 12h2.2m15.6 0H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>';
+ themeBtn.setAttribute('aria-label',isLight?'Koyu temaya geç':'Açık temaya geç');
+ themeBtn.title=isLight?'Koyu tema':'Açık tema';
+}
+themeBtn.onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('hg-theme',document.body.classList.contains('light')?'light':'dark');updateThemeButton()};
 if(localStorage.getItem('hg-theme')==='light')document.body.classList.add('light');
+updateThemeButton();
 window.addEventListener('pagehide',()=>{try{persist()}catch(error){console.warn('Oturum kaydı tamamlanamadı',error)}});
 if('serviceWorker'in navigator)window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});registration.update().catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sessionStorage.getItem('ag-sw-reloaded')){sessionStorage.setItem('ag-sw-reloaded','1');window.location.reload()}})}catch(error){console.warn('Uygulama güncellemesi kontrol edilemedi',error)}});
 
