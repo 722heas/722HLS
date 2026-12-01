@@ -1018,3 +1018,13 @@ body.light .notice b{color:#344b5e}
 @media(max-width:520px){
   body.light .topbar .brand small{font-size:10px;letter-spacing:0;line-height:1.25;color:#36566e}
 }
+
+
+/* Modern sun / moon theme switch */
+#themeBtn{display:grid;place-items:center;position:relative;overflow:hidden}
+#themeBtn .theme-icon{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
+#themeBtn:hover .theme-icon{transform:rotate(18deg) scale(1.08)}
+#themeBtn:active .theme-icon{transform:scale(.88)}
+body.light #themeBtn{color:#254d67;background:linear-gradient(145deg,#fff,#edf4f8);border-color:#b9cbd7;box-shadow:0 3px 10px #17334a12}
+body:not(.light) #themeBtn{color:#f3c96e;background:linear-gradient(145deg,#142b40,#0d1c2d);border-color:#38516a}
+@media(prefers-reduced-motion:reduce){#themeBtn .theme-icon{transition:none}}
