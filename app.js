@@ -88,15 +88,13 @@ function adminPanel(){
 function badgeDefinitions(){let answered=doneCount(),attempts=state.attempts||[],avg=attempts.length?attempts.reduce((a,x)=>a+(x.score||0),0)/attempts.length:0,topics=topicMapData(),mastered=topics.filter(g=>g.attempts>=5&&g.rate>=80).length;return [{icon:'✈',name:'İlk Adım',desc:'İlk 5 sorunu cevapla',ok:answered>=5},{icon:'◈',name:'25 Soru',desc:'25 farklı soruyu cevapla',ok:answered>=25},{icon:'◆',name:'100 Soru',desc:'100 farklı soruyu cevapla',ok:answered>=100},{icon:'★',name:'250 Soru',desc:'250 farklı soruyu cevapla',ok:answered>=250},{icon:'◷',name:'Sınav Disiplini',desc:'5 sınavı tamamla',ok:attempts.length>=5},{icon:'🏅',name:'Sınav Ustası',desc:'En az 5 sınavda 90/100 ortalama',ok:attempts.length>=5&&avg>=90},{icon:'◎',name:'Konu Kaşifi',desc:'En az 3 konuda güçlü seviyeye ulaş',ok:mastered>=3},{icon:'🎯',name:'Sınava Hazır',desc:'Öğrenme Modu’nda 25 doğru cevap ver',ok:(Number(state.stage2CorrectCount)||0)>=25}]}
 function earnedBadges(){return badgeDefinitions().filter(b=>b.ok)}
 function home(){app.innerHTML=`
-<section class="welcome-flightdeck">
+<section class="welcome-flightdeck welcome-flightdeck-minimal">
  <div class="welcome-flightdeck-glow" aria-hidden="true"></div>
- <div class="welcome-flightdeck-head"><span class="welcome-brand"><b>✦</b> AEROGUARD <i>/</i> HG-722</span><span class="welcome-live"><i></i> EĞİTİM PORTALI AKTİF</span></div>
  <div class="welcome-flightdeck-body">
   <div class="welcome-flightdeck-copy">
-   <span class="welcome-eyebrow">HAVACILIK GÜVENLİĞİ AKADEMİSİ</span>
+   <span class="welcome-eyebrow">AEROGUARD <i>/</i> HG-722</span>
    <h1>Güvenlik,<br><em>bilgiyle başlar.</em></h1>
-   <p>Bilgini geliştir, prosedürlere hâkim ol ve havacılık güvenliğinde fark yarat.</p>
-   <button class="welcome-start" id="begin">Öğrenmeye başla <span>↗</span></button>
+   <p>Havacılık güvenliğinde bilgini geliştir, fark yarat.</p>
   </div>
   <div class="welcome-visual" aria-hidden="true">
    <div class="welcome-visual-ring ring-a"></div><div class="welcome-visual-ring ring-b"></div>
@@ -108,10 +106,8 @@ function home(){app.innerHTML=`
     <g class="welcome-plane-float" transform="translate(8 5)"><path d="m20 49 76-20 19-17 9 2-9 22 67 23 4 9-75-8-26 35-8-2 12-38-65 2z" fill="url(#welcomePlane)" stroke="#b6f1e8" stroke-width="1.2" stroke-linejoin="round"/></g>
     <circle cx="188" cy="43" r="4" fill="#a3eddf" class="welcome-orbit-dot"/><path d="M188 27v-9m0 50v-9m-16-16h-9m50 0h-9" stroke="#8de5d8" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
    </svg>
-   <span class="welcome-visual-label">KNOWLEDGE <i>•</i> PROCEDURE <i>•</i> SECURITY</span>
   </div>
  </div>
- <div class="welcome-flightdeck-foot"><span><b>01</b> ÖĞREN</span><span><b>02</b> PEKİŞTİR</span><span><b>03</b> YETKİNLEŞ</span><span class="welcome-flightdeck-code">AVIATION SECURITY / 722</span></div>
 </section>
 <div class="status-strip"><span><i></i> PORTAL DURUMU <b>AKTİF</b></span><span>MODÜL <b>HG • 722</b></span><span>İÇERİK <b>${bank.length} SORU</b></span></div>
 <div class="section-head"><div><div class="eyebrow">MISSION BRIEFING</div><h2>Eğitim modunu seç</h2></div><small>01 / 02</small></div>
@@ -120,7 +116,7 @@ function home(){app.innerHTML=`
 <div class="stats-grid"><div class="stat"><strong>${bank.length}</strong><span>TOPLAM SORU</span></div><div class="stat"><strong>${doneCount()}</strong><span>CEVAPLANAN</span></div><div class="stat"><strong>${doneCount()?Math.round(correctCount()/doneCount()*100):0}%</strong><span>BAŞARI ORANI</span></div></div>
 <div class="notice">ⓘ <p><b>Eğitim erişimi</b> Soru kataloğu ve toplu soru listesi ziyaretçi arayüzünde gösterilmez. Sorular yalnızca aktif eğitim veya sınav oturumunda görüntülenir.</p></div>
 <footer class="app-footer">AEROGUARD / HG-722 <span>AVIATION SECURITY ACADEMY</span></footer>`;
-$('#begin').onclick=()=>go('training');$('#learnCard').onclick=()=>start('learn');$('#examCard').onclick=()=>start('exam')}
+$('#learnCard').onclick=()=>start('learn');$('#examCard').onclick=()=>start('exam')}
 function examSetup(){
  const options=[{count:15,minutes:20},{count:25,minutes:30},{count:35,minutes:40},{count:50,minutes:60}];
  const selected=options.some(x=>x.count===Number(state.examConfig?.count))?Number(state.examConfig.count):15;
