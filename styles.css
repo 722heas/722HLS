@@ -841,3 +841,17 @@ body.light .welcome-flightdeck{--wf-text:#f3fbff;--wf-muted:#c5dce3;background:r
 
 /* Keep the complete learning-centre illustration visible on tablet and desktop */
 .journey-art{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:15px 0 12px;border-radius:13px}
+
+
+/* Minimal home welcome card: no CTA, compact identity and illustration */
+.welcome-flightdeck-minimal{padding:8px 19px;margin-bottom:13px;border-radius:19px;box-shadow:0 10px 26px #02091426}
+.welcome-flightdeck-minimal .welcome-flightdeck-body{padding:10px 0;min-height:154px;gap:10px}
+.welcome-flightdeck-minimal .welcome-eyebrow{margin-bottom:9px;color:#9fc8d0;font-size:8px;letter-spacing:1.45px}
+.welcome-flightdeck-minimal .welcome-eyebrow i{font-style:normal;color:#70dfce;margin:0 3px}
+.welcome-flightdeck-minimal h1{font-size:clamp(27px,6.3vw,35px);letter-spacing:-1.1px}
+.welcome-flightdeck-minimal .welcome-flightdeck-copy p{max-width:270px;margin:9px 0 0;font-size:11px;line-height:1.5}
+.welcome-flightdeck-minimal .welcome-visual{flex-basis:39%;max-width:190px;min-width:112px}
+.welcome-flightdeck-minimal .welcome-visual svg{max-height:155px}
+.welcome-flightdeck-minimal .welcome-visual-label{display:none}
+@media(max-width:430px){.welcome-flightdeck-minimal{padding:7px 14px;border-radius:17px}.welcome-flightdeck-minimal .welcome-flightdeck-body{min-height:132px;padding:8px 0;gap:0}.welcome-flightdeck-minimal h1{font-size:clamp(25px,7vw,31px)}.welcome-flightdeck-minimal .welcome-flightdeck-copy p{max-width:190px;font-size:10px}.welcome-flightdeck-minimal .welcome-visual{flex-basis:36%;min-width:98px;margin-right:-4px}.welcome-flightdeck-minimal .welcome-visual svg{max-height:135px}.welcome-flightdeck-minimal .welcome-visual-ring{width:108px;height:108px}.welcome-flightdeck-minimal .welcome-visual-ring.ring-b{width:130px;height:130px}}
+@media(max-width:350px){.welcome-flightdeck-minimal .welcome-visual{flex-basis:31%;min-width:82px}.welcome-flightdeck-minimal h1{font-size:24px}.welcome-flightdeck-minimal .welcome-flightdeck-copy p{font-size:9px}}
