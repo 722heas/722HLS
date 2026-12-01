@@ -881,3 +881,140 @@ body.light .welcome-flightdeck{--wf-text:#f3fbff;--wf-muted:#c5dce3;background:r
 @media(max-width:360px){
   .topbar .brand small{font-size:9px}
 }
+
+
+/* Light theme contrast and form clarity refinement */
+body.light{
+  --bg:#edf2f6;
+  --panel:#ffffff;
+  --panel2:#f3f7fa;
+  --line:#c8d5df;
+  --text:#142b40;
+  --muted:#536b80;
+  --accent:#087f83;
+  --accent2:#2c9999;
+  --gold:#946315;
+  --shadow:0 14px 34px #17334a14;
+  color-scheme:light;
+}
+body.light .topbar{
+  background:#f8fbfdf5;
+  border-bottom-color:#b9cbd7;
+  box-shadow:0 7px 22px #17334a12;
+}
+body.light .brand{color:#102a40}
+body.light .brand b{color:#102a40;text-shadow:none;font-weight:900;letter-spacing:2.3px}
+body.light .topbar .brand small{color:#36566e;text-shadow:none;font-weight:750;letter-spacing:.1px;opacity:1}
+body.light .brand-mark{color:#f4bd55;border-color:#27627c;background:linear-gradient(145deg,#1c5475,#12334e)}
+body.light .icon-btn{background:#fff;color:#17344b;border-color:#b9cbd7}
+body.light .eyebrow,.light .q-number{color:#087f83}
+body.light .muted,
+body.light .topic-sub,
+body.light .section-head small,
+body.light .stat span,
+body.light .list-row small,
+body.light .attempt-row small,
+body.light .badge-item small,
+body.light .profile-top small,
+body.light .profile-metrics small,
+body.light .level-caption,
+body.light .topic-map-metrics,
+body.light .topic-map-foot,
+body.light .empty,
+body.light .result-label{color:#536b80}
+body.light .panel,
+body.light .stat,
+body.light .home-tip,
+body.light .resume-panel,
+body.light .daily-panel,
+body.light .badges-panel,
+body.light .profile-card,
+body.light .repeat-panel,
+body.light .topic-map-card{
+  background:linear-gradient(145deg,#fff,#f4f8fb);
+  border-color:#c8d5df;
+  box-shadow:0 8px 22px #17334a0c;
+  color:#142b40;
+}
+body.light .home-tip p,
+body.light .resume-panel p,
+body.light .daily-panel p,
+body.light .profile-card>p{color:#536b80}
+body.light .mode-card,
+body.light .launch-card,
+body.light .training-banner{
+  background:linear-gradient(145deg,#fff,#f1f6f9);
+  border-color:#c4d2dd;
+  color:#142b40;
+}
+body.light .mode-card>small,
+body.light .launch-card p,
+body.light .training-banner small{color:#536b80}
+body.light .mode-card>b,
+body.light .launch-card b,
+body.light .training-banner b{color:#142b40}
+body.light .mode-card>strong,
+body.light .launch-card small{color:#087f83}
+body.light .status-strip{background:#fff;border-color:#c8d5df;color:#536b80}
+body.light .status-strip b{color:#142b40}
+body.light .field,
+body.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.light textarea,
+body.light select,
+body.light .ag-code-input,
+body.light .exam-select-trigger,
+body.light .marked-tools>select{
+  color:#142b40;
+  background:#fff;
+  border-color:#b8c9d5;
+}
+body.light input::placeholder,
+body.light textarea::placeholder,
+body.light .field::placeholder,
+body.light .marked-search-wrap input::placeholder{color:#71869a;opacity:1}
+body.light input:focus,
+body.light textarea:focus,
+body.light select:focus,
+body.light .field:focus,
+body.light .ag-code-input:focus{
+  outline:none;
+  border-color:#087f83;
+  box-shadow:0 0 0 3px #087f831c;
+}
+body.light .choice{background:#fff;border-color:#c4d2dd;color:#142b40}
+body.light .choice .letter{background:#e8f0f4;color:#36566e}
+body.light .choice.selected{background:#e6f5f3;border-color:#168e91}
+body.light .tag,
+body.light .daily-option,
+body.light .badge-item,
+body.light .profile-metrics>div{
+  background:#f3f7fa;
+  border-color:#c8d5df;
+  color:#405b70;
+}
+body.light .tag.active,
+body.light .daily-option.active{background:#e2f3f1;border-color:#168e91;color:#086f73}
+body.light .exam-select-menu{background:#fff;border-color:#c8d5df}
+body.light .exam-select-option{color:#142b40}
+body.light .exam-select-option:hover,
+body.light .exam-select-option:focus-visible{background:#edf4f7}
+body.light .exam-select-option small,
+body.light .exam-select-trigger small{color:#536b80}
+body.light .exam-select-trigger b{color:#142b40}
+body.light .bottom-nav{background:#ffffffF5;border-top-color:#c8d5df}
+body.light .nav-item{color:#526b80}
+body.light .nav-item.active{color:#087f83;background:#e8f4f3}
+body.light .app-footer{color:#536b80;border-top-color:#c8d5df}
+body.light .result-ring:before{background:#fff}
+body.light .daily-track,
+body.light .level-track,
+body.light .progress,
+body.light .q-progress{background:#dce6ed}
+body.light .review-answer.wrong-answer{color:#a52f43;background:#fff0f2;border-color:#e7b8c0}
+body.light .review-answer.correct-answer{color:#08745e;background:#e9f7f1;border-color:#a9d9c8}
+body.light .notice{background:#fff8e9;border-color:#e7d5aa;color:#805b17}
+body.light .notice p{color:#536b80}
+body.light .notice b{color:#344b5e}
+@media(max-width:520px){
+  body.light .topbar .brand small{font-size:10px;letter-spacing:0;line-height:1.25;color:#36566e}
+}
