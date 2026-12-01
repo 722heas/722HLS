@@ -88,25 +88,30 @@ function adminPanel(){
 function badgeDefinitions(){let answered=doneCount(),attempts=state.attempts||[],avg=attempts.length?attempts.reduce((a,x)=>a+(x.score||0),0)/attempts.length:0,topics=topicMapData(),mastered=topics.filter(g=>g.attempts>=5&&g.rate>=80).length;return [{icon:'✈',name:'İlk Adım',desc:'İlk 5 sorunu cevapla',ok:answered>=5},{icon:'◈',name:'25 Soru',desc:'25 farklı soruyu cevapla',ok:answered>=25},{icon:'◆',name:'100 Soru',desc:'100 farklı soruyu cevapla',ok:answered>=100},{icon:'★',name:'250 Soru',desc:'250 farklı soruyu cevapla',ok:answered>=250},{icon:'◷',name:'Sınav Disiplini',desc:'5 sınavı tamamla',ok:attempts.length>=5},{icon:'🏅',name:'Sınav Ustası',desc:'En az 5 sınavda 90/100 ortalama',ok:attempts.length>=5&&avg>=90},{icon:'◎',name:'Konu Kaşifi',desc:'En az 3 konuda güçlü seviyeye ulaş',ok:mastered>=3},{icon:'🎯',name:'Sınava Hazır',desc:'Öğrenme Modu’nda 25 doğru cevap ver',ok:(Number(state.stage2CorrectCount)||0)>=25}]}
 function earnedBadges(){return badgeDefinitions().filter(b=>b.ok)}
 function home(){app.innerHTML=`
-<section class="aviation-hero command-hero">
- <div class="command-hero-top">
-  <span class="command-brand"><span class="command-brand-mark" aria-hidden="true">✦</span> AEROGUARD <i>/</i> HG-722</span>
-  <span class="command-live"><i></i> SİSTEM AKTİF</span>
- </div>
- <div class="command-hero-main">
-  <div class="command-hero-copy">
-   <div class="hero-kicker">HAVACILIK GÜVENLİĞİ AKADEMİSİ</div>
-   <h1>Bilgi. Dikkat.<br><em>Güvenlik.</em></h1>
-   <p>Havacılık güvenliğinde yetkinliğini geliştir.</p>
-   <button class="command-cta" id="begin">Eğitime başla <b aria-hidden="true">↗</b></button>
+<section class="welcome-flightdeck">
+ <div class="welcome-flightdeck-glow" aria-hidden="true"></div>
+ <div class="welcome-flightdeck-head"><span class="welcome-brand"><b>✦</b> AEROGUARD <i>/</i> HG-722</span><span class="welcome-live"><i></i> EĞİTİM PORTALI AKTİF</span></div>
+ <div class="welcome-flightdeck-body">
+  <div class="welcome-flightdeck-copy">
+   <span class="welcome-eyebrow">HAVACILIK GÜVENLİĞİ AKADEMİSİ</span>
+   <h1>Güvenlik,<br><em>bilgiyle başlar.</em></h1>
+   <p>Bilgini geliştir, prosedürlere hâkim ol ve havacılık güvenliğinde fark yarat.</p>
+   <button class="welcome-start" id="begin">Öğrenmeye başla <span>↗</span></button>
   </div>
-  <div class="command-hero-symbol" aria-hidden="true">
-   <div class="command-symbol-ring"></div>
-   <svg viewBox="0 0 112 112" role="presentation"><path d="M56 10 88 22v25c0 23-13 41-32 54C37 88 24 70 24 47V22L56 10Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m39 55 11 11 24-26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <span>AVIATION<br>SECURITY</span>
+  <div class="welcome-visual" aria-hidden="true">
+   <div class="welcome-visual-ring ring-a"></div><div class="welcome-visual-ring ring-b"></div>
+   <div class="welcome-visual-grid"></div>
+   <svg viewBox="0 0 230 205" role="presentation">
+    <defs><linearGradient id="welcomeShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a1f0df"/><stop offset="1" stop-color="#3c9fbd"/></linearGradient><linearGradient id="welcomePlane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4ffff"/><stop offset="1" stop-color="#80d9d0"/></linearGradient></defs>
+    <path d="M20 160h190" stroke="#78d9d2" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="4 7"/>
+    <g class="welcome-shield-float"><path d="M115 25 177 48v43c0 42-24 68-62 88-38-20-62-46-62-88V48z" fill="#0b2639" stroke="#75d9ce" stroke-width="2"/><path d="M115 38 165 56v35c0 34-19 56-50 73-31-17-50-39-50-73V56z" fill="url(#welcomeShield)" fill-opacity=".16" stroke="#9de8dc" stroke-opacity=".55"/><path d="m85 99 20 20 42-46" fill="none" stroke="url(#welcomePlane)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="welcome-plane-float" transform="translate(8 5)"><path d="m20 49 76-20 19-17 9 2-9 22 67 23 4 9-75-8-26 35-8-2 12-38-65 2z" fill="url(#welcomePlane)" stroke="#b6f1e8" stroke-width="1.2" stroke-linejoin="round"/></g>
+    <circle cx="188" cy="43" r="4" fill="#a3eddf" class="welcome-orbit-dot"/><path d="M188 27v-9m0 50v-9m-16-16h-9m50 0h-9" stroke="#8de5d8" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
+   </svg>
+   <span class="welcome-visual-label">KNOWLEDGE <i>•</i> PROCEDURE <i>•</i> SECURITY</span>
   </div>
  </div>
- <div class="command-hero-foot"><span>01 KNOWLEDGE</span><span>02 PROCEDURE</span><span>03 SECURITY</span></div>
+ <div class="welcome-flightdeck-foot"><span><b>01</b> ÖĞREN</span><span><b>02</b> PEKİŞTİR</span><span><b>03</b> YETKİNLEŞ</span><span class="welcome-flightdeck-code">AVIATION SECURITY / 722</span></div>
 </section>
 <div class="status-strip"><span><i></i> PORTAL DURUMU <b>AKTİF</b></span><span>MODÜL <b>HG • 722</b></span><span>İÇERİK <b>${bank.length} SORU</b></span></div>
 <div class="section-head"><div><div class="eyebrow">MISSION BRIEFING</div><h2>Eğitim modunu seç</h2></div><small>01 / 02</small></div>
