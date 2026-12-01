@@ -697,3 +697,39 @@ body.light .pending-intro,body.light .pending-home-card{background:linear-gradie
 @keyframes learningFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 body.light .learning-launch-card{color:#f2fbff;background:radial-gradient(ellipse at 82% 48%,#1b6871 0%,transparent 42%),linear-gradient(128deg,#15364a,#17485a 58%,#12374b);border-color:#64cfc54d;box-shadow:0 14px 30px #163a4b20}
 @media(max-width:390px){.learning-launch-card{grid-template-columns:minmax(0,1fr) 112px;min-height:213px;padding:18px 13px;gap:3px}.learning-launch-copy h2{font-size:27px}.learning-launch-copy p{font-size:10px}.learning-launch-art svg{width:120px}.learning-art-caption{font-size:6px;right:-3px}.learning-launch-action{margin-top:13px}}
+
+
+/* Compact Aviation Command welcome card — theme-aware */
+.command-hero{--command-bg:#0b1d2d;--command-bg2:#12364a;--command-text:#f4f9fc;--command-muted:#b5c8d3;--command-accent:#65d6c4;--command-border:#65d6c43b;position:relative;display:block;min-height:0;margin:0 0 14px;padding:17px 19px 0;overflow:hidden;border:1px solid var(--command-border);border-radius:20px;background:linear-gradient(118deg,var(--command-bg),var(--command-bg2));color:var(--command-text);box-shadow:0 12px 30px #02091438}
+.command-hero:before{content:"";position:absolute;width:210px;height:210px;right:-100px;top:-125px;border:1px solid #79e5d52a;border-radius:50%;box-shadow:0 0 0 22px #79e5d50a,0 0 0 44px #79e5d507;pointer-events:none}
+.command-hero-top,.command-brand,.command-live{display:flex;align-items:center}
+.command-hero-top{justify-content:space-between;gap:10px}
+.command-brand{gap:7px;color:#c1d5df;font:800 9px Manrope;letter-spacing:1.15px}
+.command-brand i{font-style:normal;color:#6f9aab}
+.command-brand-mark{display:grid;place-items:center;width:23px;height:23px;border:1px solid #72dfd04a;border-radius:8px;background:#65d6c416;color:var(--command-accent);font-size:12px}
+.command-live{gap:6px;padding:5px 8px;border:1px solid #65d6c42e;border-radius:30px;background:#65d6c411;color:#8fe4d6;font:800 7px Manrope;letter-spacing:.65px;white-space:nowrap}
+.command-live i{width:6px;height:6px;border-radius:50%;background:#65d6a2;box-shadow:0 0 0 3px #65d6a21c}
+.command-hero-main{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 17px}
+.command-hero-copy{position:relative;z-index:1;min-width:0}
+.command-hero .hero-kicker{margin:0 0 9px;color:var(--command-muted);font-size:8px;letter-spacing:1.25px}
+.command-hero h1{margin:0;color:var(--command-text);font:850 clamp(27px,7vw,36px)/1.04 Manrope;letter-spacing:-1.2px}
+.command-hero h1 em{color:var(--command-accent);font-style:normal}
+.command-hero p{margin:8px 0 13px;color:var(--command-muted);font:500 11px/1.5 'DM Sans',sans-serif}
+.command-cta{display:inline-flex;align-items:center;gap:13px;min-height:37px;padding:9px 12px;border:0;border-radius:10px;background:var(--command-accent);color:#082b35;font:800 10px Manrope;cursor:pointer;box-shadow:0 5px 15px #65d6c425;transition:transform .18s ease,filter .18s ease}
+.command-cta:active{transform:scale(.97);filter:brightness(.96)}
+.command-cta b{font-size:14px}
+.command-hero-symbol{position:relative;display:flex;flex:0 0 112px;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--command-accent)}
+.command-symbol-ring{position:absolute;width:94px;height:94px;border:1px solid #76dfd02b;border-radius:50%;box-shadow:0 0 0 10px #76dfd009,0 0 0 21px #76dfd006}
+.command-hero-symbol svg{position:relative;width:79px;height:79px;filter:drop-shadow(0 5px 12px #0002)}
+.command-hero-symbol>span{position:relative;color:#a4c7cd;font:800 6px/1.5 Manrope;letter-spacing:1.3px;text-align:center}
+.command-hero-foot{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #ffffff19;color:#9bb7c3;font:800 7px Manrope;letter-spacing:.9px}
+body.light .command-hero{--command-bg:#f0f6f8;--command-bg2:#e5f0f3;--command-text:#142e40;--command-muted:#526b7b;--command-accent:#087f79;--command-border:#c9dfe1;background:linear-gradient(118deg,var(--command-bg),var(--command-bg2));box-shadow:0 10px 26px #24445712}
+body.light .command-hero:before{border-color:#087f7920;box-shadow:0 0 0 22px #087f7908,0 0 0 44px #087f7905}
+body.light .command-brand{color:#456273}
+body.light .command-brand-mark{border-color:#087f7933;background:#087f7910}
+body.light .command-live{border-color:#087f792b;background:#087f790b;color:#087f79}
+body.light .command-hero-foot{border-top-color:#183e5018;color:#607b88}
+body.light .command-hero-symbol>span{color:#557783}
+body.light .command-symbol-ring{border-color:#087f7928;box-shadow:0 0 0 10px #087f7908,0 0 0 21px #087f7905}
+@media(max-width:390px){.command-hero{padding:14px 14px 0;border-radius:17px}.command-hero-main{padding:14px 0 15px;gap:4px}.command-hero-symbol{flex-basis:84px}.command-hero-symbol svg{width:65px;height:65px}.command-symbol-ring{width:76px;height:76px}.command-hero h1{font-size:clamp(25px,7.3vw,31px)}.command-hero p{max-width:215px;font-size:10px}.command-hero-foot{font-size:6px;letter-spacing:.65px}.command-brand{font-size:8px}.command-live{font-size:6px;padding:5px 6px}}
+@media(max-width:330px){.command-hero-symbol{flex-basis:70px}.command-hero-symbol svg{width:56px;height:56px}.command-symbol-ring{width:66px;height:66px}.command-hero h1{font-size:24px}}
