@@ -27,11 +27,31 @@ function reviewCardList(){return Object.values(state.reviewCards||{}).sort((a,b)
 function dueReviewCards(){let now=Date.now();return reviewCardList().filter(card=>(card.dueAt||0)<=now)}
 function doneCount(){return Object.keys(state.answers).length}
 function correctCount(){return Object.values(state.answers).filter(a=>a.correct).length}
-function go(page){if(page==='examSetup'&&!hasExamAccess()){showExamAccessNotice();return}if(page==='review'){state.reviewIndex=0;state.reviewTotal=dueReviewCards().length;state.reviewFlipped=false}state.page=page;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
+let adminUnlocked=false;
+const ADMIN_PASSWORD_SALT='LbvKMGJl8vKoUcKR4ya4pA';
+const ADMIN_PASSWORD_HASH='S-ReEngcTuPrl_hRFAzoRvpkex7gtvfv5SrJzqTMJaY';
+async function verifyAdminPassword(value){
+ try{
+  const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
+  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:decode(ADMIN_PASSWORD_SALT),iterations:310000},material,256);
+  const actual=Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('');
+  const expected=Array.from(decode(ADMIN_PASSWORD_HASH),b=>b.toString(16).padStart(2,'0')).join('');
+  return actual===expected;
+ }catch(error){console.error('Yönetici şifre doğrulaması yapılamadı.',error);return false}
+}
+function showAdminLogin(){
+ app.innerHTML=`<section class="panel admin-login-panel"><div class="admin-login-symbol">⌑</div><div class="eyebrow">HGSS / KORUMALI ALAN</div><h1 class="page-title">Yönetici doğrulaması</h1><p class="muted">Yönetim paneline devam etmek için geçici erişim şifresini gir.</p><form id="adminLoginForm" class="admin-login-form"><label for="adminPasswordInput">Yönetici şifresi</label><input id="adminPasswordInput" type="password" autocomplete="current-password" required maxlength="128" placeholder="Şifreni gir"><p id="adminLoginError" class="admin-login-error" role="alert" aria-live="polite"></p><button class="btn btn-primary btn-block" id="adminLoginSubmit" type="submit">Yönetim paneline gir</button><button class="btn btn-secondary btn-block" id="adminLoginCancel" type="button">Geri dön</button></form><p class="admin-login-note">Bu, sunucu tabanlı kimlik doğrulaması olmayan geçici bir kilittir.</p></section>`;
+ const form=$('#adminLoginForm'),input=$('#adminPasswordInput'),submit=$('#adminLoginSubmit'),error=$('#adminLoginError');
+ form.onsubmit=async e=>{e.preventDefault();if(submit.disabled)return;submit.disabled=true;submit.textContent='Kontrol ediliyor…';error.textContent='';const valid=await verifyAdminPassword(input.value);if(valid){adminUnlocked=true;state.page='admin';document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page==='admin'));render()}else{error.textContent='Şifre hatalı. Lütfen tekrar dene.';input.value='';input.focus();submit.disabled=false;submit.textContent='Yönetim paneline gir'}};
+ $('#adminLoginCancel').onclick=()=>go('home');
+ input.focus();
+}
+function go(page){if(page==='examSetup'&&!hasExamAccess()){showExamAccessNotice();return}if(state.page==='admin'&&page!=='admin')adminUnlocked=false;if(page==='admin'&&!adminUnlocked){showAdminLogin();return}if(page==='review'){state.reviewIndex=0;state.reviewTotal=dueReviewCards().length;state.reviewFlipped=false}state.page=page;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
 function start(mode,ids=bank.map(q=>q.id),config={}){state.optionSeed=Math.floor(Math.random()*2147483646)+1;state.mode=mode;state.list=[...ids];if(mode==='learn'){for(let i=state.list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.list[i],state.list[j]]=[state.list[j],state.list[i]]}}state.index=0;state.selected=null;state.checked=false;state.runAnswers={};state.seconds=0;state.started=true;go('practice')}
 function current(){return bank.find(q=>q.id===state.list[state.index])}
 function displayOptions(q){let items=q.options.slice(),h=2166136261;for(const ch of String(state.optionSeed||1)+':'+String(q.id)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}let seed=h>>>0;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};for(let i=items.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items.map((o,i)=>({...o,label:String.fromCharCode(65+i)}))}
-function render(){if(state.page==='home')home();else if(state.page==='training')training();else if(state.page==='examSetup')examSetup();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='pendingExams')pendingExamsPage();else if(state.page==='map')learningMap();else if(state.page==='badges')badgesPage();else if(state.page==='admin')adminPanel();else stats()}
+function render(){if(state.page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.page==='home')home();else if(state.page==='training')training();else if(state.page==='examSetup')examSetup();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='pendingExams')pendingExamsPage();else if(state.page==='map')learningMap();else if(state.page==='badges')badgesPage();else if(state.page==='admin')adminPanel();else stats()}
 
 function pendingExamsPage(){
  const items=(state.pendingExams||[]).slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
