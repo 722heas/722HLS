@@ -135,7 +135,7 @@
     catch (_) { throw new Error('Yedek dosyası okunamadı.'); }
     if (!payload || payload.format !== 'aeroguard-local-backup' || !payload.database ||
         !Array.isArray(payload.database.users) || !Array.isArray(payload.database.attempts)) {
-      throw new Error('Bu dosya geçerli bir AeroGuard yerel yedeği değil.');
+      throw new Error('Bu dosya geçerli bir HGSS yerel yedeği değil.');
     }
     const users = payload.database.users;
     if (!users.length || !users.every(user => user.id && user.name && ['student','instructor','admin'].includes(user.role))) {
