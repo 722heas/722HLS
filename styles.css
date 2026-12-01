@@ -651,3 +651,27 @@ body.light .question-workspace .explanation{color:#334b5b}
  .question-workspace .q-actions .btn{padding:9px 5px;font-size:10px}
  .exam-navigator-grid{gap:5px}
 }
+
+/* Pending exam continuation queue */
+.pending-intro,.pending-home-card{display:flex;align-items:center;gap:13px;margin:16px 0;padding:16px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:17px;background:linear-gradient(130deg,color-mix(in srgb,var(--accent) 12%,var(--panel)),var(--panel))}
+.pending-intro-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:13px;background:color-mix(in srgb,var(--accent) 17%,var(--panel));color:var(--accent);font-size:23px}
+.pending-intro>div:last-child,.pending-home-card>div{display:grid;gap:5px;min-width:0}
+.pending-intro b,.pending-home-card b{font:800 14px Manrope;color:var(--text)}
+.pending-intro span{font-size:11px;line-height:1.55;color:var(--muted)}
+.pending-exam-card{margin:13px 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 9px 25px #02071215}
+.pending-card-top,.pending-card-title,.pending-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pending-card-top{color:var(--accent);font:800 9px Manrope;letter-spacing:.7px}.pending-card-top b{color:var(--muted);font:600 9px 'DM Sans',sans-serif}
+.pending-card-title{margin:12px 0}.pending-card-title h2{margin:0;font:800 18px Manrope;color:var(--text)}
+.pending-status{padding:6px 8px;border-radius:7px;background:#e5b64f18;color:#d7a63c;font:850 8px Manrope;letter-spacing:.5px}
+.pending-card-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.pending-card-stats>div{display:grid;gap:4px;padding:10px 8px;border-radius:11px;background:var(--panel2);min-width:0}
+.pending-card-stats b{font:800 16px Manrope;color:var(--text);font-variant-numeric:tabular-nums}
+.pending-card-stats small{font:750 8px Manrope;color:var(--muted);letter-spacing:.5px}
+.pending-progress{height:7px;overflow:hidden;border-radius:20px;background:var(--line)}.pending-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#279eaa,#69d6c6)}
+.pending-card-foot{margin-top:13px;color:var(--muted);font-size:10px}.pending-card-foot .btn{min-height:39px;padding:9px 12px;font-size:10px}
+.pending-guidance{margin:17px 0;padding:14px 15px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:var(--panel2)}
+.pending-guidance b{font:800 12px Manrope;color:var(--text)}.pending-guidance p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.65}
+.pending-empty{text-align:center;padding:25px 18px}.pending-empty>div{width:48px;height:48px;margin:0 auto 12px;display:grid;place-items:center;border-radius:15px;background:#36c58b18;color:#36c58b;font-size:23px}.pending-empty h2{margin:0 0 7px;font:800 17px Manrope}.pending-empty p{font-size:11px;line-height:1.6}
+.pending-home-card{display:grid;align-items:stretch;margin:13px 0}.pending-home-card .btn{min-height:40px}
+body.light .pending-intro,body.light .pending-home-card{background:linear-gradient(130deg,#eaf5f3,#fff);border-color:#d4e9e5}
+@media(max-width:390px){.pending-card-top{align-items:flex-start;flex-direction:column;gap:4px}.pending-card-stats{gap:5px}.pending-card-stats>div{padding:9px 6px}.pending-card-stats b{font-size:14px}.pending-card-foot{align-items:flex-start;flex-direction:column}.pending-card-foot .btn{width:100%}}
