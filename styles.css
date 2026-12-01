@@ -837,3 +837,7 @@ body.light .welcome-flightdeck{--wf-text:#f3fbff;--wf-muted:#c5dce3;background:r
 @media(max-width:430px){.welcome-flightdeck{padding:14px 14px 0;border-radius:19px}.welcome-flightdeck-body{padding:19px 0 15px;gap:0}.welcome-flightdeck h1{font-size:clamp(27px,7.5vw,34px)}.welcome-flightdeck-copy p{max-width:215px;font-size:10px}.welcome-visual{flex-basis:37%;min-width:105px;margin-right:-6px}.welcome-visual svg{max-height:160px}.welcome-visual-ring{width:115px;height:115px}.welcome-visual-ring.ring-b{width:140px;height:140px}.welcome-visual-label{font-size:4px}.welcome-flightdeck-foot{font-size:6px;letter-spacing:.45px}.welcome-flightdeck-code{font-size:5px}.welcome-brand{font-size:8px}.welcome-live{font-size:6px;padding:5px 6px}}
 @media(max-width:350px){.welcome-visual{flex-basis:32%;min-width:88px}.welcome-visual svg{max-height:140px}.welcome-flightdeck h1{font-size:26px}.welcome-flightdeck-copy p{font-size:9px}.welcome-flightdeck-foot span:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){.welcome-flightdeck,.welcome-live i,.welcome-visual-ring.ring-b,.welcome-shield-float,.welcome-plane-float,.welcome-orbit-dot{animation:none!important}.welcome-start{transition:none!important}}
+
+
+/* Keep the complete learning-centre illustration visible on tablet and desktop */
+.journey-art{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:15px 0 12px;border-radius:13px}
