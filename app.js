@@ -225,15 +225,13 @@ function showExamAccessNotice(){let done=Math.min(25,Number(state.stage2CorrectC
 function start(mode,ids=bank.map(q=>q.id),options={}){if(mode==='exam'&&!hasExamAccess()){showExamAccessNotice();return}if(mode==='exam'&&state.pendingExams?.length){go('pendingExams');return}if(state.timer)clearInterval(state.timer);let shuffled=[...ids];for(let i=shuffled.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}if(mode==='exam'&&options.count)shuffled=shuffled.slice(0,options.count);state.mode=mode;state.list=shuffled;state.index=0;state.selected=null;state.checked=false;state.runAnswers={};state.runTimes={};state.attemptSaved=false;state.dailyRun=false;state.markedQuestions={};state.examDurationSec=(options.minutes||state.examConfig?.minutes||30)*60;state.examRemaining=state.examDurationSec;state.seconds=15;state.questionStartedAt=Date.now();state.started=true;state.activeExamId=mode==='exam'?'exam-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8):null;if(mode==='exam'){state.pendingExams.push({id:state.activeExamId,createdAt:Date.now(),list:[...state.list],index:0,runAnswers:{},runTimes:{},markedQuestions:{},examDurationSec:state.examDurationSec,examRemaining:state.examRemaining,lastSavedAt:Date.now(),config:{...state.examConfig}})}go('practice');persist()}
 function home(){
  const correct=Math.min(25,Number(state.stage2CorrectCount)||0),unlocked=hasExamAccess();
- app.innerHTML=`<section class="welcome-flightdeck">
+ app.innerHTML=`<section class="welcome-flightdeck welcome-flightdeck-minimal">
  <div class="welcome-flightdeck-glow" aria-hidden="true"></div>
- <div class="welcome-flightdeck-head"><span class="welcome-brand"><b>✦</b> AEROGUARD <i>/</i> HG-722</span><span class="welcome-live"><i></i> EĞİTİM PORTALI AKTİF</span></div>
  <div class="welcome-flightdeck-body">
   <div class="welcome-flightdeck-copy">
-   <span class="welcome-eyebrow">HAVACILIK GÜVENLİĞİ AKADEMİSİ</span>
+   <span class="welcome-eyebrow">AEROGUARD <i>/</i> HG-722</span>
    <h1>Güvenlik,<br><em>bilgiyle başlar.</em></h1>
-   <p>Bilgini geliştir, prosedürlere hâkim ol ve havacılık güvenliğinde fark yarat.</p>
-   <button class="welcome-start" id="begin">Öğrenmeye başla <span>↗</span></button>
+   <p>Havacılık güvenliğinde bilgini geliştir, fark yarat.</p>
   </div>
   <div class="welcome-visual" aria-hidden="true">
    <div class="welcome-visual-ring ring-a"></div><div class="welcome-visual-ring ring-b"></div><div class="welcome-visual-grid"></div>
@@ -242,12 +240,10 @@ function home(){
     <ellipse cx="112" cy="178" rx="57" ry="8" fill="#061827" opacity=".4" filter="url(#wfShadow)"/>
     <g class="welcome-shield-float"><path d="M112 30 165 49v43c0 40-22 66-53 83-31-17-53-43-53-83V49z" fill="#0b2a40" stroke="#77e1d2" stroke-width="2.5"/><path d="M112 43 153 58v34c0 31-16 52-41 67-25-15-41-36-41-67V58z" fill="url(#wfShield)" opacity=".2"/><path d="m85 91 18 18 37-40" fill="none" stroke="#91f1df" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
     <g class="welcome-plane-float" transform="translate(125 19) rotate(12)"><path d="m0 0 8 3 29 27 27 7 5 6-34-1-14 28-6-2 5-29L0 9z" fill="#e9fbff" stroke="#8bded5" stroke-width="1.4" stroke-linejoin="round"/></g>
-    <circle class="welcome-orbit-dot" cx="34" cy="67" r="4" fill="#8cebdc"/><path d="M180 132v16m-8-8h16" stroke="#8cebdc" stroke-width="2" stroke-linecap="round"/>
+    <circle class="welcome-orbit-dot" cx="34" cy="67" r="4" fill="#8cebdc"/>
    </svg>
-   <span class="welcome-visual-label">KNOWLEDGE • PROCEDURE • SECURITY</span>
   </div>
  </div>
- <div class="welcome-flightdeck-foot"><span><b>01</b> ÖĞREN</span><span><b>02</b> PEKİŞTİR</span><span><b>03</b> YETKİNLEŞ</span><span class="welcome-flightdeck-code">AVIATION SECURITY / 722</span></div>
 </section>
  <section class="journey-card stage-two is-open"><div class="journey-card-head"><div><span class="stage-kicker">ÖĞRENME MERKEZİ</span><h3>Konuları keşfet ve çalış</h3></div><span class="stage-state active">AÇIK</span></div><img class="journey-art" src="./learning-stage-illustration.svg" alt="Dijital havacılık güvenliği eğitim ekranı illüstrasyonu"><p>Herhangi bir günlük hedef veya ön koşul olmadan eğitime başlayabilirsin. Öğrenme Modu’nda verdiğin her doğru cevap sınav giriş ilerlemene eklenir.</p><div class="stage-progress-box"><div><b>Sınava giriş ilerlemen</b><strong>${correct} / 25 doğru</strong></div><div class="stage-progress-track"><i style="width:${correct/25*100}%"></i></div><small>${unlocked?'Sınava giriş hakkını kazandın!':'Sınava girmek için Öğrenme Modu’nda '+(25-correct)+' doğru cevap daha vermelisin.'}</small></div><button class="btn btn-primary btn-block" id="stageTwoButton">Öğrenmeye başla ↗</button></section>
  <section class="exam-command-card ${unlocked?'is-ready':'is-locked'}">
