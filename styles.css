@@ -480,3 +480,20 @@ body.light .learning-progress-head{background:linear-gradient(135deg,#eaf5f3,#f7
 .explanation>b{display:block;margin-bottom:7px;color:var(--accent);font:800 13px Manrope;letter-spacing:.1px}
 .explanation{line-height:1.7}
 @media(max-width:380px){.learning-progress-head{padding:12px}.learning-progress-label>strong{font-size:19px}.learning-progress-track{height:9px}}
+
+
+/* Compact exam controls and a clear end-of-exam prompt */
+.exam-top-actions{display:flex;align-items:stretch;gap:10px;margin:13px 0 11px}
+.exam-top-actions .exam-clock{flex:0 0 42%;width:auto;min-width:0;min-height:58px;margin:0;padding:8px 10px;gap:9px;border-radius:13px}
+.exam-top-actions .exam-clock span{font-size:9px;line-height:1.35;letter-spacing:.7px;text-align:left}
+.exam-top-actions .exam-clock strong{font-size:22px;white-space:nowrap}
+.exam-finish-button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:58px;padding:10px 12px;border:1px solid #77e5d5;background:linear-gradient(115deg,#25b99f,#48c9bd 55%,#55aee2);color:#062333;font-weight:900;font-size:13px;letter-spacing:.1px;box-shadow:0 8px 20px #29bba044}
+.exam-finish-button span{font-size:17px}
+.exam-finish-button:active{transform:translateY(1px)}
+.exam-question-tools{display:flex;justify-content:flex-start;margin:0 0 8px}
+.exam-question-tools .btn{min-height:34px;padding:7px 11px;font-size:10px}
+.exam-finish-prompt{display:grid;gap:5px;margin:15px 0 10px;padding:13px 14px;border:1px solid #27b99b70;border-radius:13px;background:linear-gradient(110deg,#25b99f18,#55b9df12)}
+.exam-finish-prompt>b{font:800 13px Manrope;color:var(--accent)}
+.exam-finish-prompt>span{font-size:11px;line-height:1.55;color:var(--text)}
+.exam-finish-prompt strong{color:var(--accent)}
+@media(max-width:360px){.exam-top-actions{gap:7px}.exam-top-actions .exam-clock{flex-basis:40%;padding:7px}.exam-top-actions .exam-clock strong{font-size:20px}.exam-finish-button{padding:9px 8px;font-size:12px}}
