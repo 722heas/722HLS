@@ -88,7 +88,26 @@ function adminPanel(){
 function badgeDefinitions(){let answered=doneCount(),attempts=state.attempts||[],avg=attempts.length?attempts.reduce((a,x)=>a+(x.score||0),0)/attempts.length:0,topics=topicMapData(),mastered=topics.filter(g=>g.attempts>=5&&g.rate>=80).length;return [{icon:'✈',name:'İlk Adım',desc:'İlk 5 sorunu cevapla',ok:answered>=5},{icon:'◈',name:'25 Soru',desc:'25 farklı soruyu cevapla',ok:answered>=25},{icon:'◆',name:'100 Soru',desc:'100 farklı soruyu cevapla',ok:answered>=100},{icon:'★',name:'250 Soru',desc:'250 farklı soruyu cevapla',ok:answered>=250},{icon:'◷',name:'Sınav Disiplini',desc:'5 sınavı tamamla',ok:attempts.length>=5},{icon:'🏅',name:'Sınav Ustası',desc:'En az 5 sınavda 90/100 ortalama',ok:attempts.length>=5&&avg>=90},{icon:'◎',name:'Konu Kaşifi',desc:'En az 3 konuda güçlü seviyeye ulaş',ok:mastered>=3},{icon:'🎯',name:'Sınava Hazır',desc:'Öğrenme Modu’nda 25 doğru cevap ver',ok:(Number(state.stage2CorrectCount)||0)>=25}]}
 function earnedBadges(){return badgeDefinitions().filter(b=>b.ok)}
 function home(){app.innerHTML=`
-<section class="aviation-hero"><div class="hero-copy"><div class="eyebrow">● AEROGUARD / TRAINING OPERATIONS</div><div class="hero-kicker">HAVACILIK GÜVENLİĞİ AKADEMİSİ</div><h1>Güvenlikte<br><em>standartları</em><br>sen belirle.</h1><p>Bilgini ölç, prosedürlere hâkimiyetini geliştir ve havacılık güvenliği eğitiminde bir sonraki seviyeye geç.</p><button class="btn btn-primary" id="begin">EĞİTİME BAŞLA ↗</button></div><div class="hero-visual"><div class="radar"></div><div class="radar inner"></div><div class="plane-mark">✈</div><div class="runway-mark">━━━━ ━━━━</div><small>SECURITY<br>OPERATIONS</small></div><div class="hero-foot"><span>01 KNOWLEDGE</span><span>02 PROCEDURE</span><span>03 SECURITY</span></div></section>
+<section class="aviation-hero command-hero">
+ <div class="command-hero-top">
+  <span class="command-brand"><span class="command-brand-mark" aria-hidden="true">✦</span> AEROGUARD <i>/</i> HG-722</span>
+  <span class="command-live"><i></i> SİSTEM AKTİF</span>
+ </div>
+ <div class="command-hero-main">
+  <div class="command-hero-copy">
+   <div class="hero-kicker">HAVACILIK GÜVENLİĞİ AKADEMİSİ</div>
+   <h1>Bilgi. Dikkat.<br><em>Güvenlik.</em></h1>
+   <p>Havacılık güvenliğinde yetkinliğini geliştir.</p>
+   <button class="command-cta" id="begin">Eğitime başla <b aria-hidden="true">↗</b></button>
+  </div>
+  <div class="command-hero-symbol" aria-hidden="true">
+   <div class="command-symbol-ring"></div>
+   <svg viewBox="0 0 112 112" role="presentation"><path d="M56 10 88 22v25c0 23-13 41-32 54C37 88 24 70 24 47V22L56 10Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m39 55 11 11 24-26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <span>AVIATION<br>SECURITY</span>
+  </div>
+ </div>
+ <div class="command-hero-foot"><span>01 KNOWLEDGE</span><span>02 PROCEDURE</span><span>03 SECURITY</span></div>
+</section>
 <div class="status-strip"><span><i></i> PORTAL DURUMU <b>AKTİF</b></span><span>MODÜL <b>HG • 722</b></span><span>İÇERİK <b>${bank.length} SORU</b></span></div>
 <div class="section-head"><div><div class="eyebrow">MISSION BRIEFING</div><h2>Eğitim modunu seç</h2></div><small>01 / 02</small></div>
 <div class="mode-grid"><button class="mode-card learn" id="learnCard"><span>◎</span><small>TRAINING MODE</small><b>Öğrenme Modu</b><p>Soruları çöz. Her yanıtın ardından doğru cevabı ve kaynak açıklamasını incele.</p><strong>EĞİTİME GİR ↗</strong></button><button class="mode-card exam" id="examCard"><span>◷</span><small>ASSESSMENT MODE</small><b>Sınav Modu</b><p>Sınav simülasyonunu tamamla. Performans raporunu oturum sonunda gör.</p><strong>SINAVI BAŞLAT ↗</strong></button></div>
