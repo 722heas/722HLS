@@ -356,3 +356,19 @@ body.light .bottom-nav{background:#fffffff5;box-shadow:0 20px 55px #17334a25}
 .home-flight{height:30px;margin-top:10px;gap:8px}
 .home-flight>span:nth-child(2){font-size:18px}
 .home-flight small{font-size:7px;letter-spacing:1.1px}
+
+/* Dedicated exam-centre card */
+.exam-center-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:178px;margin:18px 0;padding:20px 18px;overflow:hidden;border:1px solid rgba(91,190,199,.28);border-radius:22px;background:linear-gradient(115deg,#10263b 0%,#15364a 58%,#174454 100%);box-shadow:0 14px 34px rgba(3,13,25,.18);color:#f4fbff}
+.exam-center-card:before{content:"";position:absolute;width:180px;height:180px;right:30px;top:-100px;border-radius:50%;background:rgba(89,204,197,.12);filter:blur(2px)}
+.exam-center-copy{position:relative;z-index:1;flex:1;min-width:0}
+.exam-center-kicker{font-size:9px;font-weight:800;letter-spacing:1.7px;color:#7bd7d0}
+.exam-center-copy h3{margin:8px 0 6px;font-size:21px;letter-spacing:-.4px;color:#fff}
+.exam-center-copy p{max-width:310px;margin:0 0 14px;font-size:12px;line-height:1.55;color:rgba(235,247,250,.76)}
+.exam-center-button{display:inline-flex;align-items:center;gap:18px;border:0;border-radius:11px;padding:11px 15px;background:linear-gradient(100deg,#5bd0c0,#58aee4);color:#092033;font-size:12px;font-weight:850;cursor:pointer;box-shadow:0 7px 18px rgba(55,181,185,.2)}
+.exam-center-button span{font-size:16px}
+.exam-center-button:disabled{background:rgba(214,230,237,.12);color:#c1d2d9;box-shadow:none;cursor:not-allowed}
+.exam-center-card.is-locked{border-color:rgba(151,174,190,.2);background:linear-gradient(115deg,#172638,#203447 65%,#263b4d)}
+.exam-center-card.is-locked .exam-center-kicker{color:#b1c5d0}
+.exam-center-art{position:relative;z-index:1;flex:0 0 42%;max-width:220px;min-width:118px}
+.exam-center-art svg{display:block;width:100%;height:auto;max-height:166px}
+@media(max-width:430px){.exam-center-card{min-height:160px;padding:17px 14px;gap:2px}.exam-center-copy h3{font-size:19px}.exam-center-copy p{font-size:11px;max-width:225px}.exam-center-art{flex-basis:36%;min-width:105px;margin-right:-7px}.exam-center-art svg{max-height:140px}.exam-center-button{padding:10px 12px;gap:10px;font-size:11px}}
