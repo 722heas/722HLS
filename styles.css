@@ -855,3 +855,29 @@ body.light .welcome-flightdeck{--wf-text:#f3fbff;--wf-muted:#c5dce3;background:r
 .welcome-flightdeck-minimal .welcome-visual-label{display:none}
 @media(max-width:430px){.welcome-flightdeck-minimal{padding:7px 14px;border-radius:17px}.welcome-flightdeck-minimal .welcome-flightdeck-body{min-height:132px;padding:8px 0;gap:0}.welcome-flightdeck-minimal h1{font-size:clamp(25px,7vw,31px)}.welcome-flightdeck-minimal .welcome-flightdeck-copy p{max-width:190px;font-size:10px}.welcome-flightdeck-minimal .welcome-visual{flex-basis:36%;min-width:98px;margin-right:-4px}.welcome-flightdeck-minimal .welcome-visual svg{max-height:135px}.welcome-flightdeck-minimal .welcome-visual-ring{width:108px;height:108px}.welcome-flightdeck-minimal .welcome-visual-ring.ring-b{width:130px;height:130px}}
 @media(max-width:350px){.welcome-flightdeck-minimal .welcome-visual{flex-basis:31%;min-width:82px}.welcome-flightdeck-minimal h1{font-size:24px}.welcome-flightdeck-minimal .welcome-flightdeck-copy p{font-size:9px}}
+
+
+/* HGSS header subtitle: improve legibility on desktop and mobile */
+.topbar .brand small{
+  display:block;
+  color:#d7e8f2;
+  font-size:11px;
+  font-weight:650;
+  line-height:1.3;
+  letter-spacing:.15px;
+  margin-top:4px;
+  opacity:1;
+  text-shadow:0 1px 2px #0008;
+}
+@media(max-width:520px){
+  .topbar .brand small{
+    font-size:10px;
+    font-weight:650;
+    letter-spacing:0;
+    line-height:1.25;
+    margin-top:3px;
+  }
+}
+@media(max-width:360px){
+  .topbar .brand small{font-size:9px}
+}
