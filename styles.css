@@ -1450,7 +1450,7 @@ body.light .timeout-modal p,body.light .ag-modal p{color:#5c7082}
 /* Sınav Notları — soru/cevap listesi */
 .exam-notes-toolbar{display:grid;grid-template-columns:1fr auto;gap:7px 12px;align-items:center;margin:17px 0 10px;padding:13px 14px;border:1px solid var(--line,#34465a);border-radius:14px;background:var(--panel,#111f30)}
 .exam-notes-toolbar label{grid-column:1/-1;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.35px}
-.exam-notes-toolbar select{width:100%;min-width:0;min-height:42px;padding:8px 34px 8px 11px;border:1px solid var(--line,#34465a);border-radius:10px;background:var(--panel2,#18283b);color:var(--text);font:600 12px inherit}
+.exam-notes-toolbar select{width:100%;min-width:0;min-height:42px;padding:8px 34px 8px 11px;border:1px solid var(--line,#34465a);border-radius:10px;background:var(--panel2,#18283b);color:var(--text);font:600 12px sans-serif}
 .exam-notes-saved-toggle{min-height:42px;padding:8px 12px;border:1px solid #c8a65c66;border-radius:10px;background:#c8a65c12;color:#e6c77f;font-size:11px;font-weight:800;white-space:nowrap}
 .exam-notes-saved-toggle.active{background:#c8a65c25;border-color:#d9b66b;color:#f4d58d}
 .exam-notes-count{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 2px;color:var(--muted);font-size:11px}
