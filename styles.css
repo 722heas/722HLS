@@ -1340,3 +1340,13 @@ body.light .progress-overview-card .progress-stats-grid .stat .progress-stat-ico
 body.light .bottom-nav.open .nav-item-featured{color:#78551c;background:linear-gradient(100deg,rgba(202,157,70,.16),rgba(202,157,70,.045));border-color:rgba(169,125,45,.32)}
 body.light .bottom-nav.open .nav-item-featured span{color:#98702b;background:rgba(202,157,70,.14)}
 body.light .bottom-nav.open .nav-item-featured i{color:#fff;background:#98702b}
+
+
+/* Homepage hero adopts the Learning Center launch-card design */
+.home-learning-launch-card{min-height:252px;margin:0 0 16px;padding:22px 18px;grid-template-columns:minmax(0,1fr) minmax(125px,.78fr);cursor:default}
+.home-learning-launch-card .learning-launch-copy h2{margin-top:14px}
+.home-learning-launch-card .learning-launch-copy p{max-width:245px}
+.home-learning-launch-card .home-action-stack{margin-top:17px;gap:9px}
+.home-learning-launch-card .home-action-stack .btn{position:relative;z-index:2;width:100%;min-height:46px;font-size:12px}
+.home-learning-launch-card .learning-launch-art{align-self:center}
+@media(max-width:390px){.home-learning-launch-card{grid-template-columns:minmax(0,1fr) 112px;min-height:242px;padding:18px 13px;gap:3px}.home-learning-launch-card .learning-launch-copy h2{font-size:27px}.home-learning-launch-card .learning-launch-copy p{font-size:10px}.home-learning-launch-card .learning-launch-art svg{width:120px}.home-learning-launch-card .home-action-stack{margin-top:13px}.home-learning-launch-card .home-action-stack .btn{min-height:43px;font-size:11px}}
