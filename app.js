@@ -88,6 +88,12 @@ function adminPanel(){
 }
 function badgeDefinitions(){let answered=doneCount(),topics=topicMapData(),mastered=topics.filter(g=>g.attempts>=5&&g.rate>=80).length;return [{icon:'✈',name:'İlk Adım',desc:'İlk 5 sorunu cevapla',ok:answered>=5},{icon:'◈',name:'25 Soru',desc:'25 farklı soruyu cevapla',ok:answered>=25},{icon:'◆',name:'100 Soru',desc:'100 farklı soruyu cevapla',ok:answered>=100},{icon:'★',name:'250 Soru',desc:'250 farklı soruyu cevapla',ok:answered>=250},{icon:'◎',name:'Konu Kaşifi',desc:'En az 3 konuda güçlü seviyeye ulaş',ok:mastered>=3}]}
  function earnedBadges(){return badgeDefinitions().filter(b=>b.ok)}
+function start(mode='learn',ids=bank.map(q=>q.id)){
+ if(state.timer)clearInterval(state.timer);
+ const shuffled=[...ids];
+ for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
+ state.mode='learn';state.list=shuffled;state.index=0;state.selected=null;state.checked=false;state.runAnswers={};state.runTimes={};state.seconds=15;state.questionStartedAt=Date.now();state.started=true;state.optionSeed=Math.floor(Math.random()*2147483646)+1;state.page='practice';persist();render();
+}
 function home(){
  const done=doneCount(),correct=correctCount(),rate=done?Math.round(correct/done*100):0;
  app.innerHTML=`<section class="hero"><div class="eyebrow">HGSS / HG-722</div><h1>Güvenlik,<br><em>bilgiyle başlar.</em></h1><p>Havacılık güvenliği bilgini sorular çözerek geliştir.</p><button class="btn btn-primary btn-block" id="homeStart">Soru çözmeye başla ↗</button></section><section class="panel" style="margin-top:16px"><div class="eyebrow">GENEL İLERLEMEN</div><div class="stats-grid"><div class="stat"><strong>${bank.length}</strong><span>TOPLAM SORU</span></div><div class="stat"><strong>${done}</strong><span>CEVAPLANAN</span></div><div class="stat"><strong>${rate}%</strong><span>BAŞARI ORANI</span></div></div></section><section class="panel" style="margin-top:14px"><h3>Nasıl ilerleyeceksin?</h3><p class="muted">Soruları çöz, her yanıtın ardından açıklamaları incele. Zorlandığın sorular tekrar kartlarına eklenir.</p><button class="btn btn-secondary btn-block" id="homeTopics">Konulara göz at</button></section>`;
