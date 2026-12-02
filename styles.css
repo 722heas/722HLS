@@ -1054,16 +1054,16 @@ body:not(.light) #themeBtn{color:#f3c96e;background:linear-gradient(145deg,#142b
 .exam-info-card:after{content:"";position:absolute;z-index:-1;right:-52px;top:-74px;width:210px;height:210px;border:1px solid #8be3df18;border-radius:50%;box-shadow:0 0 0 19px #8be3df08,0 0 0 42px #8be3df06;animation:examInfoDrift 9s ease-in-out infinite;pointer-events:none}
 .exam-info-glow{position:absolute;right:34px;bottom:-38px;width:115px;height:75px;border-radius:50%;background:#55d5ce20;filter:blur(27px);animation:examInfoGlow 5s ease-in-out infinite;pointer-events:none}
 .exam-info-copy{position:relative;z-index:1;max-width:780px}
-.exam-info-heading{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:#f4cf77;font:800 14px Manrope,sans-serif;letter-spacing:.12px}
+.exam-info-heading{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:#ffe08a;font:850 15px Manrope,sans-serif;letter-spacing:.15px;text-shadow:0 1px 8px #0005}
 .exam-info-heading:before{content:"";width:5px;height:17px;border-radius:5px;background:linear-gradient(#82e4dc,#4aa8d0);box-shadow:0 0 12px #75ddd966;animation:examInfoPulse 3s ease-in-out infinite}
-.exam-info-copy p{margin:0;color:#e4edf3;font-size:12px;line-height:1.7;max-width:720px}
-.exam-info-warning{display:block;margin-top:9px;padding-left:10px;border-left:2px solid #e9bb61;color:#ffda83;font-size:12px;line-height:1.55}
+.exam-info-copy p{margin:0;color:#f4f8fc;font-size:13.5px;font-weight:550;line-height:1.8;max-width:720px;text-shadow:0 1px 2px #0004}
+.exam-info-warning{display:block;margin-top:12px;padding:8px 11px;border-left:3px solid #ffd36b;border-radius:0 8px 8px 0;background:#071a2b80;color:#ffe6a8;font-size:13px;font-weight:800;line-height:1.6;text-shadow:0 1px 2px #0005}
 body.light .exam-info-card{background:linear-gradient(115deg,#173d55 0%,#1a5965 100%);border-color:#4a9eaa55;box-shadow:0 8px 22px #17334a14}
 @keyframes examInfoSweep{to{transform:rotate(360deg)}}
 @keyframes examInfoDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-12px,9px) scale(1.06)}}
 @keyframes examInfoGlow{0%,100%{opacity:.55;transform:translateX(0)}50%{opacity:1;transform:translateX(-24px)}}
 @keyframes examInfoPulse{0%,100%{opacity:.75;filter:brightness(1)}50%{opacity:1;filter:brightness(1.35)}}
-@media(max-width:520px){.exam-info-card{padding:15px 15px}.exam-info-heading{font-size:12px;margin-bottom:6px}.exam-info-copy p,.exam-info-warning{font-size:10.5px;line-height:1.6}}
+@media(max-width:520px){.exam-info-card{padding:17px 16px}.exam-info-heading{font-size:13.5px;margin-bottom:9px}.exam-info-copy p{font-size:12.5px;line-height:1.75}.exam-info-warning{font-size:12px;line-height:1.6}.exam-info-warning{1.6}}
 @media(prefers-reduced-motion:reduce){.exam-info-card:before,.exam-info-card:after,.exam-info-glow,.exam-info-heading:before{animation:none!important}}
 
 
