@@ -1137,3 +1137,63 @@ body.light .home-hero p{color:#526b7e}
   .home-hero,.home-hero h1,.home-hero p,.home-hero .home-action-stack,.home-hero::before,.home-hero::after{animation:none!important}
   .home-hero .btn{transition:none}
 }
+
+
+/* Homepage progress card: matching the hero's restrained visual language */
+.progress-overview-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:22px 20px 18px;
+  border:1px solid #6ccfc52b;
+  border-radius:20px;
+  background:linear-gradient(118deg,#10283b 0%,#132b3e 58%,#102337 100%);
+  box-shadow:0 14px 34px #02091440;
+  animation:homeHeroEnter .65s .08s cubic-bezier(.2,.7,.2,1) both;
+}
+.progress-overview-card::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:210px;height:210px;
+  right:-135px;bottom:-150px;
+  border:1px solid #7bded31c;
+  border-radius:50%;
+  box-shadow:0 0 0 24px #7bded309,0 0 0 50px #7bded306;
+  animation:homeHeroHalo 13s ease-in-out infinite alternate-reverse;
+}
+.progress-overview-card>.eyebrow{color:#8eafc2;letter-spacing:1.6px;font-size:9px}
+.progress-overview-card .stats-grid{position:relative;z-index:1;gap:9px;margin-top:16px}
+.progress-overview-card .stat{
+  min-width:0;
+  padding:13px 9px;
+  border:1px solid #b5e5e912;
+  border-radius:13px;
+  background:#d7f5f00a;
+  text-align:center;
+}
+.progress-overview-card .stat strong{color:#f2fbff;font-size:clamp(21px,5.5vw,29px)}
+.progress-overview-card .stat span{color:#a9c1d0;font-size:9px;letter-spacing:.45px}
+.progress-overview-card .progress-explainer{
+  position:relative;z-index:1;
+  margin-top:13px;padding:12px 13px;
+  border:1px solid #79d8cf24;
+  border-radius:12px;
+  background:#061b2a55;
+}
+.progress-overview-card .progress-explainer b{color:#8ce0d7;font-size:11px}
+.progress-overview-card .progress-explainer p{margin:5px 0 0;color:#b3c4d2;line-height:1.55}
+.progress-overview-card .progress-answered{position:relative;z-index:1;margin:11px 2px 0;color:#9fb6c6}
+body.light .progress-overview-card{
+  background:linear-gradient(118deg,#e7f2f5 0%,#e4f1f2 58%,#edf3f8 100%);
+  border-color:#8bbbc333;
+  box-shadow:0 12px 30px #20354c10;
+}
+body.light .progress-overview-card>.eyebrow{color:#58788c}
+body.light .progress-overview-card .stat{background:#ffffff85;border-color:#8bbbc32b}
+body.light .progress-overview-card .stat strong{color:#172d40}
+body.light .progress-overview-card .stat span{color:#526b7e}
+body.light .progress-overview-card .progress-explainer{background:#ffffff80;border-color:#8bbbc344}
+body.light .progress-overview-card .progress-explainer b{color:#218f91}
+body.light .progress-overview-card .progress-explainer p,
+body.light .progress-overview-card .progress-answered{color:#526b7e}
