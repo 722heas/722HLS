@@ -1290,3 +1290,18 @@ body.light .review-status-pill.is-reviewed{color:#187e64;background:#e7f7f1;bord
 .progress-overview-card .progress-stats-grid .stat-success strong{color:#78e0cf}
 body.light .progress-overview-card .progress-stats-grid .stat-success strong{color:#168e83}
 @media(max-width:560px){.progress-overview-card .progress-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.progress-overview-card .progress-stats-grid .stat{min-height:78px;padding:10px 7px}.progress-overview-card .progress-stats-grid .stat span{font-size:9px}}
+
+
+/* Homepage how-to card */
+.how-to-card{position:relative;overflow:hidden;margin-top:14px;padding:20px 22px;border:1px solid #5caeb044;background:linear-gradient(135deg,#142b3b 0%,#183b49 58%,#173342 100%);box-shadow:0 10px 26px #07152220}
+.how-to-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#8bd9cf,#d9b66e);opacity:.9}
+.how-to-kicker{margin-bottom:7px;color:#8fd8d0;font-size:10px;font-weight:850;letter-spacing:1.35px}
+.how-to-card h3{margin:0 0 9px;color:#f5f8fb;font-size:17px;font-weight:800;letter-spacing:-.2px}
+.how-to-description{margin:0;color:#dce7ed;font-size:13px;line-height:1.8}
+.how-to-action-word{color:#f4d58d;font-weight:800;white-space:nowrap}
+.how-to-reminder{display:flex;align-items:flex-start;gap:9px;margin:13px 0 15px;padding:10px 12px;border:1px solid #79c9b64a;border-radius:9px;background:#8bcbb310;color:#c8eee3;font-size:12.5px;line-height:1.65}
+.how-to-reminder-mark{display:inline-flex;flex:0 0 19px;width:19px;height:19px;align-items:center;justify-content:center;border-radius:50%;background:#70c7a526;color:#9be0c4;font-size:12px;font-weight:900}
+.how-to-reminder strong{font-weight:800}
+.how-to-card #homeTopics{max-width:260px}
+body.light .how-to-card{background:linear-gradient(135deg,#17384b 0%,#1b5360 100%);border-color:#65b6b055;box-shadow:0 8px 22px #17334a18}
+@media(max-width:520px){.how-to-card{padding:18px 16px}.how-to-card h3{font-size:16px}.how-to-description{font-size:12.5px}.how-to-reminder{font-size:12px;padding:9px 10px}.how-to-card #homeTopics{max-width:none}}
