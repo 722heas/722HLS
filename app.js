@@ -162,73 +162,108 @@ function learningMap(){
  if($('#startWeakTopic'))$('#startWeakTopic').onclick=()=>start('learn',weak[0].ids);
  if($('#mapStartTraining'))$('#mapStartTraining').onclick=()=>go('training');
 }
-let adminContentTab='bank',adminSelectedId=null,adminContentSearch='';
+let adminContentTab='home',adminSelectedId=null,adminContentSearch='',adminContentView='list';
 function adminPanel(){
  const db=window.AeroGuardLocalDB;
  if(!db){app.innerHTML='<div class="panel"><h2>Yönetim verisi kullanılamıyor</h2><p class="muted">Yerel veri modülü yüklenemedi.</p></div>';return}
  const user=db.currentUser();
  if(!user||user.role!=='admin'){app.innerHTML='<div class="panel admin-denied"><div class="eyebrow">YETKİLİ ERİŞİMİ GEREKLİ</div><h1>Yönetim erişimi gerekli</h1><p class="muted">Bu ekran yalnızca Yönetici rolündeki yerel profil için gösterilir.</p><button class="btn btn-secondary" id="adminHome">Kontrol merkezine dön</button></div>';$('#adminHome').onclick=()=>go('home');return}
- const data=adminContentTab==='bank'?bank:examNotesData;
+ const isBank=adminContentTab==='bank',data=isBank?bank:examNotesData;
+ const label=isBank?'Soru Havuzu':'Sınav Notları',count=data.length;
+ const safe=esc;
+ const categoriesForData=[...new Set(data.map(x=>isBank?x.category:x.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+ const filtered=data.filter(item=>{
+  const hay=isBank?[item.question,item.category,...(item.options||[]).map(o=>o.text)].join(' '):[item.question,item.topic,item.answer,item.kind].join(' ');
+  const group=isBank?item.category:item.topic;
+  return hay.toLocaleLowerCase('tr').includes(adminContentSearch.toLocaleLowerCase('tr'))&&(!adminContentFilter||group===adminContentFilter);
+ });
  if(!data.some(x=>String(x.id)===String(adminSelectedId)))adminSelectedId=data[0]?.id??null;
- const filtered=data.filter(item=>{const hay=adminContentTab==='bank'?[item.question,item.category,...(item.options||[]).map(o=>o.text)].join(' '):[item.question,item.topic,item.answer].join(' ');return hay.toLocaleLowerCase('tr').includes(adminContentSearch.toLocaleLowerCase('tr'))});
  const selected=data.find(x=>String(x.id)===String(adminSelectedId))||filtered[0]||null;
  if(selected)adminSelectedId=selected.id;
- const safe=esc;
- const listHtml=filtered.map(item=>'<button type="button" class="admin-content-item '+(selected&&String(selected.id)===String(item.id)?'is-active':'')+'" data-content-id="'+safe(item.id)+'"><b>#'+safe(item.id)+'</b><span>'+safe(item.question)+'</span></button>').join('')||'<p class="muted small">Aramayla eşleşen kayıt bulunamadı.</p>';
- let editor='';
- if(selected&&adminContentTab==='bank'){
-  editor='<form id="adminContentForm" class="admin-content-form"><label>Soru metni<textarea name="question" rows="4" required>'+safe(selected.question)+'</textarea></label><label>Kategori<input name="category" value="'+safe(selected.category)+'" required></label><div class="admin-content-options"><b>Şıklar</b>'+selected.options.map((o,i)=>'<label>'+safe(o.key)+' şıkkı<input name="option_'+safe(o.key)+'" value="'+safe(o.text)+'" required></label>').join('')+'</div><label>Doğru cevap<select name="answer">'+selected.options.map(o=>'<option value="'+safe(o.key)+'" '+(o.key===selected.answer?'selected':'')+'>'+safe(o.key)+'</option>').join('')+'</select></label><label>Açıklama / bilgi notu<textarea name="explanation" rows="4">'+safe(selected.explanation||'')+'</textarea></label><button class="btn btn-primary btn-block" type="submit">Değişiklikleri kaydet</button></form>';
- }else if(selected){
-  editor='<form id="adminContentForm" class="admin-content-form"><label>Not başlığı / konu<input name="topic" value="'+safe(selected.topic)+'" required></label><label>Soru / hatırlatma<textarea name="question" rows="4" required>'+safe(selected.question)+'</textarea></label><label>Kayıt türü<select name="kind"><option '+(selected.kind==='Not'?'selected':'')+'>Not</option><option '+(selected.kind==='Cevap'?'selected':'')+'>Cevap</option></select></label><label>Cevap / açıklama<textarea name="answer" rows="5" required>'+safe(selected.answer)+'</textarea></label><button class="btn btn-primary btn-block" type="submit">Değişiklikleri kaydet</button></form>';
- }else editor='<p class="muted">Düzenlemek için soldan bir kayıt seç.</p>';
- app.innerHTML='<style>.admin-content-panel{overflow:hidden}.admin-content-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.admin-content-layout{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(0,1.5fr);gap:18px;margin-top:16px}.admin-content-list,.admin-content-editor{min-width:0}.admin-search-label,.admin-content-form label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700;color:var(--text,#e8eef6);margin-bottom:13px}.admin-search-label input,.admin-content-form input,.admin-content-form textarea,.admin-content-form select{width:100%;box-sizing:border-box;border:1px solid var(--line,rgba(148,163,184,.25));border-radius:11px;padding:11px 12px;background:var(--surface-2,rgba(255,255,255,.04));color:inherit;font:inherit;font-weight:400}.admin-content-form textarea{resize:vertical;line-height:1.5}.admin-content-items{display:flex;flex-direction:column;gap:6px;max-height:590px;overflow:auto;padding-right:3px}.admin-content-item{display:flex;align-items:flex-start;gap:9px;text-align:left;width:100%;padding:10px;border:1px solid var(--line,rgba(148,163,184,.2));border-radius:10px;background:transparent;color:inherit;cursor:pointer}.admin-content-item b{flex:0 0 auto;color:var(--accent,#70d9d0)}.admin-content-item span{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.admin-content-item.is-active{border-color:var(--accent,#70d9d0);background:rgba(85,205,190,.09)}.admin-content-editor{border:1px solid var(--line,rgba(148,163,184,.2));border-radius:13px;padding:15px}.admin-content-editor-head h2{margin:4px 0 15px;font-size:18px}.admin-content-options{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:4px 0 10px}.admin-content-options>b{grid-column:1/-1;margin-bottom:10px}.admin-export-actions{display:flex;gap:9px;flex-wrap:wrap}.admin-export-actions .btn{flex:1 1 155px}@media(max-width:680px){.admin-content-layout{grid-template-columns:1fr}.admin-content-items{max-height:260px}.admin-content-editor{padding:12px}.admin-content-options{grid-template-columns:1fr}}</style><div class="admin-heading"><div><div class="eyebrow">HGSS / YÖNETİM</div><h1 class="page-title">İçerik yönetimi</h1><p class="muted">Soru havuzunu ve sınav notlarını görüntüle, düzenle ve cihazında sakla.</p></div><span class="admin-role">YÖNETİCİ</span></div>'+
- '<div class="panel admin-content-panel"><div class="admin-content-tabs"><button type="button" data-content-tab="bank" class="btn '+(adminContentTab==='bank'?'btn-primary':'btn-secondary')+'">Soru havuzu ('+bank.length+')</button><button type="button" data-content-tab="notes" class="btn '+(adminContentTab==='notes'?'btn-primary':'btn-secondary')+'">Ders / sınav notları ('+examNotesData.length+')</button></div><div class="admin-export-actions" style="margin:12px 0"><button type="button" class="btn btn-primary" id="adminAddContent">+ Yeni '+(adminContentTab==='bank'?'soru':'not')+' ekle</button><button type="button" class="btn btn-secondary" id="adminDeleteContent" '+(!selected?'disabled':'')+'>Seçili kaydı sil</button><button type="button" class="btn btn-secondary" id="adminResetContent">Bu havuzu varsayılana döndür</button><button type="button" class="btn btn-primary" id="adminPublishFiles">Güncel dosyaları hazırla</button></div><p class="muted small">Değişiklikler önce bu tarayıcıya kaydedilir. “Güncel dosyaları hazırla” ile soru ve notları kaynak dosyalara aktar; indirilen iki dosyayı GitHub deposundaki aynı adlı dosyalarla değiştirerek tüm kullanıcılara yayınla.</p><div class="admin-content-layout"><aside class="admin-content-list"><label class="admin-search-label">Kayıtlarda ara<input id="adminContentSearch" type="search" placeholder="Soru, konu veya kelime..." value="'+safe(adminContentSearch)+'"></label><div class="admin-content-items">'+listHtml+'</div><small class="muted">'+filtered.length+' / '+data.length+' kayıt</small></aside><section class="admin-content-editor"><div class="admin-content-editor-head"><div><div class="eyebrow">KAYIT DÜZENLEME</div><h2>'+(selected?'Kayıt #'+safe(selected.id):'Kayıt seçilmedi')+'</h2></div></div>'+editor+'</section></div></div>'+
- '<div class="panel"><h2>Yedekleme ve dışa aktarma</h2><p class="muted">Düzenlenmiş havuzları JSON olarak indir veya yazdırma penceresinden PDF kaydet.</p><div class="admin-export-actions"><button class="btn btn-primary" data-export="bank-json">Soru havuzu JSON</button><button class="btn btn-secondary" data-export="bank-pdf">Soru havuzu PDF</button><button class="btn btn-primary" data-export="notes-json">Notlar JSON</button><button class="btn btn-secondary" data-export="notes-pdf">Notlar PDF</button></div></div>';
- app.querySelectorAll('[data-content-tab]').forEach(btn=>btn.onclick=()=>{adminContentTab=btn.dataset.contentTab;adminSelectedId=null;adminContentSearch='';adminPanel()});
- const addButton=$('#adminAddContent');
- if(addButton)addButton.onclick=()=>{
-  const target=adminContentTab==='bank'?bank:examNotesData;
-  const id=target.reduce((max,item)=>Math.max(max,Number(item.id)||0),0)+1;
-  const item=adminContentTab==='bank'
-   ?{id,category:bank[0]?.category||'Havacılık Güvenliğinde Tarama Uygulamaları',question:'Yeni soru metnini yazın.',options:['A','B','C','D','E'].map(key=>({key,text:''})),answer:'A',explanation:''}
-   :{id,topic:'Yeni konu',question:'Yeni not veya hatırlatma',kind:'Not',answer:'Cevap / açıklama'};
-  target.push(item);adminSelectedId=id;adminContentSearch='';saveContentOverrides();adminPanel();
- };
- const deleteButton=$('#adminDeleteContent');
- if(deleteButton)deleteButton.onclick=()=>{
-  const target=adminContentTab==='bank'?bank:examNotesData;
-  const item=target.find(x=>String(x.id)===String(adminSelectedId));if(!item)return;
-  if(!confirm('“'+String(item.question).slice(0,90)+'” kaydını silmek istediğine emin misin?'))return;
-  const at=target.indexOf(item);target.splice(at,1);adminSelectedId=target[Math.min(at,target.length-1)]?.id??null;saveContentOverrides();adminPanel();
- };
- const publishButton=$('#adminPublishFiles');if(publishButton)publishButton.onclick=downloadPublishFiles;
- const resetButton=$('#adminResetContent');
- if(resetButton)resetButton.onclick=()=>{
-  const label=adminContentTab==='bank'?'soru havuzunu':'ders / sınav notlarını';
-  if(!confirm('Tüm '+label+' bu tarayıcıdaki varsayılan ilk hâline döndürülecek. Bu havuzdaki yerel düzenlemeler, eklemeler ve silmeler kaybolacak. Devam edilsin mi?'))return;
-  resetContentOverrides(adminContentTab);adminSelectedId=null;adminContentSearch='';adminPanel();
- };
-
- const search=$('#adminContentSearch');if(search)search.oninput=()=>{adminContentSearch=search.value;const pos=search.selectionStart;adminPanel();const next=$('#adminContentSearch');next.focus();next.setSelectionRange(pos,pos)};
- app.querySelectorAll('[data-content-id]').forEach(btn=>btn.onclick=()=>{adminSelectedId=btn.dataset.contentId;adminPanel()});
- const form=$('#adminContentForm');if(form)form.onsubmit=e=>{
-  e.preventDefault();const fd=new FormData(form),item=data.find(x=>String(x.id)===String(adminSelectedId));if(!item)return;
-  if(adminContentTab==='bank'){
-   const options=item.options.map(o=>({...o,text:String(fd.get('option_'+o.key)||'').trim()}));
-   if(options.some(o=>!o.text)){alert('Tüm cevap şıkları doldurulmalıdır.');return}
-   item.question=String(fd.get('question')||'').trim();item.category=String(fd.get('category')||'').trim();item.options=options;item.answer=String(fd.get('answer'));item.explanation=String(fd.get('explanation')||'').trim();
-  }else{item.topic=String(fd.get('topic')||'').trim();item.question=String(fd.get('question')||'').trim();item.kind=String(fd.get('kind')||'Not');item.answer=String(fd.get('answer')||'').trim()}
-  if(!item.question||!(adminContentTab==='bank'?item.category:item.topic)||!(adminContentTab==='bank'?item.options.every(o=>o.text):item.answer)){alert('Lütfen zorunlu alanları doldur.');return}
-  try{saveContentOverrides();alert('Değişiklikler bu cihaza kaydedildi.');adminPanel()}catch(error){alert('Kaydedilemedi: '+error.message)}
- };
- app.querySelectorAll('[data-export]').forEach(btn=>btn.addEventListener('click',()=>{
-  const type=btn.dataset.export,isBank=type.startsWith('bank'),isPdf=type.endsWith('pdf'),title=isBank?'Soru Havuzu':'Sınav Notları Havuzu',records=isBank?bank:examNotesData,date=new Date().toISOString().slice(0,10);
-  if(!isPdf){const blob=new Blob([JSON.stringify({title,exportDate:date,questions:records},null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(isBank?'Soru-Havuzu':'Sinav-Notlari-Havuzu')+'.json';a.click();URL.revokeObjectURL(url);return}
+ const styles='<style>'+
+ '.adm-wrap{display:grid;gap:16px}.adm-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.adm-hero h1{margin:4px 0 6px}.adm-sub{margin:0;max-width:620px}.adm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.adm-card{border:1px solid var(--line,rgba(148,163,184,.22));border-radius:17px;padding:18px;background:var(--surface,rgba(255,255,255,.025));color:inherit;text-align:left;display:flex;flex-direction:column;gap:9px;min-width:0;cursor:pointer;transition:border-color .18s,transform .18s}.adm-card:active{transform:scale(.99)}.adm-card:hover{border-color:var(--accent,#70d9d0)}.adm-card-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(76,184,200,.12);color:#54bdc8;font-size:21px}.adm-card.notes .adm-card-icon{background:rgba(69,185,139,.12);color:#45b98b}.adm-card strong{font-size:16px}.adm-count{font-size:28px;font-weight:800;letter-spacing:-1px}.adm-card small,.adm-muted{color:var(--muted,#91a0b4)}.adm-card-link{font-size:12px;font-weight:700;color:var(--accent,#70d9d0);margin-top:3px}.adm-section-title{font-size:15px;margin:0 0 4px}.adm-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.adm-tool{border:1px solid var(--line,rgba(148,163,184,.2));border-radius:13px;padding:13px;display:flex;align-items:center;gap:11px;background:transparent;color:inherit;text-align:left;min-width:0}.adm-tool-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--surface-2,rgba(255,255,255,.05));font-size:17px;flex:0 0 auto}.adm-tool b{display:block;font-size:13px}.adm-tool small{display:block;color:var(--muted,#91a0b4);font-size:11px;margin-top:3px;line-height:1.4}.adm-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.adm-filters{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:9px}.adm-field{width:100%;box-sizing:border-box;border:1px solid var(--line,rgba(148,163,184,.24));border-radius:12px;padding:12px;background:var(--surface-2,rgba(255,255,255,.04));color:inherit;font:inherit;min-width:0}.adm-items{display:grid;gap:9px}.adm-item{border:1px solid var(--line,rgba(148,163,184,.2));border-radius:14px;padding:14px;display:grid;gap:10px;background:var(--surface,rgba(255,255,255,.02))}.adm-item-top,.adm-item-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}.adm-item h3{font-size:14px;line-height:1.5;margin:0;font-weight:650}.adm-item-meta{font-size:11px;color:var(--muted,#91a0b4)}.adm-item-actions{justify-content:flex-end;border-top:1px solid var(--line,rgba(148,163,184,.14));padding-top:10px}.adm-mini{border:0;background:transparent;color:var(--accent,#70d9d0);font:inherit;font-size:12px;font-weight:700;padding:5px;cursor:pointer}.adm-mini.danger{color:#e47c7c}.adm-editor{display:grid;gap:14px}.adm-editor .adm-field{margin-top:6px}.adm-editor label{display:block;font-size:12px;font-weight:700;color:var(--text,#e8eef6)}.adm-editor textarea{resize:vertical;line-height:1.55}.adm-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.adm-editor-actions{display:flex;gap:9px;flex-wrap:wrap}.adm-editor-actions .btn{flex:1 1 140px}.adm-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.adm-option-label{display:flex;align-items:center;gap:8px}.adm-option-label span{font-weight:800;color:var(--accent,#70d9d0);min-width:16px}.adm-advanced{border:1px solid var(--line,rgba(148,163,184,.2));border-radius:13px;padding:13px}.adm-advanced summary{font-weight:700;font-size:13px;cursor:pointer}.adm-advanced-body{display:grid;gap:10px;padding-top:13px}.adm-export-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.adm-export-grid .btn{width:100%}.adm-empty{padding:24px 12px;text-align:center;color:var(--muted,#91a0b4)}.adm-pill{font-size:10px;padding:5px 8px;border-radius:20px;background:rgba(76,184,200,.12);color:#55bdc9;font-weight:800}.adm-pill.answer{background:rgba(69,185,139,.12);color:#45b98b}@media(max-width:600px){.adm-grid{gap:9px}.adm-card{padding:14px}.adm-count{font-size:25px}.adm-tools{grid-template-columns:1fr}.adm-filters{grid-template-columns:1fr}.adm-editor-grid,.adm-options{grid-template-columns:1fr}.adm-hero{align-items:center}.adm-hero .admin-role{display:none}}'+
+ '</style>';
+ const top='<div class="adm-hero"><div><div class="eyebrow">HGSS / YÖNETİM</div><h1 class="page-title">'+(adminContentTab==='home'?'İçerik yönetimi':label)+'</h1><p class="muted adm-sub">'+(adminContentTab==='home'?'Soru havuzunu ve sınav notlarını kolayca düzenle.':'Kayıtlarını ara, incele ve düzenle.')+'</p></div><span class="admin-role">YÖNETİCİ</span></div>';
+ if(adminContentTab==='home'){
+  app.innerHTML=styles+'<div class="adm-wrap">'+top+
+   '<div class="adm-grid">'+
+   '<button type="button" class="adm-card" data-open-content="bank"><span class="adm-card-icon">▤</span><strong>Soru Havuzu</strong><span class="adm-count">'+bank.length.toLocaleString('tr-TR')+'</span><small>Toplam soru</small><span class="adm-card-link">Soruları yönet →</span></button>'+
+   '<button type="button" class="adm-card notes" data-open-content="notes"><span class="adm-card-icon">▧</span><strong>Sınav Notları</strong><span class="adm-count">'+examNotesData.length.toLocaleString('tr-TR')+'</span><small>Toplam not</small><span class="adm-card-link">Notları yönet →</span></button>'+
+   '</div>'+
+   '<section class="panel"><h2 class="adm-section-title">Yedekleme ve yayınlama</h2><p class="muted small">İçeriklerini cihazına indir veya tüm kullanıcılar için yayınlanmaya hazırla.</p><div class="adm-tools">'+
+   '<button type="button" class="adm-tool" data-export="bank-json"><span class="adm-tool-icon">↓</span><span><b>Soru havuzu JSON</b><small>Soru verilerini indir</small></span></button>'+
+   '<button type="button" class="adm-tool" data-export="bank-pdf"><span class="adm-tool-icon">▤</span><span><b>Soru havuzu PDF</b><small>Yazdır veya PDF kaydet</small></span></button>'+
+   '<button type="button" class="adm-tool" data-export="notes-json"><span class="adm-tool-icon">↓</span><span><b>Sınav notları JSON</b><small>Not verilerini indir</small></span></button>'+
+   '<button type="button" class="adm-tool" data-export="notes-pdf"><span class="adm-tool-icon">▤</span><span><b>Sınav notları PDF</b><small>Yazdır veya PDF kaydet</small></span></button>'+
+   '</div><div style="margin-top:13px"><button type="button" class="btn btn-primary btn-block" id="adminPublishFiles">Güncel dosyaları hazırla</button><p class="muted small" style="margin:8px 0 0">Hazırlanan questions.js ve app.js dosyalarını GitHub deposundaki aynı adlı dosyalarla değiştirerek güncellemeleri yayınlayabilirsin.</p></div></section>'+
+   '<details class="adm-advanced"><summary>Gelişmiş işlemler</summary><div class="adm-advanced-body"><p class="muted small">Bir havuzu ilk hâline döndürmek, o havuzdaki yerel ekleme, düzenleme ve silmeleri kaldırır.</p><div class="adm-export-grid"><button class="btn btn-secondary" type="button" data-reset="bank">Soru havuzunu sıfırla</button><button class="btn btn-secondary" type="button" data-reset="notes">Notları sıfırla</button></div></div></details>'+
+   '</div>';
+  app.querySelectorAll('[data-open-content]').forEach(btn=>btn.onclick=()=>{adminContentTab=btn.dataset.openContent;adminContentView='list';adminContentSearch='';adminContentFilter='';adminSelectedId=null;adminPanel()});
+ }else{
+  const selectedIsVisible=selected&&filtered.some(x=>String(x.id)===String(selected.id));
+  let editor='';
+  if(adminContentView==='edit'){
+   const item=selected;
+   if(!item){adminContentView='list';adminPanel();return}
+   if(isBank){
+    editor='<form id="adminContentForm" class="adm-editor"><label>Soru metni<textarea class="adm-field" name="question" rows="4" required>'+safe(item.question)+'</textarea></label><label>Kategori<input class="adm-field" name="category" value="'+safe(item.category||'')+'" required></label><div><div class="eyebrow" style="margin-bottom:9px">CEVAP ŞIKLARI</div><div class="adm-options">'+item.options.map(o=>'<label class="adm-option-label"><span>'+safe(o.key)+'</span><input class="adm-field" name="option_'+safe(o.key)+'" value="'+safe(o.text)+'" required></label>').join('')+'</div></div><div class="adm-editor-grid"><label>Doğru cevap<select class="adm-field" name="answer">'+item.options.map(o=>'<option value="'+safe(o.key)+'" '+(o.key===item.answer?'selected':'')+'>'+safe(o.key)+' şıkkı</option>').join('')+'</select></label></div><label>Açıklama / bilgi notu<textarea class="adm-field" name="explanation" rows="4">'+safe(item.explanation||'')+'</textarea></label><div class="adm-editor-actions"><button class="btn btn-primary" type="submit">Değişiklikleri kaydet</button><button class="btn btn-secondary" type="button" id="adminCancelEdit">Vazgeç</button></div></form>';
+   }else{
+    editor='<form id="adminContentForm" class="adm-editor"><label>Konu başlığı<input class="adm-field" name="topic" value="'+safe(item.topic||'')+'" required></label><label>Soru / hatırlatma<textarea class="adm-field" name="question" rows="4" required>'+safe(item.question)+'</textarea></label><div class="adm-editor-grid"><label>Kayıt türü<select class="adm-field" name="kind"><option value="Not" '+(item.kind==='Not'?'selected':'')+'>Not</option><option value="Cevap" '+(item.kind==='Cevap'?'selected':'')+'>Cevap</option></select></label></div><label>Cevap / açıklama<textarea class="adm-field" name="answer" rows="6" required>'+safe(item.answer)+'</textarea></label><div class="adm-editor-actions"><button class="btn btn-primary" type="submit">Değişiklikleri kaydet</button><button class="btn btn-secondary" type="button" id="adminCancelEdit">Vazgeç</button></div></form>';
+   }
+  }
+  const listHtml=filtered.map(item=>{
+   const isSelected=selected&&String(selected.id)===String(item.id);
+   const meta=isBank?(item.category||'Kategori belirtilmemiş'):(item.topic||'Konu belirtilmemiş');
+   const type=!isBank?'<span class="adm-pill '+(item.kind==='Cevap'?'answer':'')+'">'+safe(item.kind||'Not')+'</span>':'';
+   return '<article class="adm-item"><div class="adm-item-top"><span class="adm-item-meta">KAYIT #'+safe(item.id)+' · '+safe(meta)+'</span>'+type+'</div><h3>'+safe(item.question)+'</h3><div class="adm-item-actions"><button type="button" class="adm-mini danger" data-delete-id="'+safe(item.id)+'">Sil</button><button type="button" class="adm-mini" data-edit-id="'+safe(item.id)+'">Düzenle →</button></div></article>';
+  }).join('')||'<div class="adm-empty">Aramanla eşleşen kayıt bulunamadı.</div>';
+  app.innerHTML=styles+'<div class="adm-wrap">'+top+
+   (adminContentView==='edit'?'<section class="panel"><div class="adm-list-head"><div><div class="eyebrow">KAYIT DÜZENLEME</div><h2 style="margin:4px 0 0">Kayıt #'+safe(selected?.id??'')+'</h2></div><button type="button" class="btn btn-secondary" id="adminCancelEdit">← Listeye dön</button></div><div style="height:15px"></div>'+editor+'</section>':
+   '<section class="panel adm-wrap" style="gap:13px"><div class="adm-list-head"><div><h2 class="adm-section-title">'+label+'</h2><span class="muted small">'+count+' kayıt bulunuyor</span></div><button type="button" class="btn btn-primary" id="adminAddContent">+ Yeni '+(isBank?'soru':'not')+'</button></div><div class="adm-filters"><input class="adm-field" id="adminContentSearch" type="search" placeholder="'+(isBank?'Soru veya şık ara...':'Not veya cevap ara...')+'" value="'+safe(adminContentSearch)+'"><select class="adm-field" id="adminContentFilter"><option value="">Tüm '+(isBank?'kategoriler':'konular')+'</option>'+categoriesForData.map(c=>'<option value="'+safe(c)+'" '+(adminContentFilter===c?'selected':'')+'>'+safe(c)+'</option>').join('')+'</select></div><div class="adm-item-meta">'+filtered.length+' kayıt gösteriliyor</div><div class="adm-items">'+listHtml+'</div></section>')+
+   '</div>';
+  const cancel=()=>{adminContentView='list';adminPanel()};
+  app.querySelectorAll('#adminCancelEdit').forEach(btn=>btn.onclick=cancel);
+  const addButton=$('#adminAddContent');
+  if(addButton)addButton.onclick=()=>{
+   const target=isBank?bank:examNotesData,id=target.reduce((max,item)=>Math.max(max,Number(item.id)||0),0)+1;
+   const item=isBank?{id,category:bank[0]?.category||'Havacılık Güvenliğinde Tarama Uygulamaları',question:'',options:['A','B','C','D','E'].map(key=>({key,text:''})),answer:'A',explanation:''}:{id,topic:'',question:'',kind:'Not',answer:''};
+   target.push(item);adminSelectedId=id;adminContentSearch='';adminContentFilter='';adminContentView='edit';saveContentOverrides();adminPanel();
+   const first=$('#adminContentForm [name="question"]');if(first)first.focus();
+  };
+  app.querySelectorAll('[data-edit-id]').forEach(btn=>btn.onclick=()=>{adminSelectedId=btn.dataset.editId;adminContentView='edit';adminPanel()});
+  app.querySelectorAll('[data-delete-id]').forEach(btn=>btn.onclick=()=>{
+   const target=isBank?bank:examNotesData,item=target.find(x=>String(x.id)===String(btn.dataset.deleteId));if(!item)return;
+   if(!confirm('“'+String(item.question).slice(0,90)+'” kaydını silmek istediğine emin misin?'))return;
+   const at=target.indexOf(item);target.splice(at,1);adminSelectedId=target[Math.min(at,target.length-1)]?.id??null;saveContentOverrides();adminPanel();
+  });
+  const search=$('#adminContentSearch');if(search)search.oninput=()=>{adminContentSearch=search.value;const pos=search.selectionStart;adminPanel();const next=$('#adminContentSearch');if(next){next.focus();next.setSelectionRange(pos,pos)}};
+  const filter=$('#adminContentFilter');if(filter)filter.onchange=()=>{adminContentFilter=filter.value;adminPanel()};
+  const form=$('#adminContentForm');if(form)form.onsubmit=e=>{
+   e.preventDefault();const fd=new FormData(form),item=data.find(x=>String(x.id)===String(adminSelectedId));if(!item)return;
+   if(isBank){
+    const options=item.options.map(o=>({...o,text:String(fd.get('option_'+o.key)||'').trim()}));
+    if(options.some(o=>!o.text)){alert('Tüm cevap şıkları doldurulmalıdır.');return}
+    item.question=String(fd.get('question')||'').trim();item.category=String(fd.get('category')||'').trim();item.options=options;item.answer=String(fd.get('answer')||'A');item.explanation=String(fd.get('explanation')||'').trim();
+   }else{item.topic=String(fd.get('topic')||'').trim();item.question=String(fd.get('question')||'').trim();item.kind=String(fd.get('kind')||'Not');item.answer=String(fd.get('answer')||'').trim()}
+   if(!item.question||!(isBank?item.category:item.topic)||!(isBank?item.options.every(o=>o.text):item.answer)){alert('Lütfen zorunlu alanları doldur.');return}
+   try{saveContentOverrides();alert('Değişiklikler bu cihaza kaydedildi.');adminContentView='list';adminPanel()}catch(error){alert('Kaydedilemedi: '+error.message)}
+  };
+ }
+ const exportButtons=app.querySelectorAll('[data-export]');
+ exportButtons.forEach(btn=>btn.addEventListener('click',()=>{
+  const type=btn.dataset.export,exportBank=type.startsWith('bank'),isPdf=type.endsWith('pdf'),title=exportBank?'Soru Havuzu':'Sınav Notları Havuzu',records=exportBank?bank:examNotesData,date=new Date().toISOString().slice(0,10);
+  if(!isPdf){const blob=new Blob([JSON.stringify({title,exportDate:date,questions:records},null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(exportBank?'Soru-Havuzu':'Sinav-Notlari-Havuzu')+'.json';a.click();URL.revokeObjectURL(url);return}
   const eh=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const rows=records.map((q,i)=>isBank?'<article class="q"><h2>'+(i+1)+'. '+eh(q.question)+'</h2><p class="topic">'+eh(q.category||'')+'</p><ol type="A">'+(q.options||[]).map(o=>'<li>'+eh(o.text)+'</li>').join('')+'</ol><p><b>Doğru cevap:</b> '+eh(q.answer)+'</p>'+(q.explanation?'<p><b>Açıklama:</b> '+eh(q.explanation)+'</p>':'')+'</article>':'<article class="q"><h2>'+(i+1)+'. '+eh(q.question)+'</h2><p class="topic">'+eh(q.topic)+' · '+eh(q.kind)+'</p><p><b>Cevap:</b> '+eh(q.answer)+'</p></article>').join('');
+  const rows=records.map((q,i)=>exportBank?'<article class="q"><h2>'+(i+1)+'. '+eh(q.question)+'</h2><p class="topic">'+eh(q.category||'')+'</p><ol type="A">'+(q.options||[]).map(o=>'<li>'+eh(o.text)+'</li>').join('')+'</ol><p><b>Doğru cevap:</b> '+eh(q.answer)+'</p>'+(q.explanation?'<p><b>Açıklama:</b> '+eh(q.explanation)+'</p>':'')+'</article>':'<article class="q"><h2>'+(i+1)+'. '+eh(q.question)+'</h2><p class="topic">'+eh(q.topic)+' · '+eh(q.kind)+'</p><p><b>Cevap:</b> '+eh(q.answer)+'</p></article>').join('');
   const w=window.open('','_blank');if(!w){alert('PDF hazırlamak için açılır pencereye izin ver.');return}
   w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>@page{size:A4;margin:18mm}body{font-family:Arial,sans-serif;color:#172033;line-height:1.5;font-size:11pt}.q{break-inside:avoid;border-bottom:1px solid #dbe2ea;padding-bottom:14px;margin-bottom:16px}h2{font-size:13pt}.topic{color:#64748b;font-size:9pt}.actions{position:sticky;top:0;background:#fff;padding:12px 0}@media print{.actions{display:none}}</style></head><body><div class="actions"><button onclick="window.print()">PDF olarak kaydet / Yazdır</button></div><h1>'+title+'</h1><p>Toplam '+records.length+' kayıt · '+date+'</p>'+rows+'</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),400);
  }));
+ const publishButton=$('#adminPublishFiles');if(publishButton)publishButton.onclick=downloadPublishFiles;
+ app.querySelectorAll('[data-reset]').forEach(btn=>btn.onclick=()=>{
+  const tab=btn.dataset.reset,label=tab==='bank'?'soru havuzunu':'sınav notlarını';
+  if(!confirm('Tüm '+label+' varsayılan ilk hâline döndürülecek. Bu havuzdaki yerel düzenlemeler, eklemeler ve silmeler kaybolacak. Devam edilsin mi?'))return;
+  resetContentOverrides(tab);adminContentTab='home';adminContentView='list';adminPanel();
+ });
 }
 function badgeDefinitions(){let answered=doneCount(),topics=topicMapData(),mastered=topics.filter(g=>g.attempts>=5&&g.rate>=80).length;return [{icon:'✈',name:'İlk Adım',desc:'İlk 5 sorunu cevapla',ok:answered>=5},{icon:'◈',name:'25 Soru',desc:'25 farklı soruyu cevapla',ok:answered>=25},{icon:'◆',name:'100 Soru',desc:'100 farklı soruyu cevapla',ok:answered>=100},{icon:'★',name:'250 Soru',desc:'250 farklı soruyu cevapla',ok:answered>=250},{icon:'◎',name:'Konu Kaşifi',desc:'En az 3 konuda güçlü seviyeye ulaş',ok:mastered>=3}]}
 function chooseQuestionCount(){
