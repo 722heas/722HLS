@@ -1056,10 +1056,11 @@ body:not(.light) #themeBtn{color:#f3c96e;background:linear-gradient(145deg,#142b
 .exam-info-copy{position:relative;z-index:1;max-width:780px}
 .exam-info-kicker{margin-bottom:7px;color:#8fd8d0;font-size:10px;font-weight:850;letter-spacing:1.35px}
 .exam-info-heading{margin:0 0 9px;color:#f5f8fb;font:800 17px/1.35 Manrope,sans-serif;letter-spacing:-.2px}
-.exam-info-highlight{color:#f4d58d;font-weight:800;white-space:normal;background:linear-gradient(180deg,transparent 58%,#d9a44130 58%);padding:0 2px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.exam-info-highlight{color:#f4d58d;font-weight:850;white-space:normal;background:none;padding:0;border:0;border-radius:0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .exam-info-copy p{margin:0;color:#dce7ed;font:500 13px/1.8 'Plus Jakarta Sans',sans-serif;max-width:720px}
 .exam-info-warning{display:block;margin-top:13px;padding:10px 12px;border:1px solid #79c9b64a;border-radius:9px;background:#8bcbb310;color:#c8eee3;font:800 12.5px/1.65 Manrope,sans-serif}
 body.light .exam-info-card{background:linear-gradient(135deg,#17384b 0%,#1b5360 100%);border-color:#65b6b055;box-shadow:0 8px 22px #17334a18}
+body.light .exam-info-highlight{color:#865400;font-weight:900;text-decoration:underline;text-decoration-color:#d6a64b;text-decoration-thickness:1.5px;text-underline-offset:3px;background:none}
 @media(max-width:520px){.exam-info-card{padding:18px 16px}.exam-info-heading{font-size:16px}.exam-info-copy p{font-size:12.5px}.exam-info-warning{font-size:12px;padding:9px 10px}}
 @media(max-width:520px){.exam-info-card{padding:17px 16px}.exam-info-heading{font-size:13.5px;margin-bottom:9px}.exam-info-copy p{font-size:12.5px;line-height:1.75}.exam-info-warning{font-size:12px;line-height:1.6}.exam-info-warning{1.6}}
 @media(prefers-reduced-motion:reduce){.exam-info-card:before,.exam-info-card:after,.exam-info-glow,.exam-info-heading:before{animation:none!important}}
