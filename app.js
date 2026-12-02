@@ -130,6 +130,7 @@ function review(){
  }
  state.reviewIndex=Math.min(Math.max(0,state.reviewIndex),cards.length-1);
  const card=cards[state.reviewIndex],number=state.reviewIndex+1;
+ const reviewedCount=cards.filter(item=>!!item.lastReviewed).length;
  const answer=card.answerText||card.answer||'Cevap bilgisi bulunamadı.';
  const note=String(card.explanation||'').trim();
  app.innerHTML=`<div class="eyebrow">TEKRAR / PEKİŞTİRME</div><h1 class="page-title">Tekrar kartları</h1><p class="muted">Kartın ön yüzündeki soruyu düşün. Cevabı görmek için karta dokun.</p>
@@ -137,6 +138,7 @@ function review(){
   <div class="review-deck-top"><span class="review-total-label">TOPLAM KART</span><strong>${cards.length} <small>KART</small></strong></div>
   <div class="review-progress-track"><i style="width:${number/cards.length*100}%"></i></div>
   <div class="review-counter"><span>${esc(card.category||'GENEL SORU')}</span><b>${number} <i>/</i> ${cards.length}</b></div>
+  <div class="review-status-row"><span class="review-status-pill ${card.lastReviewed?'is-reviewed':'is-pending'}" id="reviewCardStatus">${card.lastReviewed?'✓ Daha önce incelendi':'○ Henüz incelenmedi'}</span><span class="review-status-count" id="reviewStatusCount">${reviewedCount} / ${cards.length} incelendi</span></div>
   <button type="button" class="review-flashcard ${state.reviewFlipped?'is-flipped':''}" id="reviewFlipCard" aria-label="${state.reviewFlipped?'Soruyu görmek için':'Cevabı görmek için'} karta dokun">
    <span class="review-card-inner">
     <span class="review-card-face review-card-front">
@@ -154,7 +156,18 @@ function review(){
   </button>
   <div class="review-navigation"><button type="button" class="btn btn-secondary" id="reviewPrev" ${number===1?'disabled':''}>← Önceki</button><span>${number} / ${cards.length}</span><button type="button" class="btn btn-primary" id="reviewNext" ${number===cards.length?'disabled':''}>Sonraki →</button></div>
  </section>`;
- $('#reviewFlipCard').onclick=()=>{state.reviewFlipped=!state.reviewFlipped;$('#reviewFlipCard').classList.toggle('is-flipped',state.reviewFlipped);$('#reviewFlipCard').setAttribute('aria-label',state.reviewFlipped?'Soruyu görmek için karta dokun':'Cevabı görmek için karta dokun')};
+ $('#reviewFlipCard').onclick=()=>{
+  state.reviewFlipped=!state.reviewFlipped;
+  if(state.reviewFlipped){
+   const stored=state.reviewCards[String(card.id)];
+   if(stored){stored.lastReviewed=Date.now();persist()}
+   const status=$('#reviewCardStatus'),count=$('#reviewStatusCount');
+   if(status){status.textContent='✓ İncelendi';status.classList.remove('is-pending');status.classList.add('is-reviewed')}
+   if(count)count.textContent=(reviewedCount+(card.lastReviewed?0:1))+' / '+cards.length+' incelendi';
+  }
+  $('#reviewFlipCard').classList.toggle('is-flipped',state.reviewFlipped);
+  $('#reviewFlipCard').setAttribute('aria-label',state.reviewFlipped?'Soruyu görmek için karta dokun':'Cevabı görmek için karta dokun')
+ };
  $('#reviewPrev').onclick=()=>{if(state.reviewIndex>0){state.reviewIndex--;state.reviewFlipped=false;review()}};
  $('#reviewNext').onclick=()=>{if(state.reviewIndex<cards.length-1){state.reviewIndex++;state.reviewFlipped=false;review()}};
 }
