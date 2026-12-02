@@ -2,7 +2,7 @@
 const bank=Array.isArray(window.QUESTION_BANK)?window.QUESTION_BANK:[], app=document.getElementById('app');
 if(!bank.length){if(app)app.innerHTML='<section class="panel"><h2>İçerik yüklenemedi</h2><p class="muted">Soru verileri tarayıcıya ulaşmadı. Sayfayı yenileyin; sorun sürerse bağlantınızı kontrol edin.</p><button class="btn btn-primary btn-block" onclick="location.reload()">Yeniden yükle</button></section>';console.error('AeroGuard: QUESTION_BANK is missing or empty.');return;}
 const categories=[...new Set(bank.map(q=>categoryName(q.category)))];
-let state={page:'home',mode:'learn',list:bank.map(q=>q.id),index:0,selected:null,checked:false,answers:{},learningCorrectCount:0,runAnswers:{},runTimes:{},reviewCards:{},topicStats:{},reviewIndex:0,reviewTotal:0,reviewFlipped:false,markedQuestions:{},markedPool:{},markedPage:1,markedSearch:'',markedCategory:'Tümü',dailyRun:false,filter:'Tümü',timer:null,seconds:0,started:false,questionStartedAt:0,optionSeed:1};
+let state={page:'home',mode:'learn',list:bank.map(q=>q.id),index:0,selected:null,checked:false,answers:{},learningCorrectCount:0,runAnswers:{},runTimes:{},reviewCards:{},topicStats:{},reviewIndex:0,reviewTotal:0,reviewFlipped:false,markedIndex:0,markedFlipped:false,markedQuestions:{},markedPool:{},markedPage:1,markedSearch:'',markedCategory:'Tümü',dailyRun:false,filter:'Tümü',timer:null,seconds:0,started:false,questionStartedAt:0,optionSeed:1};
 const $=s=>document.querySelector(s);
 function categoryName(s){if(s.includes('Hava Kargo'))return 'Hava Kargo ve Tedarik Güvenliği';if(s.includes('Tarayıcı Personel'))return 'Tarayıcı Personel Gereklilikleri';if(s.includes('Kontrol Noktası'))return 'Kontrol Noktası Yönetimi';return 'Tarama Uygulamaları'}
 function recordTopicResult(q,correct){const key=String(q.id),v=state.topicStats[key]||{correct:0,wrong:0,attempts:0};v.attempts++;if(correct)v.correct++;else v.wrong++;v.lastAt=Date.now();state.topicStats[key]=v}
@@ -159,9 +159,51 @@ function review(){
  $('#reviewNext').onclick=()=>{if(state.reviewIndex<cards.length-1){state.reviewIndex++;state.reviewFlipped=false;review()}};
 }
 function markedQuestionsPage(){
- const ids=Object.keys(state.markedPool||{}).filter(id=>state.markedPool[id]),items=ids.map(id=>bank.find(q=>String(q.id)===String(id))).filter(Boolean);
- app.innerHTML=`<div class="eyebrow">KİŞİSEL SORU ARŞİVİ</div><h1 class="page-title">İşaretlenen sorular</h1><p class="muted">Daha sonra yeniden incelemek istediğin sorular.</p>${items.length?items.map(q=>'<article class="panel"><b>'+esc(categoryName(q.category))+'</b><p>'+highlightQuestion(q.question)+'</p><button class="btn btn-secondary" data-unmark="'+q.id+'">İşareti kaldır</button></article>').join(''):'<div class="panel empty">Henüz işaretlenmiş soru yok.</div>'}`;
- document.querySelectorAll('[data-unmark]').forEach(b=>b.onclick=()=>{delete state.markedPool[b.dataset.unmark];persist();markedQuestionsPage()});
+ const allIds=Object.keys(state.markedPool||{}).filter(id=>state.markedPool[id]);
+ const allItems=allIds.map(id=>bank.find(q=>String(q.id)===String(id))).filter(Boolean);
+ const categoryOptions=[...new Set(allItems.map(q=>q.category))].sort((x,y)=>x.localeCompare(y,'tr'));
+ const query=String(state.markedSearch||'').trim().toLocaleLowerCase('tr');
+ const items=allItems.filter(q=>(state.markedCategory==='Tümü'||q.category===state.markedCategory)&&(!query||[q.question,...q.options.map(o=>o.text)].join(' ').toLocaleLowerCase('tr').includes(query)));
+ if(state.markedIndex===undefined)state.markedIndex=0;
+ state.markedIndex=Math.min(Math.max(0,state.markedIndex),Math.max(0,items.length-1));
+ const n=state.markedIndex+1,q=items[state.markedIndex];
+ app.innerHTML=`<div class="eyebrow">KİŞİSEL SORU ARŞİVİ</div><h1 class="page-title">İşaretlenen sorular</h1><p class="muted">Kaydettiğin soruları tek tek incele. Kartı çevirerek seçenekleri ve bilgi notunu gör.</p>
+ <section class="marked-tools">
+  <label class="marked-search-wrap"><span>⌕</span><input id="markedSearchInput" type="search" placeholder="Soru veya şık içinde ara..." value="${esc(state.markedSearch||'')}"></label>
+  <select id="markedCategorySelect" aria-label="Kategoriye göre filtrele"><option value="Tümü">Tüm kategoriler</option>${categoryOptions.map(c=>'<option value="'+esc(c)+'" '+(state.markedCategory===c?'selected':'')+'>'+esc(c)+'</option>').join('')}</select>
+ </section>
+ <div class="marked-archive-summary"><span><b>${allItems.length}</b> işaretli soru</span><span>${items.length} sonuç</span></div>
+ ${q?`<section class="review-deck marked-deck">
+  <div class="review-deck-top"><span class="review-total-label">İŞARETLİ SORU</span><strong>${items.length} <small>SORU</small></strong></div>
+  <div class="review-progress-track"><i style="width:${n/items.length*100}%"></i></div>
+  <div class="review-counter"><span>${esc(categoryName(q.category))}</span><b>${n} <i>/</i> ${items.length}</b></div>
+  <button type="button" class="review-flashcard ${state.markedFlipped?'is-flipped':''}" id="markedFlipCard" aria-label="${state.markedFlipped?'Soruyu görmek için':'Seçenekleri görmek için'} karta dokun">
+   <span class="review-card-inner">
+    <span class="review-card-face review-card-front">
+     <span class="review-face-kicker"><span class="review-face-dot"></span> SORU</span>
+     <span class="review-question">${highlightQuestion(q.question)}</span>
+     <span class="review-tap-hint">↻ <span>Seçenekleri görmek için dokun</span></span>
+    </span>
+    <span class="review-card-face review-card-back">
+     <span class="review-face-kicker"><span class="review-face-dot"></span> CEVAP ŞIKLARI</span>
+     <span class="marked-options">${q.options.map(o=>'<span class="marked-option '+(o.key===q.answer?'is-correct':'')+'"><b>'+esc(o.key)+'</b><span>'+esc(o.text)+'</span>'+(o.key===q.answer?'<i>DOĞRU CEVAP</i>':'')+'</span>').join('')}</span>
+     ${q.explanation?'<span class="review-note"><b>BİLGİ NOTU</b><span>'+esc(q.explanation)+'</span></span>':''}
+     <span class="review-tap-hint">↻ <span>Soruyu görmek için dokun</span></span>
+    </span>
+   </span>
+  </button>
+  <div class="marked-card-actions"><button type="button" class="btn btn-secondary" id="markedRemove">☆ İşareti kaldır</button></div>
+  <div class="review-navigation"><button type="button" class="btn btn-secondary" id="markedPrev" ${n===1?'disabled':''}>← Önceki</button><span>${n} / ${items.length}</span><button type="button" class="btn btn-primary" id="markedNext" ${n===items.length?'disabled':''}>Sonraki →</button></div>
+ </section>`:'<section class="panel marked-empty"><div class="review-empty-mark">☆</div><h2>'+(allItems.length?'Eşleşen soru bulunamadı':'Henüz işaretlenmiş soru yok')+'</h2><p class="muted">'+(allItems.length?'Arama veya kategori filtresini değiştirebilirsin.':'Soru çözerken işaretlediğin sorular burada saklanır.')+'</p></section>'}
+ `;
+ const search=$('#markedSearchInput'),category=$('#markedCategorySelect');
+ search.oninput=()=>{state.markedSearch=search.value;state.markedIndex=0;state.markedFlipped=false;const pos=search.selectionStart;markedQuestionsPage();const next=$('#markedSearchInput');next.focus();next.setSelectionRange(pos,pos)};
+ category.onchange=()=>{state.markedCategory=category.value;state.markedIndex=0;state.markedFlipped=false;markedQuestionsPage()};
+ if(!q)return;
+ $('#markedFlipCard').onclick=()=>{state.markedFlipped=!state.markedFlipped;$('#markedFlipCard').classList.toggle('is-flipped',state.markedFlipped);$('#markedFlipCard').setAttribute('aria-label',state.markedFlipped?'Soruyu görmek için karta dokun':'Seçenekleri görmek için karta dokun')};
+ $('#markedPrev').onclick=()=>{if(state.markedIndex>0){state.markedIndex--;state.markedFlipped=false;markedQuestionsPage()}};
+ $('#markedNext').onclick=()=>{if(state.markedIndex<items.length-1){state.markedIndex++;state.markedFlipped=false;markedQuestionsPage()}};
+ $('#markedRemove').onclick=()=>{delete state.markedPool[String(q.id)];persist();state.markedFlipped=false;markedQuestionsPage()};
 }
 function training(){let missed=mistakeIds(),cards=reviewCardList(),dueCards=dueReviewCards();let topics=topicMapData(),answered=topics.reduce((n,g)=>n+g.attempts,0),accuracy=answered?Math.round(topics.reduce((n,g)=>n+g.correct,0)/answered*100):0,coverage=topics.reduce((n,g)=>n+g.coverage,0);app.innerHTML=`<div class="eyebrow">SORU ÇÖZME ALANI</div><h1 class="page-title">Soru çözme merkezi</h1><p class="muted">Soru çözmeye başla, yanlışlarını pekiştir ve konu bazlı gelişimini takip et.</p><div class="training-banner"><b>✈　HG-722 • Güvenlik Operasyonları</b><small>Havacılık güvenliği soru bankası</small></div><button class="learning-launch-card" id="learnStart" aria-label="Soruları çözmeye başla">
  <span class="learning-card-orbit orbit-one"></span><span class="learning-card-orbit orbit-two"></span>
