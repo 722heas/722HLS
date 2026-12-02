@@ -2,7 +2,7 @@
 const bank=Array.isArray(window.QUESTION_BANK)?window.QUESTION_BANK:[], app=document.getElementById('app');
 if(!bank.length){if(app)app.innerHTML='<section class="panel"><h2>İçerik yüklenemedi</h2><p class="muted">Soru verileri tarayıcıya ulaşmadı. Sayfayı yenileyin; sorun sürerse bağlantınızı kontrol edin.</p><button class="btn btn-primary btn-block" onclick="location.reload()">Yeniden yükle</button></section>';console.error('AeroGuard: QUESTION_BANK is missing or empty.');return;}
 const categories=[...new Set(bank.map(q=>categoryName(q.category)))];
-let state={page:'home',mode:'learn',list:bank.map(q=>q.id),index:0,selected:null,checked:false,answers:{},learningCorrectCount:0,runAnswers:{},runTimes:{},reviewCards:{},topicStats:{},reviewIndex:0,reviewTotal:0,reviewFlipped:false,markedIndex:0,markedFlipped:false,markedQuestions:{},markedPool:{},markedPage:1,markedSearch:'',markedCategory:'Tümü',dailyRun:false,filter:'Tümü',timer:null,seconds:0,started:false,questionStartedAt:0,optionSeed:1};
+let state={page:'home',mode:'learn',list:bank.map(q=>q.id),index:0,selected:null,checked:false,answers:{},learningCorrectCount:0,runAnswers:{},runTimes:{},reviewCards:{},reviewDismissed:{},topicStats:{},reviewIndex:0,reviewTotal:0,reviewFlipped:false,markedIndex:0,markedFlipped:false,markedQuestions:{},markedPool:{},markedPage:1,markedSearch:'',markedCategory:'Tümü',dailyRun:false,filter:'Tümü',timer:null,seconds:0,started:false,questionStartedAt:0,optionSeed:1};
 const $=s=>document.querySelector(s);
 function categoryName(s){if(s.includes('Hava Kargo'))return 'Hava Kargo ve Tedarik Güvenliği';if(s.includes('Tarayıcı Personel'))return 'Tarayıcı Personel Gereklilikleri';if(s.includes('Kontrol Noktası'))return 'Kontrol Noktası Yönetimi';return 'Tarama Uygulamaları'}
 function recordTopicResult(q,correct){const key=String(q.id),v=state.topicStats[key]||{correct:0,wrong:0,attempts:0};v.attempts++;if(correct)v.correct++;else v.wrong++;v.lastAt=Date.now();state.topicStats[key]=v}
@@ -16,21 +16,21 @@ function highlightQuestion(s){
  return safe.replace(new RegExp('(^|[^\\p{L}\\p{N}_])('+pattern+')(?=$|[^\\p{L}\\p{N}_])','giu'),(m,prefix,term)=>prefix+'<mark class="question-emphasis">'+term+'</mark>');
 }
 function load(){try{return JSON.parse(localStorage.getItem('hg-progress')||'{}')}catch{return {}}}
-let saved=load();state.answers=saved.answers||{};state.markedPool=saved.markedPool||{};state.learningCorrectCount=Math.max(0,Number(saved.learningCorrectCount)||0);state.mistakes=saved.mistakes||{};state.reviewCards=saved.reviewCards||{};state.topicStats=saved.topicStats||{};if(!Object.keys(state.topicStats).length){bank.forEach(q=>{const old=state.answers[String(q.id)]||state.answers[q.id];if(old&&typeof old.correct==='boolean')state.topicStats[String(q.id)]={correct:old.correct?1:0,wrong:old.correct?0:1,attempts:1,lastAt:0}})}let savedSession=saved.session&&saved.session.mode==='learn'?saved.session:null;
+let saved=load();state.answers=saved.answers||{};state.markedPool=saved.markedPool||{};state.learningCorrectCount=Math.max(0,Number(saved.learningCorrectCount)||0);state.mistakes=saved.mistakes||{};state.reviewCards=saved.reviewCards||{};state.reviewDismissed=saved.reviewDismissed||{};state.topicStats=saved.topicStats||{};if(!Object.keys(state.topicStats).length){bank.forEach(q=>{const old=state.answers[String(q.id)]||state.answers[q.id];if(old&&typeof old.correct==='boolean')state.topicStats[String(q.id)]={correct:old.correct?1:0,wrong:old.correct?0:1,attempts:1,lastAt:0}})}let savedSession=saved.session&&saved.session.mode==='learn'?saved.session:null;
 function persist(preserveSession=false){
   let session=(state.page==='practice'&&state.started)||(preserveSession&&state.started)?{mode:'learn',list:state.list,index:state.index,selected:state.selected,checked:state.checked,runAnswers:state.runAnswers,runTimes:state.runTimes,seconds:state.seconds,questionStartedAt:state.questionStartedAt,optionSeed:state.optionSeed}:null;
-  localStorage.setItem('hg-progress',JSON.stringify({answers:state.answers,learningCorrectCount:state.learningCorrectCount,mistakes:state.mistakes,reviewCards:state.reviewCards,topicStats:state.topicStats,markedPool:state.markedPool,session}));
+  localStorage.setItem('hg-progress',JSON.stringify({answers:state.answers,learningCorrectCount:state.learningCorrectCount,mistakes:state.mistakes,reviewCards:state.reviewCards,reviewDismissed:state.reviewDismissed,topicStats:state.topicStats,markedPool:state.markedPool,session}));
   savedSession=session
  }
  function mistakeIds(){return bank.filter(q=>(state.mistakes[q.id]||state.mistakes[String(q.id)]||0)>0).map(q=>q.id)}
 function recordReviewCard(q,correct,elapsed){
  if(correct&&elapsed<10)return;
- const key=String(q.id),old=state.reviewCards[key]||{};
+ const key=String(q.id),old=state.reviewCards[key]||{};delete state.reviewDismissed[key];
  const option=q.options.find(o=>o.key===q.answer);
  state.reviewCards[key]={id:q.id,question:q.question,answer:q.answer,answerText:option?option.text:'',explanation:q.explanation,category:categoryName(q.category),createdAt:old.createdAt||Date.now(),updatedAt:Date.now(),attempts:(old.attempts||0)+1,reason:!correct?'Yanlış cevap': 'Yanıtlarken zorlanıldı',interval:old.interval||0,repetitions:old.repetitions||0,dueAt:Math.min(old.dueAt||Date.now(),Date.now()),lastReviewed:old.lastReviewed||null};
 }
 function reviewCardList(){return Object.values(state.reviewCards||{}).sort((a,b)=>(a.dueAt||0)-(b.dueAt||0))}
-function dueReviewCards(){let now=Date.now();return reviewCardList().filter(card=>(card.dueAt||0)<=now)}
+function dueReviewCards(){let now=Date.now();return reviewCardList().filter(card=>(card.dueAt||0)<=now&&!state.reviewDismissed[String(card.id)])}
 function doneCount(){return Object.keys(state.answers).length}
 function correctCount(){return Object.values(state.answers).filter(a=>a.correct).length}
 function uniqueCorrectCount(){return bank.filter(q=>{const v=state.topicStats[String(q.id)]||{};const a=state.answers[String(q.id)]||state.answers[q.id];return Number(v.correct)>0||!!(a&&a.correct)}).length}
@@ -154,7 +154,7 @@ function review(){
     </span>
    </span>
   </button>
-  <div class="review-navigation"><button type="button" class="btn btn-secondary" id="reviewPrev" ${number===1?'disabled':''}>← Önceki</button><span>${number} / ${cards.length}</span><button type="button" class="btn btn-primary" id="reviewNext" ${number===cards.length?'disabled':''}>Sonraki →</button></div>
+  <div class="review-card-remove-row"><button type="button" class="btn btn-secondary" id="reviewRemove">✕ Kartı kaldır</button><span>Yalnızca tekrar listesinden kaldırılır.</span></div>\n  <div class="review-navigation"><button type="button" class="btn btn-secondary" id="reviewPrev" ${number===1?'disabled':''}>← Önceki</button><span>${number} / ${cards.length}</span><button type="button" class="btn btn-primary" id="reviewNext" ${number===cards.length?'disabled':''}>Sonraki →</button></div>
  </section>`;
  $('#reviewFlipCard').onclick=()=>{
   state.reviewFlipped=!state.reviewFlipped;
@@ -168,7 +168,7 @@ function review(){
   $('#reviewFlipCard').classList.toggle('is-flipped',state.reviewFlipped);
   $('#reviewFlipCard').setAttribute('aria-label',state.reviewFlipped?'Soruyu görmek için karta dokun':'Cevabı görmek için karta dokun')
  };
- $('#reviewPrev').onclick=()=>{if(state.reviewIndex>0){state.reviewIndex--;state.reviewFlipped=false;review()}};
+ $('#reviewRemove').onclick=()=>{if(!confirm('Bu kartı tekrar listesinden kaldırmak istiyor musun? Soru havuzu ve performans kayıtların korunur.'))return;state.reviewDismissed[String(card.id)]=true;persist();state.reviewFlipped=false;review()};\n $('#reviewPrev').onclick=()=>{if(state.reviewIndex>0){state.reviewIndex--;state.reviewFlipped=false;review()}};
  $('#reviewNext').onclick=()=>{if(state.reviewIndex<cards.length-1){state.reviewIndex++;state.reviewFlipped=false;review()}};
 }
 function markedQuestionsPage(){
