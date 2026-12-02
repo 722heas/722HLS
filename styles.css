@@ -1056,6 +1056,7 @@ body:not(.light) #themeBtn{color:#f3c96e;background:linear-gradient(145deg,#142b
 .exam-info-copy{position:relative;z-index:1;max-width:780px}
 .exam-info-heading{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:#ffe08a;font:850 15px Manrope,sans-serif;letter-spacing:.15px;text-shadow:0 1px 8px #0005}
 .exam-info-heading:before{content:"";width:5px;height:17px;border-radius:5px;background:linear-gradient(#82e4dc,#4aa8d0);box-shadow:0 0 12px #75ddd966;animation:examInfoPulse 3s ease-in-out infinite}
+.exam-info-highlight{color:#ffe2a0;font-weight:750;background:linear-gradient(180deg,transparent 58%,#d9a44130 58%);padding:0 2px;border-radius:3px;text-shadow:0 1px 2px #0003;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .exam-info-copy p{margin:0;color:#f4f8fc;font-size:13.5px;font-weight:550;line-height:1.8;max-width:720px;text-shadow:0 1px 2px #0004}
 .exam-info-warning{display:block;margin-top:12px;padding:8px 11px;border-left:3px solid #ffd36b;border-radius:0 8px 8px 0;background:#071a2b80;color:#ffe6a8;font-size:13px;font-weight:800;line-height:1.6;text-shadow:0 1px 2px #0005}
 body.light .exam-info-card{background:linear-gradient(115deg,#173d55 0%,#1a5965 100%);border-color:#4a9eaa55;box-shadow:0 8px 22px #17334a14}
