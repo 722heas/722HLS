@@ -1279,3 +1279,13 @@ body.light .review-status-pill.is-reviewed{color:#187e64;background:#e7f7f1;bord
 
 /* Review card remove action */
 .review-card-remove-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}.review-card-remove-row .btn{border-color:rgba(224,111,111,.28);color:var(--muted,#9aa6b8);background:transparent}.review-card-remove-row .btn:hover{border-color:rgba(224,111,111,.65);color:#e47b7b;background:rgba(224,111,111,.07)}.review-card-remove-row>span{font-size:11px;color:var(--muted,#8793a5)}body.light .review-card-remove-row .btn{border-color:rgba(190,75,75,.25);color:#687386}body.light .review-card-remove-row .btn:hover{color:#b94e4e;background:rgba(190,75,75,.06)}@media(max-width:520px){.review-card-remove-row{gap:7px;flex-direction:column}.review-card-remove-row>span{font-size:10px}}
+
+/* Four clear metrics in the homepage progress overview */
+.progress-overview-card .progress-stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.progress-overview-card .progress-stats-grid .stat{display:flex;min-height:88px;flex-direction:column;justify-content:center;align-items:center;padding:12px 7px}
+.progress-overview-card .progress-stats-grid .stat strong{font-size:clamp(20px,4vw,28px);line-height:1.1}
+.progress-overview-card .progress-stats-grid .stat span{max-width:100%;font-size:clamp(8px,.85vw,9px);line-height:1.4;text-align:center;letter-spacing:.25px}
+.progress-overview-card .progress-stats-grid .stat-success{border-color:#63d8c44a;background:linear-gradient(145deg,#38bda51b,#38bda508)}
+.progress-overview-card .progress-stats-grid .stat-success strong{color:#78e0cf}
+body.light .progress-overview-card .progress-stats-grid .stat-success strong{color:#168e83}
+@media(max-width:560px){.progress-overview-card .progress-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.progress-overview-card .progress-stats-grid .stat{min-height:78px;padding:10px 7px}.progress-overview-card .progress-stats-grid .stat span{font-size:9px}}
