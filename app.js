@@ -88,11 +88,11 @@ function adminPanel(){
 }
 function badgeDefinitions(){let answered=doneCount(),topics=topicMapData(),mastered=topics.filter(g=>g.attempts>=5&&g.rate>=80).length;return [{icon:'✈',name:'İlk Adım',desc:'İlk 5 sorunu cevapla',ok:answered>=5},{icon:'◈',name:'25 Soru',desc:'25 farklı soruyu cevapla',ok:answered>=25},{icon:'◆',name:'100 Soru',desc:'100 farklı soruyu cevapla',ok:answered>=100},{icon:'★',name:'250 Soru',desc:'250 farklı soruyu cevapla',ok:answered>=250},{icon:'◎',name:'Konu Kaşifi',desc:'En az 3 konuda güçlü seviyeye ulaş',ok:mastered>=3}]}
  function earnedBadges(){return badgeDefinitions().filter(b=>b.ok)}
-function training(){let missed=mistakeIds(),cards=reviewCardList(),dueCards=dueReviewCards();let topics=topicMapData(),answered=topics.reduce((n,g)=>n+g.attempts,0),accuracy=answered?Math.round(topics.reduce((n,g)=>n+g.correct,0)/answered*100):0,coverage=topics.reduce((n,g)=>n+g.coverage,0);app.innerHTML=`<div class="eyebrow">SORU ÇÖZME ALANI</div><h1 class="page-title">Soru çözme merkezi</h1><p class="muted">Soru çözmeye başla, yanlışlarını pekiştir ve konu bazlı gelişimini takip et.</p><div class="training-banner"><b>✈　HG-722 • Güvenlik Operasyonları</b><small>Havacılık güvenliği soru bankası</small></div><button class="learning-launch-card" id="learnStart" aria-label="Öğrenerek ilerle, eğitime başla">
+function training(){let missed=mistakeIds(),cards=reviewCardList(),dueCards=dueReviewCards();let topics=topicMapData(),answered=topics.reduce((n,g)=>n+g.attempts,0),accuracy=answered?Math.round(topics.reduce((n,g)=>n+g.correct,0)/answered*100):0,coverage=topics.reduce((n,g)=>n+g.coverage,0);app.innerHTML=`<div class="eyebrow">SORU ÇÖZME ALANI</div><h1 class="page-title">Soru çözme merkezi</h1><p class="muted">Soru çözmeye başla, yanlışlarını pekiştir ve konu bazlı gelişimini takip et.</p><div class="training-banner"><b>✈　HG-722 • Güvenlik Operasyonları</b><small>Havacılık güvenliği soru bankası</small></div><button class="learning-launch-card" id="learnStart" aria-label="Soruları çözmeye başla">
  <span class="learning-card-orbit orbit-one"></span><span class="learning-card-orbit orbit-two"></span>
  <div class="learning-launch-copy">
   <span class="learning-mode-label"><i></i> SORU ÇÖZME</span>
-  <h2>Öğrenerek<br><em>ilerle.</em></h2>
+  <h2>Soruları çöz,<br><em>geliş.</em></h2>
   <p>Her soruyu çöz, doğru yanıtı keşfet ve açıklamalarla bilgini kalıcı hâle getir.</p>
   <span class="learning-launch-action">Soru çözmeye başla <b>↗</b></span>
  </div>
