@@ -1266,3 +1266,13 @@ body.light .marked-search-wrap,body.light .marked-tools>select{background:#fff;b
 body.light .marked-option{background:#ffffff12;border-color:#b7d1d4;color:#e8f2f4}
 body.light .marked-option.is-correct{border-color:#64c9a7;background:#2eaa801f;color:#eafff6}
 @media(max-width:520px){.marked-tools{grid-template-columns:1fr;gap:8px}.marked-tools>select{min-height:44px}.marked-deck{margin-top:12px}.marked-options{max-height:235px}.marked-card-actions{justify-content:stretch}.marked-card-actions .btn{width:100%}}
+
+
+/* Review progress: persistent viewed-state indicator */
+.review-status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 13px}
+.review-status-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.1px}
+.review-status-pill.is-reviewed{color:#69d8b5;background:#35bd9414;border-color:#54c9a34d}
+.review-status-pill.is-pending{color:var(--muted);background:var(--panel2)}
+.review-status-count{color:var(--muted);font-size:10px;font-weight:750;font-variant-numeric:tabular-nums}
+body.light .review-status-pill.is-reviewed{color:#187e64;background:#e7f7f1;border-color:#a8ddca}
+@media(max-width:420px){.review-status-row{align-items:flex-start}.review-status-pill{font-size:9px;padding:6px 8px}.review-status-count{font-size:9px;padding-top:7px}}
