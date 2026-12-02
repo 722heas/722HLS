@@ -168,7 +168,8 @@ function review(){
   $('#reviewFlipCard').classList.toggle('is-flipped',state.reviewFlipped);
   $('#reviewFlipCard').setAttribute('aria-label',state.reviewFlipped?'Soruyu görmek için karta dokun':'Cevabı görmek için karta dokun')
  };
- $('#reviewRemove').onclick=()=>{if(!confirm('Bu kartı tekrar listesinden kaldırmak istiyor musun? Soru havuzu ve performans kayıtların korunur.'))return;state.reviewDismissed[String(card.id)]=true;persist();state.reviewFlipped=false;review()};\n $('#reviewPrev').onclick=()=>{if(state.reviewIndex>0){state.reviewIndex--;state.reviewFlipped=false;review()}};
+ $('#reviewRemove').onclick=()=>{if(!confirm('Bu kartı tekrar listesinden kaldırmak istiyor musun? Soru havuzu ve performans kayıtların korunur.'))return;state.reviewDismissed[String(card.id)]=true;persist();state.reviewFlipped=false;review()};
+ $('#reviewPrev').onclick=()=>{if(state.reviewIndex>0){state.reviewIndex--;state.reviewFlipped=false;review()}};
  $('#reviewNext').onclick=()=>{if(state.reviewIndex<cards.length-1){state.reviewIndex++;state.reviewFlipped=false;review()}};
 }
 function markedQuestionsPage(){
