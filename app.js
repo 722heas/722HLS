@@ -196,7 +196,7 @@ function adminPanel(){
   const group=isBank?item.category:item.topic;
   return hay.toLocaleLowerCase('tr').includes(adminContentSearch.toLocaleLowerCase('tr'))&&(!adminContentFilter||group===adminContentFilter);
  });
- const adminPageSize=20,adminPageCount=Math.max(1,Math.ceil(filtered.length/adminPageSize));adminContentPage=Math.min(Math.max(1,adminContentPage),adminPageCount);const visibleItems=filtered.slice((adminContentPage-1)*adminPageSize,adminContentPage*adminPageSize);
+ const adminPageSize=10,adminPageCount=Math.max(1,Math.ceil(filtered.length/adminPageSize));adminContentPage=Math.min(Math.max(1,adminContentPage),adminPageCount);const visibleItems=filtered.slice((adminContentPage-1)*adminPageSize,adminContentPage*adminPageSize);
  if(!data.some(x=>String(x.id)===String(adminSelectedId)))adminSelectedId=data[0]?.id??null;
  const selected=data.find(x=>String(x.id)===String(adminSelectedId))||filtered[0]||null;
  if(selected)adminSelectedId=selected.id;
