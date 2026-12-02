@@ -1276,3 +1276,6 @@ body.light .marked-option.is-correct{border-color:#64c9a7;background:#2eaa801f;c
 .review-status-count{color:var(--muted);font-size:10px;font-weight:750;font-variant-numeric:tabular-nums}
 body.light .review-status-pill.is-reviewed{color:#187e64;background:#e7f7f1;border-color:#a8ddca}
 @media(max-width:420px){.review-status-row{align-items:flex-start}.review-status-pill{font-size:9px;padding:6px 8px}.review-status-count{font-size:9px;padding-top:7px}}
+
+/* Review card remove action */
+.review-card-remove-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}.review-card-remove-row .btn{border-color:rgba(224,111,111,.28);color:var(--muted,#9aa6b8);background:transparent}.review-card-remove-row .btn:hover{border-color:rgba(224,111,111,.65);color:#e47b7b;background:rgba(224,111,111,.07)}.review-card-remove-row>span{font-size:11px;color:var(--muted,#8793a5)}body.light .review-card-remove-row .btn{border-color:rgba(190,75,75,.25);color:#687386}body.light .review-card-remove-row .btn:hover{color:#b94e4e;background:rgba(190,75,75,.06)}@media(max-width:520px){.review-card-remove-row{gap:7px;flex-direction:column}.review-card-remove-row>span{font-size:10px}}
