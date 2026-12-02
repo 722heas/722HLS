@@ -162,7 +162,7 @@ function learningMap(){
  if($('#startWeakTopic'))$('#startWeakTopic').onclick=()=>start('learn',weak[0].ids);
  if($('#mapStartTraining'))$('#mapStartTraining').onclick=()=>go('training');
 }
-let adminContentTab='home',adminSelectedId=null,adminContentSearch='',adminContentView='list';
+let adminContentTab='home',adminSelectedId=null,adminContentSearch='',adminContentFilter='',adminContentView='list';
 function adminPanel(){
  const db=window.AeroGuardLocalDB;
  if(!db){app.innerHTML='<div class="panel"><h2>Yönetim verisi kullanılamıyor</h2><p class="muted">Yerel veri modülü yüklenemedi.</p></div>';return}
