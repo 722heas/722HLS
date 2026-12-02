@@ -1322,3 +1322,10 @@ body.light .exam-notes-source{background:linear-gradient(125deg,#fffaf0,#f7f4ec 
 body.light .exam-notes-source h2{color:#243246}
 body.light .exam-notes-source p{color:#536276}
 @media(max-width:420px){.exam-notes-source{gap:11px;padding:16px 14px}.exam-notes-source-icon{flex-basis:31px;width:31px;height:31px}}
+
+
+/* Compact, semantic icons for homepage progress metrics */
+.progress-overview-card .progress-stats-grid .stat .progress-stat-icon{display:grid;place-items:center;width:30px;height:30px;margin:0 0 7px;border:1px solid rgba(91,190,190,.22);border-radius:10px;background:rgba(69,190,177,.09);color:#65cfc1}
+.progress-overview-card .progress-stats-grid .stat .progress-stat-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.progress-overview-card .progress-stats-grid .stat-success .progress-stat-icon{color:#78e0cf;border-color:#63d8c44a;background:rgba(56,189,165,.13)}
+body.light .progress-overview-card .progress-stats-grid .stat .progress-stat-icon{color:#168e83;border-color:rgba(22,142,131,.2);background:rgba(22,142,131,.07)}
