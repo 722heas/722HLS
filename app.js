@@ -173,5 +173,24 @@ function result(){
  app.innerHTML=`<div class="panel result-summary"><div class="eyebrow" style="text-align:center">SORU ÇÖZME TAMAMLANDI</div><h1 style="font:800 25px Manrope;text-align:center;margin:9px 0">Çalışma özeti</h1><div class="result-ring" style="--score:${rate*3.6}deg"><div><strong>${rate}</strong><span>BAŞARI</span></div></div><div class="stats-grid"><div class="stat"><strong>${correct}</strong><span>Doğru</span></div><div class="stat"><strong>${wrong}</strong><span>Yanlış</span></div><div class="stat"><strong>${total-answered}</strong><span>Yanıtlanmayan</span></div></div><p class="muted small" style="text-align:center">Bu oturumda ${answered} soru yanıtladın.</p></div>${wrongCards?'<div class="section-head"><h2>Tekrar etmen gereken sorular</h2></div>'+wrongCards:'<div class="panel empty">Harika! Bu oturumdaki tüm cevapların doğru.</div>'}<button class="btn btn-primary btn-block" id="again">Yeniden soru çöz</button><button class="btn btn-secondary btn-block" id="home" style="margin-top:9px">Ana sayfaya dön</button>`;
  $('#again').onclick=()=>start('learn');$('#home').onclick=()=>go('home')
 }
+
+ // Header controls: navigation menu and persistent light/dark theme.
+ const navMenuBtn=document.getElementById('navMenuBtn');
+ const mainNav=document.getElementById('mainNav');
+ const themeBtn=document.getElementById('themeBtn');
+ const sunIcon='<svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56m11.02 11.02 1.56 1.56M2 12h2.2m15.6 0H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>';
+ const moonIcon='<svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>';
+ function closeNav(){if(!mainNav||!navMenuBtn)return;mainNav.classList.remove('open');navMenuBtn.setAttribute('aria-expanded','false');navMenuBtn.setAttribute('aria-label','Menüyü aç')}
+ if(navMenuBtn&&mainNav){
+  navMenuBtn.addEventListener('click',()=>{const open=!mainNav.classList.contains('open');mainNav.classList.toggle('open',open);navMenuBtn.setAttribute('aria-expanded',String(open));navMenuBtn.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç')});
+  mainNav.addEventListener('click',e=>{const item=e.target.closest('.nav-item[data-page]');if(!item)return;closeNav();go(item.dataset.page)});
+  document.addEventListener('click',e=>{if(mainNav.classList.contains('open')&&!mainNav.contains(e.target)&&!navMenuBtn.contains(e.target))closeNav()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
+ }
+ function applyTheme(light){document.body.classList.toggle('light',light);if(themeBtn){themeBtn.innerHTML=light?moonIcon:sunIcon;themeBtn.setAttribute('aria-label',light?'Koyu temaya geç':'Açık temaya geç');themeBtn.title=light?'Koyu tema':'Açık tema'}}
+ let savedTheme=null;try{savedTheme=localStorage.getItem('hg-theme')}catch{}
+ applyTheme(savedTheme==='light');
+ if(themeBtn)themeBtn.addEventListener('click',()=>{const light=!document.body.classList.contains('light');applyTheme(light);try{localStorage.setItem('hg-theme',light?'light':'dark')}catch{}});
+
 home();
 })();
