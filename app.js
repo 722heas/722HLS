@@ -94,8 +94,8 @@ function examNotesPage(){
  app.innerHTML=`<div class="eyebrow">HG-722 / SINAV HATIRLATMALARI</div><h1 class="page-title">Sınav Notları</h1>
  <section class="exam-notes-source" role="note" aria-label="Kaynak bilgilendirmesi">
   <div class="exam-notes-source-icon" aria-hidden="true">i</div>
-  <div class="exam-notes-source-content"><span class="exam-notes-source-kicker">KAYNAK BİLGİLENDİRMESİ</span><h2>Sınav sonrası hatırlanan sorular</h2>
-  <p>Bu sorular, daha önce sınava katılan kişilerin sınav sonrasında hatırlayarak paylaştığı bilgilerden derlenmiştir. Soruların gerçek sınavda aynen sorulacağı garanti edilmemektedir.</p></div>
+  <div class="exam-notes-source-content"><span class="exam-notes-source-kicker">KAYNAK BİLGİLENDİRMESİ</span>
+  <p>Bu sorular, daha önce sınava katılan kişilerin sınav sonrasında hatırlayarak paylaştığı bilgilerden derlenmiştir. <strong class="exam-notes-guarantee">Soruların gerçek sınavda aynen sorulacağı garanti edilmemektedir.</strong></p></div>
  </section>
  <div class="exam-notes-progress"><div class="exam-notes-progress-meta"><span>NOTLAR</span><b>${index+1} / ${total}</b></div><div class="exam-notes-progress-track"><span style="width:${progress}%"></span></div></div>
  <article class="exam-note-card exam-note-single"><div class="exam-note-card-top"><span class="exam-note-topic">${esc(n.topic)}</span><span class="exam-note-index">SORU ${String(n.id).padStart(2,'0')}</span></div>
