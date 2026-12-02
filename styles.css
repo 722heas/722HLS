@@ -1503,3 +1503,7 @@ body.light .exam-notes-progress-meta b{color:#263b50}
 body.light .exam-notes-progress-track{background:#dfe8ec}
 body.light .exam-note-index{color:#728394}
 @media(max-width:390px){.exam-note-single{padding:16px 14px;min-height:215px}.exam-note-single .exam-note-question h2{font-size:15px}.exam-note-single .exam-note-answer{padding:13px 12px}.exam-notes-navigation{gap:9px}}
+
+/* Soru kökündeki olumsuzluk ve belirleyici son ifadeler */
+.exam-note-question .exam-question-emphasis{display:inline;color:#f0bd62;font-weight:950;text-decoration:underline;text-decoration-color:#d8a94d;text-decoration-thickness:2px;text-underline-offset:3px}
+body.light .exam-note-question .exam-question-emphasis{color:#a45b08;text-decoration-color:#c98a2d}
