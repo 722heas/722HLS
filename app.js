@@ -80,10 +80,10 @@ function showAdminLogin(){
  $('#adminLoginCancel').onclick=()=>go('home');
  input.focus();
 }
-function go(page){if(state.page==='admin'&&page!=='admin')adminUnlocked=false;if(page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.started&&state.page==='practice'&&page!=='practice')persist(true);if(page==='review'){state.reviewIndex=0;state.reviewTotal=dueReviewCards().length;state.reviewFlipped=false}state.page=page;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
+function go(page){if(state.page==='admin'&&page!=='admin')adminUnlocked=false;if(page==='admin'&&!adminUnlocked){state.page='admin';history.pushState({page},'',`#${page}`);showAdminLogin();return}if(state.started&&state.page==='practice'&&page!=='practice')persist(true);if(page==='review'){state.reviewIndex=0;state.reviewTotal=dueReviewCards().length;state.reviewFlipped=false}state.page=page;history.pushState({page},'',`#${page}`);document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
 function current(){return bank.find(q=>q.id===state.list[state.index])}
 function displayOptions(q){let items=q.options.slice(),h=2166136261;for(const ch of String(state.optionSeed||1)+':'+String(q.id)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}let seed=h>>>0;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};for(let i=items.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items.map((o,i)=>({...o,label:String.fromCharCode(65+i)}))}
-function render(){if(state.page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.page==='home')home();else if(state.page==='training')training();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='notes')examNotesPage();else if(state.page==='admin')adminPanel();else home()}
+function render(){const route=location.hash.replace(/^#/,'');if(route&&route!==state.page)history.replaceState({page:state.page},'',`#${state.page}`);if(state.page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.page==='home')home();else if(state.page==='training')training();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='notes')examNotesPage();else if(state.page==='admin')adminPanel();else home()}
 
 
 function formatExamQuestion(text){
@@ -341,5 +341,19 @@ function result(){
  applyTheme(savedTheme==='light');
  if(themeBtn)themeBtn.addEventListener('click',()=>{const light=!document.body.classList.contains('light');applyTheme(light);try{localStorage.setItem('hg-theme',light?'light':'dark')}catch{}});
 
-home();
+// Restore the current application section from the URL after refresh; hash routing works on GitHub Pages.
+const validPages=['home','training','practice','result','review','marked','notes','admin'];
+const initialPage=location.hash.replace(/^#/,'');
+if(validPages.includes(initialPage))state.page=initialPage;
+if(state.page==='practice'&&savedSession&&Array.isArray(savedSession.list)&&savedSession.list.length){
+ const validList=savedSession.list.filter(id=>bank.some(q=>String(q.id)===String(id)));
+ if(validList.length){state.list=validList;state.index=Math.min(Math.max(0,Number(savedSession.index)||0),validList.length-1);state.selected=savedSession.selected||null;state.checked=!!savedSession.checked;state.runAnswers=savedSession.runAnswers||{};state.runTimes=savedSession.runTimes||{};state.seconds=Number(savedSession.seconds)||15;state.questionStartedAt=Number(savedSession.questionStartedAt)||Date.now();state.optionSeed=Number(savedSession.optionSeed)||1;state.started=true;}
+ else state.page='home';
+}else if(state.page==='practice'){state.page='home'}
+if(!validPages.includes(location.hash.replace(/^#/,'')))history.replaceState({page:state.page},'',`#${state.page}`);
+window.addEventListener('hashchange',()=>{const page=location.hash.replace(/^#/,'');if(validPages.includes(page)&&page!==state.page){if(state.started&&state.page==='practice')persist(true);state.page=page;if(page!=='admin')adminUnlocked=false;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}});
+window.addEventListener('pagehide',()=>{try{sessionStorage.setItem('hg-scroll-'+state.page,String(window.scrollY))}catch{}});
+window.addEventListener('pageshow',()=>{try{const y=Number(sessionStorage.getItem('hg-scroll-'+state.page));if(Number.isFinite(y)&&y>0)window.scrollTo(0,y)}catch{}});
+document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===state.page));
+render();
 })();
