@@ -123,7 +123,40 @@ function stats(){
 }
 function review(){
  const cards=dueReviewCards();
- app.innerHTML=`<div class="eyebrow">TEKRAR / PEKİŞTİRME</div><h1 class="page-title">Tekrar kartları</h1><p class="muted">Yanlış yaptığın veya tekrar etmen gereken sorular burada.</p>${cards.length?cards.map(c=>'<article class="panel review-card"><b>'+esc(c.category||'Soru')+'</b><h3>'+highlightQuestion(c.question)+'</h3><p><b>Doğru cevap:</b> '+esc(c.answerText||c.answer||'')+'</p><div class="explanation">'+esc(c.explanation||'')+'</div></article>').join(''):'<div class="panel empty">Şu anda tekrar etmen gereken kart yok. Soru çözdükçe kartların burada görünecek.</div>'}`;
+ if(!cards.length){
+  state.reviewIndex=0;state.reviewFlipped=false;
+  app.innerHTML=`<div class="eyebrow">TEKRAR / PEKİŞTİRME</div><h1 class="page-title">Tekrar kartları</h1><p class="muted">Yanlış yaptığın veya tekrar etmen gereken sorular burada.</p><section class="panel review-empty"><div class="review-empty-mark">✧</div><h2>Şimdilik kartın yok</h2><p class="muted">Soru çözdükçe tekrar etmen gereken kartlar burada birikecek.</p></section>`;
+  return;
+ }
+ state.reviewIndex=Math.min(Math.max(0,state.reviewIndex),cards.length-1);
+ const card=cards[state.reviewIndex],number=state.reviewIndex+1;
+ const answer=card.answerText||card.answer||'Cevap bilgisi bulunamadı.';
+ const note=String(card.explanation||'').trim();
+ app.innerHTML=`<div class="eyebrow">TEKRAR / PEKİŞTİRME</div><h1 class="page-title">Tekrar kartları</h1><p class="muted">Kartın ön yüzündeki soruyu düşün. Cevabı görmek için karta dokun.</p>
+ <section class="review-deck">
+  <div class="review-deck-top"><span class="review-total-label">TOPLAM KART</span><strong>${cards.length} <small>KART</small></strong></div>
+  <div class="review-progress-track"><i style="width:${number/cards.length*100}%"></i></div>
+  <div class="review-counter"><span>${esc(card.category||'GENEL SORU')}</span><b>${number} <i>/</i> ${cards.length}</b></div>
+  <button type="button" class="review-flashcard ${state.reviewFlipped?'is-flipped':''}" id="reviewFlipCard" aria-label="${state.reviewFlipped?'Soruyu görmek için':'Cevabı görmek için'} karta dokun">
+   <span class="review-card-inner">
+    <span class="review-card-face review-card-front">
+     <span class="review-face-kicker"><span class="review-face-dot"></span> SORU</span>
+     <span class="review-question">${highlightQuestion(card.question||'Soru bilgisi bulunamadı.')}</span>
+     <span class="review-tap-hint">↻ <span>Cevabı görmek için dokun</span></span>
+    </span>
+    <span class="review-card-face review-card-back">
+     <span class="review-face-kicker"><span class="review-face-dot"></span> DOĞRU CEVAP</span>
+     <span class="review-answer-text">${esc(answer)}</span>
+     ${note?'<span class="review-note"><b>BİLGİ NOTU</b><span>'+esc(note)+'</span></span>':'<span class="review-no-note">Bu soru için ek bilgi notu bulunmuyor.</span>'}
+     <span class="review-tap-hint">↻ <span>Soruyu görmek için dokun</span></span>
+    </span>
+   </span>
+  </button>
+  <div class="review-navigation"><button type="button" class="btn btn-secondary" id="reviewPrev" ${number===1?'disabled':''}>← Önceki</button><span>${number} / ${cards.length}</span><button type="button" class="btn btn-primary" id="reviewNext" ${number===cards.length?'disabled':''}>Sonraki →</button></div>
+ </section>`;
+ $('#reviewFlipCard').onclick=()=>{state.reviewFlipped=!state.reviewFlipped;$('#reviewFlipCard').classList.toggle('is-flipped',state.reviewFlipped);$('#reviewFlipCard').setAttribute('aria-label',state.reviewFlipped?'Soruyu görmek için karta dokun':'Cevabı görmek için karta dokun')};
+ $('#reviewPrev').onclick=()=>{if(state.reviewIndex>0){state.reviewIndex--;state.reviewFlipped=false;review()}};
+ $('#reviewNext').onclick=()=>{if(state.reviewIndex<cards.length-1){state.reviewIndex++;state.reviewFlipped=false;review()}};
 }
 function markedQuestionsPage(){
  const ids=Object.keys(state.markedPool||{}).filter(id=>state.markedPool[id]),items=ids.map(id=>bank.find(q=>String(q.id)===String(id))).filter(Boolean);
