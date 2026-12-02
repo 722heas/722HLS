@@ -21,19 +21,26 @@ const examNotesData=[
 {id:16,topic:'Patlayıcı ve tehlikeli maddeler',question:'X-Ray cihazında tehlikeli madde tespit edilirse nasıl bir yol izlenir?',kind:'Cevap',answer:'Konveyör bandı durdurulur, bagaj tünel içinde tutulur ve yolcuya dokundurulmaz. Derhal amire ve genel kolluk kuvvetlerine (polis) haber verilir; şüpheli patlayıcı ise çevre emniyeti alınarak bomba imha uzmanı beklenir.'},
 {id:17,topic:'Yolcu ve personel güvenliği',question:'Yönlendirme görevlisi nasıl davranmalıdır?',kind:'Not',answer:'Güler yüzlü (ayrıca nazik, sabırlı, yardımsever ve açık yönlendirici).'}
 ];
+const defaultContentSnapshot={bank:JSON.parse(JSON.stringify(bank)),notes:JSON.parse(JSON.stringify(examNotesData))};
 // Load administrator-edited content overrides from this browser so edits survive refreshes.
 function applyContentOverrides(){
  try{
   const data=JSON.parse(localStorage.getItem('hg-content-overrides')||'{}');
-  if(data.bank&&typeof data.bank==='object')bank.forEach(q=>{const v=data.bank[String(q.id)];if(v&&typeof v==='object')Object.assign(q,JSON.parse(JSON.stringify(v)))});
-  if(data.notes&&typeof data.notes==='object')examNotesData.forEach(n=>{const v=data.notes[String(n.id)];if(v&&typeof v==='object')Object.assign(n,JSON.parse(JSON.stringify(v)))});
+  if(Array.isArray(data.bank))bank.splice(0,bank.length,...data.bank.map(x=>JSON.parse(JSON.stringify(x))));
+  else if(data.bank&&typeof data.bank==='object')bank.forEach(q=>{const v=data.bank[String(q.id)];if(v&&typeof v==='object')Object.assign(q,JSON.parse(JSON.stringify(v)))});
+  if(Array.isArray(data.notes))examNotesData.splice(0,examNotesData.length,...data.notes.map(x=>JSON.parse(JSON.stringify(x))));
+  else if(data.notes&&typeof data.notes==='object')examNotesData.forEach(n=>{const v=data.notes[String(n.id)];if(v&&typeof v==='object')Object.assign(n,JSON.parse(JSON.stringify(v)))});
  }catch(error){console.warn('İçerik düzenlemeleri yüklenemedi.',error)}
 }
 function saveContentOverrides(){
- const data={bank:{},notes:{}};
- bank.forEach(q=>data.bank[String(q.id)]={category:q.category,question:q.question,options:q.options.map(o=>({key:o.key,text:o.text})),answer:q.answer,explanation:q.explanation||''});
- examNotesData.forEach(n=>data.notes[String(n.id)]={topic:n.topic,question:n.question,kind:n.kind,answer:n.answer});
+ const data={bank:JSON.parse(JSON.stringify(bank)),notes:JSON.parse(JSON.stringify(examNotesData))};
  localStorage.setItem('hg-content-overrides',JSON.stringify(data));
+}
+function resetContentOverrides(tab){
+ const source=tab==='bank'?defaultContentSnapshot.bank:defaultContentSnapshot.notes;
+ const target=tab==='bank'?bank:examNotesData;
+ target.splice(0,target.length,...JSON.parse(JSON.stringify(source)));
+ saveContentOverrides();
 }
 applyContentOverrides();
 let state={page:'home',mode:'learn',list:bank.map(q=>q.id),index:0,selected:null,checked:false,answers:{},learningCorrectCount:0,runAnswers:{},runTimes:{},reviewCards:{},reviewDismissed:{},topicStats:{},reviewIndex:0,reviewTotal:0,reviewFlipped:false,markedIndex:0,markedFlipped:false,markedQuestions:{},markedPool:{},markedPage:1,markedSearch:'',markedCategory:'Tümü',dailyRun:false,filter:'Tümü',timer:null,seconds:0,started:false,questionStartedAt:0,optionSeed:1};
@@ -154,9 +161,32 @@ function adminPanel(){
   editor='<form id="adminContentForm" class="admin-content-form"><label>Not başlığı / konu<input name="topic" value="'+safe(selected.topic)+'" required></label><label>Soru / hatırlatma<textarea name="question" rows="4" required>'+safe(selected.question)+'</textarea></label><label>Kayıt türü<select name="kind"><option '+(selected.kind==='Not'?'selected':'')+'>Not</option><option '+(selected.kind==='Cevap'?'selected':'')+'>Cevap</option></select></label><label>Cevap / açıklama<textarea name="answer" rows="5" required>'+safe(selected.answer)+'</textarea></label><button class="btn btn-primary btn-block" type="submit">Değişiklikleri kaydet</button></form>';
  }else editor='<p class="muted">Düzenlemek için soldan bir kayıt seç.</p>';
  app.innerHTML='<style>.admin-content-panel{overflow:hidden}.admin-content-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.admin-content-layout{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(0,1.5fr);gap:18px;margin-top:16px}.admin-content-list,.admin-content-editor{min-width:0}.admin-search-label,.admin-content-form label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700;color:var(--text,#e8eef6);margin-bottom:13px}.admin-search-label input,.admin-content-form input,.admin-content-form textarea,.admin-content-form select{width:100%;box-sizing:border-box;border:1px solid var(--line,rgba(148,163,184,.25));border-radius:11px;padding:11px 12px;background:var(--surface-2,rgba(255,255,255,.04));color:inherit;font:inherit;font-weight:400}.admin-content-form textarea{resize:vertical;line-height:1.5}.admin-content-items{display:flex;flex-direction:column;gap:6px;max-height:590px;overflow:auto;padding-right:3px}.admin-content-item{display:flex;align-items:flex-start;gap:9px;text-align:left;width:100%;padding:10px;border:1px solid var(--line,rgba(148,163,184,.2));border-radius:10px;background:transparent;color:inherit;cursor:pointer}.admin-content-item b{flex:0 0 auto;color:var(--accent,#70d9d0)}.admin-content-item span{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.admin-content-item.is-active{border-color:var(--accent,#70d9d0);background:rgba(85,205,190,.09)}.admin-content-editor{border:1px solid var(--line,rgba(148,163,184,.2));border-radius:13px;padding:15px}.admin-content-editor-head h2{margin:4px 0 15px;font-size:18px}.admin-content-options{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:4px 0 10px}.admin-content-options>b{grid-column:1/-1;margin-bottom:10px}.admin-export-actions{display:flex;gap:9px;flex-wrap:wrap}.admin-export-actions .btn{flex:1 1 155px}@media(max-width:680px){.admin-content-layout{grid-template-columns:1fr}.admin-content-items{max-height:260px}.admin-content-editor{padding:12px}.admin-content-options{grid-template-columns:1fr}}</style><div class="admin-heading"><div><div class="eyebrow">HGSS / YÖNETİM</div><h1 class="page-title">İçerik yönetimi</h1><p class="muted">Soru havuzunu ve sınav notlarını görüntüle, düzenle ve cihazında sakla.</p></div><span class="admin-role">YÖNETİCİ</span></div>'+
- '<div class="panel admin-content-panel"><div class="admin-content-tabs"><button type="button" data-content-tab="bank" class="btn '+(adminContentTab==='bank'?'btn-primary':'btn-secondary')+'">Soru havuzu ('+bank.length+')</button><button type="button" data-content-tab="notes" class="btn '+(adminContentTab==='notes'?'btn-primary':'btn-secondary')+'">Ders / sınav notları ('+examNotesData.length+')</button></div><p class="muted small">Düzenlemeler bu cihazın tarayıcı hafızasına kaydedilir; kaynak dosyalar otomatik olarak değiştirilmez. Tarayıcı verilerini silmeden önce yedek al.</p><div class="admin-content-layout"><aside class="admin-content-list"><label class="admin-search-label">Kayıtlarda ara<input id="adminContentSearch" type="search" placeholder="Soru, konu veya kelime..." value="'+safe(adminContentSearch)+'"></label><div class="admin-content-items">'+listHtml+'</div><small class="muted">'+filtered.length+' / '+data.length+' kayıt</small></aside><section class="admin-content-editor"><div class="admin-content-editor-head"><div><div class="eyebrow">KAYIT DÜZENLEME</div><h2>'+(selected?'Kayıt #'+safe(selected.id):'Kayıt seçilmedi')+'</h2></div></div>'+editor+'</section></div></div>'+
+ '<div class="panel admin-content-panel"><div class="admin-content-tabs"><button type="button" data-content-tab="bank" class="btn '+(adminContentTab==='bank'?'btn-primary':'btn-secondary')+'">Soru havuzu ('+bank.length+')</button><button type="button" data-content-tab="notes" class="btn '+(adminContentTab==='notes'?'btn-primary':'btn-secondary')+'">Ders / sınav notları ('+examNotesData.length+')</button></div><div class="admin-export-actions" style="margin:12px 0"><button type="button" class="btn btn-primary" id="adminAddContent">+ Yeni '+(adminContentTab==='bank'?'soru':'not')+' ekle</button><button type="button" class="btn btn-secondary" id="adminDeleteContent" '+(!selected?'disabled':'')+'>Seçili kaydı sil</button><button type="button" class="btn btn-secondary" id="adminResetContent">Bu havuzu varsayılana döndür</button></div><p class="muted small">Düzenlemeler bu cihazın tarayıcı hafızasına kaydedilir; kaynak dosyalar otomatik olarak değiştirilmez. Tarayıcı verilerini silmeden önce yedek al.</p><div class="admin-content-layout"><aside class="admin-content-list"><label class="admin-search-label">Kayıtlarda ara<input id="adminContentSearch" type="search" placeholder="Soru, konu veya kelime..." value="'+safe(adminContentSearch)+'"></label><div class="admin-content-items">'+listHtml+'</div><small class="muted">'+filtered.length+' / '+data.length+' kayıt</small></aside><section class="admin-content-editor"><div class="admin-content-editor-head"><div><div class="eyebrow">KAYIT DÜZENLEME</div><h2>'+(selected?'Kayıt #'+safe(selected.id):'Kayıt seçilmedi')+'</h2></div></div>'+editor+'</section></div></div>'+
  '<div class="panel"><h2>Yedekleme ve dışa aktarma</h2><p class="muted">Düzenlenmiş havuzları JSON olarak indir veya yazdırma penceresinden PDF kaydet.</p><div class="admin-export-actions"><button class="btn btn-primary" data-export="bank-json">Soru havuzu JSON</button><button class="btn btn-secondary" data-export="bank-pdf">Soru havuzu PDF</button><button class="btn btn-primary" data-export="notes-json">Notlar JSON</button><button class="btn btn-secondary" data-export="notes-pdf">Notlar PDF</button></div></div>';
  app.querySelectorAll('[data-content-tab]').forEach(btn=>btn.onclick=()=>{adminContentTab=btn.dataset.contentTab;adminSelectedId=null;adminContentSearch='';adminPanel()});
+ const addButton=$('#adminAddContent');
+ if(addButton)addButton.onclick=()=>{
+  const target=adminContentTab==='bank'?bank:examNotesData;
+  const id=target.reduce((max,item)=>Math.max(max,Number(item.id)||0),0)+1;
+  const item=adminContentTab==='bank'
+   ?{id,category:bank[0]?.category||'Havacılık Güvenliğinde Tarama Uygulamaları',question:'Yeni soru metnini yazın.',options:['A','B','C','D','E'].map(key=>({key,text:''})),answer:'A',explanation:''}
+   :{id,topic:'Yeni konu',question:'Yeni not veya hatırlatma',kind:'Not',answer:'Cevap / açıklama'};
+  target.push(item);adminSelectedId=id;adminContentSearch='';saveContentOverrides();adminPanel();
+ };
+ const deleteButton=$('#adminDeleteContent');
+ if(deleteButton)deleteButton.onclick=()=>{
+  const target=adminContentTab==='bank'?bank:examNotesData;
+  const item=target.find(x=>String(x.id)===String(adminSelectedId));if(!item)return;
+  if(!confirm('“'+String(item.question).slice(0,90)+'” kaydını silmek istediğine emin misin?'))return;
+  const at=target.indexOf(item);target.splice(at,1);adminSelectedId=target[Math.min(at,target.length-1)]?.id??null;saveContentOverrides();adminPanel();
+ };
+ const resetButton=$('#adminResetContent');
+ if(resetButton)resetButton.onclick=()=>{
+  const label=adminContentTab==='bank'?'soru havuzunu':'ders / sınav notlarını';
+  if(!confirm('Tüm '+label+' bu tarayıcıdaki varsayılan ilk hâline döndürülecek. Bu havuzdaki yerel düzenlemeler, eklemeler ve silmeler kaybolacak. Devam edilsin mi?'))return;
+  resetContentOverrides(adminContentTab);adminSelectedId=null;adminContentSearch='';adminPanel();
+ };
+
  const search=$('#adminContentSearch');if(search)search.oninput=()=>{adminContentSearch=search.value;const pos=search.selectionStart;adminPanel();const next=$('#adminContentSearch');next.focus();next.setSelectionRange(pos,pos)};
  app.querySelectorAll('[data-content-id]').forEach(btn=>btn.onclick=()=>{adminSelectedId=btn.dataset.contentId;adminPanel()});
  const form=$('#adminContentForm');if(form)form.onsubmit=e=>{
