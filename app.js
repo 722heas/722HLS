@@ -67,7 +67,7 @@ function examNotesPage(){
  <section class="exam-notes-source" role="note" aria-label="Kaynak bilgilendirmesi">
   <div class="exam-notes-source-icon" aria-hidden="true">i</div>
   <div class="exam-notes-source-content"><span class="exam-notes-source-kicker">KAYNAK BİLGİLENDİRMESİ</span><h2>Bu notlar nasıl oluşturuldu?</h2>
-  <p>Bu sorular, daha önce sınava katılan kişilerin sınav sonrasında hatırlayarak paylaştığı bilgilerden derlenmiştir. Soruların gerçek sınavda aynen sorulacağı garanti edilmemektedir. Cevaplar ve seçenekler, çalışma amacıyla düzenlenmiştir.</p></div>
+  <p>Bu sorular, daha önce sınava katılan kişilerin sınav sonrasında hatırlayarak paylaştığı bilgilerden derlenmiştir. Soruların gerçek sınavda aynen sorulacağı garanti edilmemektedir.</p></div>
  </section>
  <section class="panel exam-notes-empty"><span class="exam-notes-empty-icon" aria-hidden="true">▤</span><h2>Henüz yayınlanmış sınav notu yok</h2><p class="muted">Yönetici tarafından incelenip yayımlanan soru ve cevaplar burada listelenecek.</p></section>`;
 }
