@@ -77,9 +77,8 @@ function showAdminLogin(){
 function go(page){if(state.page==='admin'&&page!=='admin')adminUnlocked=false;if(page==='admin'&&!adminUnlocked){showAdminLogin();return}if(page==='review'){state.reviewIndex=0;state.reviewTotal=dueReviewCards().length;state.reviewFlipped=false}state.page=page;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
 function current(){return bank.find(q=>q.id===state.list[state.index])}
 function displayOptions(q){let items=q.options.slice(),h=2166136261;for(const ch of String(state.optionSeed||1)+':'+String(q.id)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}let seed=h>>>0;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};for(let i=items.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items.map((o,i)=>({...o,label:String.fromCharCode(65+i)}))}
-function render(){if(state.page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.page==='home')home();else if(state.page==='training')training();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='badges')badgesPage();else if(state.page==='notes')examNotesPage();else if(state.page==='admin')adminPanel();else home()}
+function render(){if(state.page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.page==='home')home();else if(state.page==='training')training();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='notes')examNotesPage();else if(state.page==='admin')adminPanel();else home()}
 
-function badgesPage(){const badges=badgeDefinitions(),earned=badges.filter(b=>b.ok).length;app.innerHTML=`<div class="eyebrow">BAŞARI KAYITLARI / AŞAMALAR</div><h1 class="page-title">Başarı rozetlerin</h1><p class="muted">Soru çözme çalışmalarındaki ilerlemeni tamamladığın rozetlerle takip et.</p><div class="panel badges-panel"><div class="badges-heading"><div><span class="eyebrow">ROZET DURUMU</span><b>Kazandığın başarılar</b></div><strong>${earned} / ${badges.length}</strong></div><div class="badge-grid">${badges.map(b=>`<div class="badge-item ${b.ok?'unlocked':'locked'}"><span>${b.icon}</span><div><b>${b.name}</b><small>${b.desc}</small></div><i>${b.ok?'✓':'🔒'}</i></div>`).join('')}</div></div>`}
 
 function formatExamQuestion(text){
  const safe=esc(text);
@@ -140,7 +139,6 @@ function adminPanel(){
  function showAdminTab(tab){show(tab)}
 }
 function badgeDefinitions(){let answered=doneCount(),topics=topicMapData(),mastered=topics.filter(g=>g.attempts>=5&&g.rate>=80).length;return [{icon:'✈',name:'İlk Adım',desc:'İlk 5 sorunu cevapla',ok:answered>=5},{icon:'◈',name:'25 Soru',desc:'25 farklı soruyu cevapla',ok:answered>=25},{icon:'◆',name:'100 Soru',desc:'100 farklı soruyu cevapla',ok:answered>=100},{icon:'★',name:'250 Soru',desc:'250 farklı soruyu cevapla',ok:answered>=250},{icon:'◎',name:'Konu Kaşifi',desc:'En az 3 konuda güçlü seviyeye ulaş',ok:mastered>=3}]}
- function earnedBadges(){return badgeDefinitions().filter(b=>b.ok)}
 function chooseQuestionCount(){
  const options=[20,30,40,50];
  const available=bank.length;
