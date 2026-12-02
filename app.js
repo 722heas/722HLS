@@ -41,7 +41,7 @@ async function downloadPublishFiles(){
  const button=$('#adminPublishFiles');
  if(button){button.disabled=true;button.textContent='Dosyalar hazırlanıyor…'}
  try{
-  const [questionResponse,appResponse]=await Promise.all([fetch('./questions.js?v=27',{cache:'no-store'}),fetch('./app.js?v=118',{cache:'no-store'})]);
+  const [questionResponse,appResponse]=await Promise.all([fetch('./questions.js?v=27',{cache:'no-store'}),fetch('./app.js?v=122',{cache:'no-store'})]);
   if(!questionResponse.ok||!appResponse.ok)throw new Error('Kaynak dosyalar sunucudan alınamadı. Sayfayı yenileyip tekrar deneyin.');
   const questionSource=await questionResponse.text();let appSource=await appResponse.text();
   const markerStart='/*__HGSS_NOTES_START__*/',markerEnd='/*__HGSS_NOTES_END__*/',start=appSource.indexOf(markerStart),end=appSource.indexOf(markerEnd);
