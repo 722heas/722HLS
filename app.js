@@ -27,6 +27,8 @@ function reviewCardList(){return Object.values(state.reviewCards||{}).sort((a,b)
 function dueReviewCards(){let now=Date.now();return reviewCardList().filter(card=>(card.dueAt||0)<=now)}
 function doneCount(){return Object.keys(state.answers).length}
 function correctCount(){return Object.values(state.answers).filter(a=>a.correct).length}
+function totalAttemptCount(){return Object.values(state.topicStats||{}).reduce((n,v)=>n+(Number(v.attempts)||0),0)}
+function totalCorrectCount(){return Object.values(state.topicStats||{}).reduce((n,v)=>n+(Number(v.correct)||0),0)}
 let adminUnlocked=false;
 const ADMIN_PASSWORD_SALT='LbvKMGJl8vKoUcKR4ya4pA';
 const ADMIN_PASSWORD_HASH='S-ReEngcTuPrl_hRFAzoRvpkex7gtvfv5SrJzqTMJaY';
@@ -95,13 +97,13 @@ function start(mode='learn',ids=bank.map(q=>q.id)){
  state.mode='learn';state.list=shuffled;state.index=0;state.selected=null;state.checked=false;state.runAnswers={};state.runTimes={};state.seconds=15;state.questionStartedAt=Date.now();state.started=true;state.optionSeed=Math.floor(Math.random()*2147483646)+1;state.page='practice';persist();render();
 }
 function home(){
- const done=doneCount(),correct=correctCount(),rate=done?Math.round(correct/done*100):0;
+ const done=totalAttemptCount(),correct=totalCorrectCount(),rate=done?Math.round(correct/done*100):0;
  app.innerHTML=`<section class="hero"><div class="eyebrow">HGSS / HG-722</div><h1>Güvenlik,<br><em>bilgiyle başlar.</em></h1><p>Havacılık güvenliği bilgini sorular çözerek geliştir.</p><button class="btn btn-primary btn-block" id="homeStart">Soru çözmeye başla ↗</button></section><section class="panel" style="margin-top:16px"><div class="eyebrow">GENEL İLERLEMEN</div><div class="stats-grid"><div class="stat"><strong>${bank.length}</strong><span>TOPLAM SORU</span></div><div class="stat"><strong>${done}</strong><span>CEVAPLANAN</span></div><div class="stat"><strong>${rate}%</strong><span>BAŞARI ORANI</span></div></div></section><section class="panel" style="margin-top:14px"><h3>Nasıl ilerleyeceksin?</h3><p class="muted">Soruları çöz, her yanıtın ardından açıklamaları incele. Zorlandığın sorular tekrar kartlarına eklenir.</p><button class="btn btn-secondary btn-block" id="homeTopics">Konulara göz at</button></section>`;
  $('#homeStart').onclick=()=>start('learn');$('#homeTopics').onclick=()=>go('training');
  if(savedSession&&Array.isArray(savedSession.list)&&savedSession.list.length){const p=document.createElement('section');p.className='panel';p.style.marginTop='14px';p.innerHTML='<b>Yarım kalan soru çözümün var.</b><p class="muted small">Kaldığın yerden devam edebilirsin.</p><button class="btn btn-primary btn-block" id="resumeHome">Devam et ↗</button>';app.appendChild(p);$('#resumeHome').onclick=()=>{Object.assign(state,{page:'practice',mode:'learn',list:savedSession.list,index:savedSession.index||0,selected:savedSession.selected||null,checked:!!savedSession.checked,runAnswers:savedSession.runAnswers||{},runTimes:savedSession.runTimes||{},seconds:savedSession.seconds||15,questionStartedAt:savedSession.questionStartedAt||Date.now(),optionSeed:savedSession.optionSeed||1,started:true});render()}}
 }
 function stats(){
- const topics=topicMapData(),done=doneCount(),correct=correctCount(),wrong=Math.max(0,done-correct),rate=done?Math.round(correct/done*100):0;
+ const topics=topicMapData(),done=totalAttemptCount(),correct=totalCorrectCount(),wrong=Math.max(0,done-correct),rate=done?Math.round(correct/done*100):0;
  app.innerHTML=`<div class="eyebrow">GELİŞİM TAKİBİ</div><h1 class="page-title">Soru çözme performansı</h1><p class="muted">Genel başarı durumunu ve geliştirebileceğin konuları takip et.</p><section class="stats-grid"><div class="stat"><strong>${rate}%</strong><span>GENEL BAŞARI</span></div><div class="stat"><strong>${correct}</strong><span>DOĞRU CEVAP</span></div><div class="stat"><strong>${wrong}</strong><span>YANLIŞ CEVAP</span></div></section><section class="panel"><h2>Konu bazında başarı</h2>${topics.map(g=>'<div class="topic-row"><b>'+esc(g.name)+'</b><strong>'+(g.attempts?g.rate+'%':'—')+'</strong><p class="muted small">'+g.correct+' doğru · '+g.wrong+' yanlış · '+g.attempts+' yanıt</p></div>').join('')}</section>`;
 }
 function review(){
