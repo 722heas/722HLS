@@ -265,8 +265,8 @@ body.light .review-flashcard{background:linear-gradient(145deg,#fff,#eaf6f5)}
 /* Compact navigation: one-row header controls + single-column menu */
 .topbar-actions{display:flex;align-items:center;gap:9px}
 .menu-toggle{font-size:19px;font-weight:700;cursor:pointer}
-.bottom-nav{position:fixed;top:calc(64px + env(safe-area-inset-top));bottom:auto;left:auto;right:max(14px,calc((100vw - 760px)/2 + 14px));transform:none;width:min(290px,calc(100vw - 28px));height:auto;max-height:calc(100dvh - 88px);overflow-y:auto;display:none;grid-template-columns:1fr;gap:5px;padding:9px;background:#0b1a2bf7;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 55px #02091499;backdrop-filter:blur(22px);z-index:30}
-.bottom-nav.open{display:grid}
+.bottom-nav{position:fixed;top:calc(64px + env(safe-area-inset-top));bottom:auto;left:auto;right:max(14px,calc((100vw - 760px)/2 + 14px));transform:translateY(-8px) scale(.985);transform-origin:top right;width:min(290px,calc(100vw - 28px));height:auto;max-height:calc(100dvh - 88px);overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:10px;visibility:hidden;opacity:0;pointer-events:none;background:#0b1a2bf7;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 55px #02091499;backdrop-filter:blur(22px);z-index:30;transition:opacity .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s ease}
+.bottom-nav.open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
 .bottom-nav .nav-item{min-height:48px;display:flex;flex-direction:row;justify-content:flex-start;gap:13px;padding:0 14px;text-align:left}
 .bottom-nav .nav-item span{width:24px;flex:0 0 24px;font-size:20px;text-align:center}
 .bottom-nav .nav-item small{font-size:12px;letter-spacing:0;white-space:normal}
@@ -735,14 +735,14 @@ body.light .command-symbol-ring{border-color:#087f7928;box-shadow:0 0 0 10px #08
 @media(max-width:330px){.command-hero-symbol{flex-basis:70px}.command-hero-symbol svg{width:56px;height:56px}.command-symbol-ring{width:66px;height:66px}.command-hero h1{font-size:24px}}
 
 /* Hierarchical hamburger navigation */
-.bottom-nav.open{display:flex;flex-direction:column;align-items:stretch;gap:7px;overflow-y:auto;max-height:min(76vh,680px);padding:14px}
+.bottom-nav.open{display:flex;flex-direction:column;align-items:stretch;gap:6px;overflow-y:auto;max-height:min(76vh,680px);padding:10px 10px 12px}
 .nav-group{display:flex;flex-direction:column;gap:3px}
 .nav-group+.nav-group{border-top:1px solid var(--line);padding-top:8px}
 .nav-group-label{padding:5px 14px 4px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.35px}
 .bottom-nav.open .nav-item{width:100%;min-height:42px;border-radius:10px}
 .bottom-nav.open .nav-item.active{background:#65d5d11a;color:var(--accent)}
 body.light .bottom-nav.open .nav-item.active{background:#168e9112;color:#087f79}
-@media(max-width:560px){.bottom-nav.open{left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));width:auto;max-height:min(72vh,620px);padding:12px}.bottom-nav.open .nav-item{min-height:40px}}
+@media(max-width:560px){.bottom-nav.open{left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));width:auto;max-height:min(72vh,620px);padding:10px 10px 12px}.bottom-nav.open .nav-item{min-height:40px}}
 
 
 /* Modern exam access card */
@@ -1512,3 +1512,8 @@ body.light .exam-note-question .exam-question-emphasis{color:#a45b08;text-decora
 /* Sınav notları: sınav garantisi uyarısı — her iki tema */
 .exam-notes-guarantee{display:inline;color:#f0c66f;font-weight:850;text-decoration:underline;text-decoration-color:#d9a94e;text-decoration-thickness:1px;text-underline-offset:3px}
 body.light .exam-notes-guarantee{color:#89520b;text-decoration-color:#c58a2b}
+
+/* Hamburger menu open/close motion */
+.menu-toggle{transition:transform .24s cubic-bezier(.2,.8,.2,1),background .2s ease,color .2s ease}
+.menu-toggle.is-open{transform:rotate(90deg);background:var(--accent-soft,#65d5d11a);color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.bottom-nav,.menu-toggle{transition:none!important}}
