@@ -1065,3 +1065,75 @@ body.light .exam-info-card{background:linear-gradient(115deg,#173d55 0%,#1a5965 
 @keyframes examInfoPulse{0%,100%{opacity:.75;filter:brightness(1)}50%{opacity:1;filter:brightness(1.35)}}
 @media(max-width:520px){.exam-info-card{padding:15px 15px}.exam-info-heading{font-size:12px;margin-bottom:6px}.exam-info-copy p,.exam-info-warning{font-size:10.5px;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){.exam-info-card:before,.exam-info-card:after,.exam-info-glow,.exam-info-heading:before{animation:none!important}}
+
+
+/* Homepage hero: quiet aviation-inspired surface with restrained motion */
+.home-hero{
+  isolation:isolate;
+  padding:25px 23px 21px;
+  border:1px solid #6ccfc52b;
+  border-radius:20px;
+  background:linear-gradient(118deg,#10283b 0%,#132b3e 58%,#102337 100%);
+  box-shadow:0 14px 34px #02091440;
+  animation:homeHeroEnter .65s cubic-bezier(.2,.7,.2,1) both;
+}
+.home-hero::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:230px;height:230px;
+  right:-125px;top:-145px;
+  border:1px solid #7bded31c;
+  border-radius:50%;
+  box-shadow:0 0 0 24px #7bded309,0 0 0 50px #7bded306;
+  animation:homeHeroHalo 12s ease-in-out infinite alternate;
+}
+.home-hero::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,#b9fff00a 48%,transparent 66%);
+  transform:translateX(-110%);
+  animation:homeHeroSheen 9s ease-in-out 1.1s infinite;
+}
+.home-hero>.eyebrow,.home-hero h1,.home-hero p,.home-hero .home-action-stack{position:relative;z-index:1}
+.home-hero>.eyebrow{font-size:9px;letter-spacing:1.6px;color:#8eafc2}
+.home-hero h1{
+  margin:17px 0 11px;
+  font:800 clamp(25px,6.8vw,35px)/1.16 Manrope;
+  letter-spacing:-1.05px;
+  animation:homeHeroTextIn .7s .12s both;
+}
+.home-hero h1 em{font-style:normal;color:#72d9d0}
+.home-hero p{
+  max-width:420px;
+  margin:0 0 19px;
+  color:#b3c4d2;
+  font-size:12px;
+  line-height:1.65;
+  animation:homeHeroTextIn .7s .22s both;
+}
+.home-hero .home-action-stack{animation:homeHeroTextIn .7s .32s both}
+.home-hero .btn{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
+.home-hero .btn-primary{box-shadow:0 5px 16px #65d5d122}
+.home-hero .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 8px 20px #65d5d12b}
+body.light .home-hero{
+  background:linear-gradient(118deg,#e7f2f5 0%,#e4f1f2 58%,#edf3f8 100%);
+  border-color:#8bbbc333;
+  box-shadow:0 12px 30px #20354c10;
+}
+body.light .home-hero>.eyebrow{color:#58788c}
+body.light .home-hero h1{color:#172d40}
+body.light .home-hero h1 em{color:#218f91}
+body.light .home-hero p{color:#526b7e}
+@keyframes homeHeroEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes homeHeroTextIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes homeHeroHalo{from{transform:translate3d(0,0,0)}to{transform:translate3d(-12px,10px,0)}}
+@keyframes homeHeroSheen{0%,68%{transform:translateX(-110%)}84%,100%{transform:translateX(110%)}}
+@media(hover:none){.home-hero .btn-primary:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .home-hero,.home-hero h1,.home-hero p,.home-hero .home-action-stack,.home-hero::before,.home-hero::after{animation:none!important}
+  .home-hero .btn{transition:none}
+}
