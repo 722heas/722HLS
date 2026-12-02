@@ -1305,3 +1305,20 @@ body.light .progress-overview-card .progress-stats-grid .stat-success strong{col
 .how-to-card #homeTopics{max-width:260px}
 body.light .how-to-card{background:linear-gradient(135deg,#17384b 0%,#1b5360 100%);border-color:#65b6b055;box-shadow:0 8px 22px #17334a18}
 @media(max-width:520px){.how-to-card{padding:18px 16px}.how-to-card h3{font-size:16px}.how-to-description{font-size:12.5px}.how-to-reminder{font-size:12px;padding:9px 10px}.how-to-card #homeTopics{max-width:none}}
+
+/* Sınav Notları — kaynak bilgilendirme kartı */
+.exam-notes-source{display:flex;align-items:flex-start;gap:14px;position:relative;overflow:hidden;padding:19px 18px;margin:17px 0 16px;border:1px solid #d9b66b55;border-radius:19px;background:linear-gradient(125deg,#2c3440 0%,#202d3b 58%,#243b43 100%);box-shadow:0 12px 30px #02071230}
+.exam-notes-source:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#f3cf83,#d9a94e)}
+.exam-notes-source-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #f2cc7a66;border-radius:11px;background:#f2cc7a18;color:#f5d28e;font:800 18px Manrope}
+.exam-notes-source-content{min-width:0}
+.exam-notes-source-kicker{display:block;color:#f0ca7d;font-size:10px;font-weight:800;letter-spacing:1.5px;margin:1px 0 7px}
+.exam-notes-source h2{font:800 15px Manrope;color:#f7f3e9;margin:0 0 8px}
+.exam-notes-source p{font:500 12px/1.7 'DM Sans',sans-serif;color:#d8e0e8;margin:0}
+.exam-notes-empty{text-align:center;padding:27px 18px}
+.exam-notes-empty-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:15px;background:#54d6bd14;color:var(--accent);font-size:25px}
+.exam-notes-empty h2{font:800 16px Manrope;margin:0 0 7px}
+.exam-notes-empty p{font-size:12px;line-height:1.6;margin:0}
+body.light .exam-notes-source{background:linear-gradient(125deg,#fffaf0,#f7f4ec 58%,#eef7f5);border-color:#d9b66b88;box-shadow:0 10px 25px #28384a12}
+body.light .exam-notes-source h2{color:#243246}
+body.light .exam-notes-source p{color:#536276}
+@media(max-width:420px){.exam-notes-source{gap:11px;padding:16px 14px}.exam-notes-source-icon{flex-basis:31px;width:31px;height:31px}}
