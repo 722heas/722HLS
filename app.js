@@ -81,6 +81,11 @@ function render(){if(state.page==='admin'&&!adminUnlocked){showAdminLogin();retu
 
 function badgesPage(){const badges=badgeDefinitions(),earned=badges.filter(b=>b.ok).length;app.innerHTML=`<div class="eyebrow">BAŞARI KAYITLARI / AŞAMALAR</div><h1 class="page-title">Başarı rozetlerin</h1><p class="muted">Soru çözme çalışmalarındaki ilerlemeni tamamladığın rozetlerle takip et.</p><div class="panel badges-panel"><div class="badges-heading"><div><span class="eyebrow">ROZET DURUMU</span><b>Kazandığın başarılar</b></div><strong>${earned} / ${badges.length}</strong></div><div class="badge-grid">${badges.map(b=>`<div class="badge-item ${b.ok?'unlocked':'locked'}"><span>${b.icon}</span><div><b>${b.name}</b><small>${b.desc}</small></div><i>${b.ok?'✓':'🔒'}</i></div>`).join('')}</div></div>`}
 
+function formatExamQuestion(text){
+ const safe=esc(text);
+ return safe.replace(/\\b(taşınmaz|değildir|bulunmamaktadır|yanlıştır|yanlış|yapılamaz|edilemez|verilmez|alınmaz|kullanılmaz|yasaktır|mümkün değildir|doğru değildir|hariçtir|olamaz)(?=[?!.,;:]?\\s*$)/iu,'<span class="exam-question-emphasis">$1</span>');
+}
+
 function examNotesPage(){
  const total=examNotesData.length;
  if(!Number.isInteger(state.examNotesIndex))state.examNotesIndex=0;
@@ -95,7 +100,7 @@ function examNotesPage(){
  </section>
  <div class="exam-notes-progress"><div class="exam-notes-progress-meta"><span>NOTLAR</span><b>${index+1} / ${total}</b></div><div class="exam-notes-progress-track"><span style="width:${progress}%"></span></div></div>
  <article class="exam-note-card exam-note-single"><div class="exam-note-card-top"><span class="exam-note-topic">${esc(n.topic)}</span><span class="exam-note-index">SORU ${String(n.id).padStart(2,'0')}</span></div>
- <div class="exam-note-question"><h2>${esc(n.question)}</h2></div>
+ <div class="exam-note-question"><h2>${formatExamQuestion(n.question)}</h2></div>
  <div class="exam-note-answer"><b class="${n.kind==='Cevap'?'answer-label':'note-label'}">${n.kind}:</b><p>${esc(n.answer)}</p></div></article>
  <nav class="exam-notes-navigation" aria-label="Notlar arasında gezinme"><button type="button" id="examNotePrev" class="btn btn-secondary" ${index===0?'disabled':''}>← Önceki</button><button type="button" id="examNoteNext" class="btn btn-primary" ${index===total-1?'disabled':''}>Sonraki →</button></nav>
  <div class="exam-notes-endnote">${index===total-1?'Tüm sınav notlarını tamamladın.':'İlerlemeni görmek için Sonraki düğmesini kullanabilirsin.'}</div>`;
