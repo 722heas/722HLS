@@ -174,19 +174,12 @@ function review(){
 }
 function markedQuestionsPage(){
  const allIds=Object.keys(state.markedPool||{}).filter(id=>state.markedPool[id]);
- const allItems=allIds.map(id=>bank.find(q=>String(q.id)===String(id))).filter(Boolean);
- const categoryOptions=[...new Set(allItems.map(q=>q.category))].sort((x,y)=>x.localeCompare(y,'tr'));
- const query=String(state.markedSearch||'').trim().toLocaleLowerCase('tr');
- const items=allItems.filter(q=>(state.markedCategory==='Tümü'||q.category===state.markedCategory)&&(!query||[q.question,...q.options.map(o=>o.text)].join(' ').toLocaleLowerCase('tr').includes(query)));
+ const items=allIds.map(id=>bank.find(q=>String(q.id)===String(id))).filter(Boolean);
  if(state.markedIndex===undefined)state.markedIndex=0;
  state.markedIndex=Math.min(Math.max(0,state.markedIndex),Math.max(0,items.length-1));
  const n=state.markedIndex+1,q=items[state.markedIndex];
  app.innerHTML=`<div class="eyebrow">KİŞİSEL SORU ARŞİVİ</div><h1 class="page-title">İşaretlenen sorular</h1><p class="muted">Kaydettiğin soruları tek tek incele. Kartı çevirerek seçenekleri ve bilgi notunu gör.</p>
- <section class="marked-tools">
-  <label class="marked-search-wrap"><span>⌕</span><input id="markedSearchInput" type="search" placeholder="Soru veya şık içinde ara..." value="${esc(state.markedSearch||'')}"></label>
-  <select id="markedCategorySelect" aria-label="Kategoriye göre filtrele"><option value="Tümü">Tüm kategoriler</option>${categoryOptions.map(c=>'<option value="'+esc(c)+'" '+(state.markedCategory===c?'selected':'')+'>'+esc(c)+'</option>').join('')}</select>
- </section>
- <div class="marked-archive-summary"><span><b>${allItems.length}</b> işaretli soru</span><span>${items.length} sonuç</span></div>
+ <div class="marked-archive-summary"><span><b>${items.length}</b> işaretli soru</span><span>${items.length?n+' / '+items.length+' görüntüleniyor':''}</span></div>
  ${q?`<section class="review-deck marked-deck">
   <div class="review-deck-top"><span class="review-total-label">İŞARETLİ SORU</span><strong>${items.length} <small>SORU</small></strong></div>
   <div class="review-progress-track"><i style="width:${n/items.length*100}%"></i></div>
@@ -208,11 +201,8 @@ function markedQuestionsPage(){
   </button>
   <div class="marked-card-actions"><button type="button" class="btn btn-secondary" id="markedRemove">☆ İşareti kaldır</button></div>
   <div class="review-navigation"><button type="button" class="btn btn-secondary" id="markedPrev" ${n===1?'disabled':''}>← Önceki</button><span>${n} / ${items.length}</span><button type="button" class="btn btn-primary" id="markedNext" ${n===items.length?'disabled':''}>Sonraki →</button></div>
- </section>`:'<section class="panel marked-empty"><div class="review-empty-mark">☆</div><h2>'+(allItems.length?'Eşleşen soru bulunamadı':'Henüz işaretlenmiş soru yok')+'</h2><p class="muted">'+(allItems.length?'Arama veya kategori filtresini değiştirebilirsin.':'Soru çözerken işaretlediğin sorular burada saklanır.')+'</p></section>'}
+ </section>`:'<section class="panel marked-empty"><div class="review-empty-mark">☆</div><h2>Henüz işaretlenmiş soru yok</h2><p class="muted">Soru çözerken işaretlediğin sorular burada saklanır.</p></section>'}
  `;
- const search=$('#markedSearchInput'),category=$('#markedCategorySelect');
- search.oninput=()=>{state.markedSearch=search.value;state.markedIndex=0;state.markedFlipped=false;const pos=search.selectionStart;markedQuestionsPage();const next=$('#markedSearchInput');next.focus();next.setSelectionRange(pos,pos)};
- category.onchange=()=>{state.markedCategory=category.value;state.markedIndex=0;state.markedFlipped=false;markedQuestionsPage()};
  if(!q)return;
  $('#markedFlipCard').onclick=()=>{state.markedFlipped=!state.markedFlipped;$('#markedFlipCard').classList.toggle('is-flipped',state.markedFlipped);$('#markedFlipCard').setAttribute('aria-label',state.markedFlipped?'Soruyu görmek için karta dokun':'Seçenekleri görmek için karta dokun')};
  $('#markedPrev').onclick=()=>{if(state.markedIndex>0){state.markedIndex--;state.markedFlipped=false;markedQuestionsPage()}};
