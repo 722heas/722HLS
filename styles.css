@@ -1507,3 +1507,8 @@ body.light .exam-note-index{color:#728394}
 /* Soru kökündeki olumsuzluk ve belirleyici son ifadeler */
 .exam-note-question .exam-question-emphasis{display:inline;color:#f0bd62;font-weight:950;text-decoration:underline;text-decoration-color:#d8a94d;text-decoration-thickness:2px;text-underline-offset:3px}
 body.light .exam-note-question .exam-question-emphasis{color:#a45b08;text-decoration-color:#c98a2d}
+
+
+/* Sınav notları: sınav garantisi uyarısı — her iki tema */
+.exam-notes-guarantee{display:inline;color:#f0c66f;font-weight:850;text-decoration:underline;text-decoration-color:#d9a94e;text-decoration-thickness:1px;text-underline-offset:3px}
+body.light .exam-notes-guarantee{color:#89520b;text-decoration-color:#c58a2b}
