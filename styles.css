@@ -1046,3 +1046,28 @@ body:not(.light) #themeBtn{color:#f3c96e;background:linear-gradient(145deg,#142b
 .question-emphasis{display:inline;color:#ff795f;background:rgba(255,105,76,.15);border:1px solid rgba(255,130,100,.34);border-radius:5px;padding:.02em .22em;font-weight:900;letter-spacing:.015em;box-decoration-break:clone;-webkit-box-decoration-break:clone}body.light .question-emphasis{color:#c43e27;background:rgba(226,75,45,.10);border-color:rgba(196,62,39,.25)}
 
 .question-count-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0 10px}.question-count-option{min-height:76px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}.question-count-option strong{font:900 24px Manrope;color:var(--accent)}.question-count-option span{font-size:11px;color:var(--muted)}.question-count-option small{font-size:9px;color:#e58a72}.question-count-option:disabled{opacity:.4;cursor:not-allowed}.question-count-option:not(:disabled):hover{border-color:var(--accent);background:rgba(101,213,209,.10)}.question-count-all{width:100%;min-height:50px;border:1px solid #48cdb5;background:linear-gradient(135deg,#72ead2,#35c4ad);color:#08231f;border-radius:13px;font-weight:900;font-size:14px}.question-count-all span{font-weight:600;opacity:.8}body.light .question-count-option{background:#f5f8f9}
+
+
+/* Home exam information card with subtle animated vector illustration */
+.exam-info-card{display:flex;align-items:center;gap:17px;margin-top:15px;padding:17px 18px;overflow:hidden;position:relative;border-color:#4b9ba75c;background:linear-gradient(112deg,#102b43 0%,#12394d 58%,#15364d 100%);box-shadow:0 10px 28px #02091420}
+.exam-info-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 7% 50%,#49c8d51c,transparent 42%)}
+.exam-info-art{position:relative;z-index:1;flex:0 0 112px;width:112px;height:112px;display:grid;place-items:center}
+.exam-info-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 12px #020b1a66)}
+.exam-info-orbit{position:absolute;width:92px;height:92px;border:1px dashed #7de2dc70;border-radius:50%;animation:examInfoOrbit 18s linear infinite}
+.exam-info-orbital{transform-origin:60px 48px;animation:examInfoFloat 4.5s ease-in-out infinite}
+.exam-info-book{transform-origin:57px 91px;animation:examInfoBook 5s ease-in-out infinite}
+.exam-info-spark{animation:examInfoSpark 2.8s ease-in-out infinite}
+.exam-info-copy{position:relative;z-index:1;min-width:0;flex:1}
+.exam-info-heading{display:flex;align-items:center;gap:9px;margin-bottom:8px;color:#f4cf77;font:850 14px Manrope,sans-serif;letter-spacing:.15px}
+.exam-info-pulse{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#73e3d6;box-shadow:0 0 0 4px #73e3d625;animation:examInfoPulse 2s ease-in-out infinite}
+.exam-info-copy p{margin:0;color:#e2edf4;font-size:12px;line-height:1.65}
+.exam-info-warning{display:block;margin-top:9px;padding-left:10px;border-left:3px solid #f0bd58;color:#ffda83;font-size:12px;line-height:1.5}
+body.light .exam-info-card{background:linear-gradient(112deg,#173d55,#1a5965 100%);border-color:#4a9eaa;color:#fff;box-shadow:0 9px 22px #17334a18}
+@keyframes examInfoOrbit{to{transform:rotate(360deg)}}
+@keyframes examInfoFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes examInfoBook{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+@keyframes examInfoSpark{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes examInfoPulse{0%,100%{box-shadow:0 0 0 4px #73e3d625}50%{box-shadow:0 0 0 7px #73e3d610}}
+@media(max-width:520px){.exam-info-card{gap:10px;padding:13px 12px}.exam-info-art{flex-basis:83px;width:83px;height:92px}.exam-info-orbit{width:72px;height:72px}.exam-info-heading{font-size:12px;margin-bottom:6px}.exam-info-copy p{font-size:10.5px;line-height:1.55}.exam-info-warning{font-size:10.5px;margin-top:7px}}
+@media(max-width:360px){.exam-info-card{gap:7px;padding:11px 9px}.exam-info-art{flex-basis:68px;width:68px;height:82px}.exam-info-orbit{width:60px;height:60px}.exam-info-copy p,.exam-info-warning{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){.exam-info-orbit,.exam-info-orbital,.exam-info-book,.exam-info-spark,.exam-info-pulse{animation:none!important}}
