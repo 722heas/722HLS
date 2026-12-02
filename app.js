@@ -312,6 +312,7 @@ function showExitConfirm(targetPage='home'){
  m.querySelector('#cancelExit').onclick=()=>m.remove()
 }
 function result(){
+ history.replaceState({page:'result'},'',`#result`);
  if(state.timer)clearInterval(state.timer);state.timer=null;
  const total=state.list.length,correct=state.list.filter(id=>state.runAnswers[id]?.correct).length,answered=state.list.filter(id=>state.runAnswers[id]?.choice).length,wrong=answered-correct,rate=answered?Math.round(correct/answered*100):0;
  const wrongIds=state.list.filter(id=>state.runAnswers[id]?.choice&&!state.runAnswers[id]?.correct);
