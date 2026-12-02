@@ -1352,3 +1352,95 @@ body.light .bottom-nav.open .nav-item-featured i{color:#fff;background:#98702b}
 .home-learning-launch-card .home-action-stack .btn{box-sizing:border-box;min-width:0;width:100%;min-height:48px;padding:9px 7px;white-space:nowrap;text-align:center;justify-content:center;line-height:1.15;font-size:clamp(10px,2.8vw,12px);font-weight:850;letter-spacing:-.2px}
 .home-learning-launch-card .learning-launch-art{position:absolute;z-index:1;right:8px;top:16px;width:39%;max-width:185px;align-self:auto;pointer-events:none}
 @media(max-width:390px){.home-learning-launch-card{min-height:280px;padding:18px 14px 78px}.home-learning-launch-card .learning-launch-copy h2{font-size:27px}.home-learning-launch-card .learning-launch-copy p{font-size:10px;max-width:62%}.home-learning-launch-card .learning-launch-art{right:4px;top:24px;width:36%}.home-learning-launch-card .home-action-stack{left:14px;right:14px;bottom:14px;gap:7px}.home-learning-launch-card .home-action-stack .btn{min-height:46px;padding:8px 4px;font-size:clamp(9px,2.7vw,11px);letter-spacing:-.25px}}
+
+
+/* Complete light-theme card system: consistent surfaces and readable contrast */
+body.light :is(.stat,.panel,.home-tip,.resume-panel,.daily-panel,.badges-panel,.profile-card,.repeat-panel,.topic-map-card,.training-banner,.launch-card,.mode-card,.journey-card,.pending-intro,.pending-home-card,.pending-exam-card,.pending-guidance,.exam-setup-modern,.exam-duration-modern,.exam-setup-note-modern,.question-workspace,.session-progress-card,.review-deck,.review-overview>div,.marked-question-card,.marked-deck,.map-summary>div,.report-mini-grid>div,.exam-access-progress,.exam-finish-prompt,.simple-performance-card,.simple-positive-note,.exam-config-grid,.exam-command-card,.exam-center-card,.exam-info-card,.progress-overview-card,.how-to-card,.exam-notes-source,.daily-challenge-panel,.stage-progress-box,.stage-success-note,.admin-notice,.admin-table,.ag-modal,.timeout-modal){
+  color:#203247;
+  border-color:#d8e2e9;
+  box-shadow:0 8px 22px rgba(29,54,75,.055);
+}
+body.light :is(.stat,.panel,.review-deck,.review-overview>div,.marked-question-card,.marked-deck,.map-summary>div,.report-mini-grid>div,.simple-performance-card,.daily-challenge-panel,.journey-card,.pending-exam-card,.pending-guidance,.exam-setup-modern,.exam-duration-modern,.exam-setup-note-modern,.stage-progress-box,.stage-success-note,.admin-notice){
+  background:#fff;
+}
+body.light :is(.home-tip,.resume-panel,.daily-panel,.badges-panel,.profile-card,.repeat-panel,.topic-map-card,.training-banner,.launch-card,.mode-card,.pending-intro,.pending-home-card,.exam-access-progress,.exam-finish-prompt,.simple-positive-note){
+  background:linear-gradient(145deg,#fff,#f5f8fa);
+}
+body.light :is(.home-welcome,.hero,.aviation-hero,.learning-launch-card,.command-hero,.welcome-flightdeck,.welcome-flightdeck-minimal,.home-hero,.exam-info-card,.exam-center-card,.exam-command-card,.exam-setup-hero,.marked-hero,.how-to-card){
+  background:linear-gradient(135deg,#f8fcfd 0%,#eaf3f6 58%,#e4f0f2 100%);
+  border-color:#cbdde4;
+  box-shadow:0 12px 28px rgba(29,65,85,.09);
+}
+body.light :is(.home-welcome h1,.hero h1,.aviation-hero h1,.learning-launch-copy h2,.command-hero h1,.welcome-flightdeck h1,.home-hero h1,.exam-info-heading,.exam-center-copy h3,.exam-command-copy h3,.exam-setup-hero h1,.marked-hero h1,.how-to-card h3){
+  color:#173247;
+}
+body.light :is(.home-welcome p,.hero p,.aviation-hero p,.learning-launch-copy p,.command-hero p,.welcome-flightdeck-copy p,.home-hero p,.exam-info-copy p,.exam-center-copy p,.exam-command-copy p,.how-to-description){
+  color:#526a7c;
+}
+body.light :is(.home-welcome h1 em,.hero h1 em,.aviation-hero h1 em,.learning-launch-copy h2 em,.command-hero h1 em,.welcome-flightdeck h1 em,.home-hero h1 em){
+  color:#148f89;
+}
+body.light :is(.how-to-kicker,.exam-info-kicker,.exam-center-kicker,.exam-command-kicker,.learning-mode-label,.welcome-eyebrow,.hero-kicker){
+  color:#267f83;
+}
+body.light :is(.how-to-reminder,.exam-info-warning,.notice,.pending-guidance,.daily-panel .daily-explain){
+  background:#edf8f4;
+  border-color:#c5e5d8;
+  color:#285e55;
+}
+body.light :is(.how-to-reminder strong,.notice b,.pending-guidance b){color:#24594f}
+body.light :is(.how-to-reminder-mark){background:#d8f0e5;color:#28785e}
+body.light :is(.exam-notes-source){background:linear-gradient(125deg,#fffaf0,#f7f4ec 58%,#eef7f5);border-color:#e3d2a9}
+body.light :is(.exam-notes-source h2){color:#26394c}
+body.light :is(.exam-notes-source p){color:#596b7d}
+body.light :is(.review-card-front,.review-card-back){
+  background:linear-gradient(145deg,#f8fcfd,#eaf3f5 70%,#e4f0f2);
+  color:#20384b;
+  border-color:#c8dce2;
+}
+body.light .review-card-front:after{border-color:#5caea52b;box-shadow:0 0 0 24px #5caea50a,0 0 0 48px #5caea508}
+body.light :is(.review-face-kicker,.review-answer-text){color:#167f79}
+body.light .review-tap-hint{color:#61788a}
+body.light .review-note{background:#edf5f5;border-color:#c9e0dc}
+body.light .review-note b{color:#98702b}
+body.light .review-note span{color:#435b6d}
+body.light .review-no-note{color:#647b8c}
+body.light :is(.marked-option){background:#f5f8fa;border-color:#d8e2e9;color:#344b5e}
+body.light .marked-option>b{background:#e8eff3;color:#526a7c}
+body.light .marked-option.is-correct{background:#e6f7ef;border-color:#9bd8bd;color:#17644f}
+body.light .marked-option.is-correct>b{background:#d0efdf;color:#17644f}
+body.light :is(.marked-correct-answer,.marked-explanation,.review-answer){
+  background:#f3f8f8;
+  border-color:#d6e5e5;
+  color:#344b5e;
+}
+body.light :is(.question-card,.question-workspace .question-card){
+  background:linear-gradient(145deg,#fff,#f4f8fa);
+  border-color:#d7e3e9;
+  color:#203247;
+}
+body.light :is(.question-card .question,.question-workspace .question-card .question){color:#203247}
+body.light :is(.choice,.question-workspace .choice){
+  background:#fff;
+  border-color:#d8e2e9;
+  color:#263b50;
+}
+body.light :is(.choice.selected,.question-workspace .choice.selected){background:#e9f7f5;border-color:#62bdb3}
+body.light :is(.choice.correct,.question-workspace .choice.correct){background:#e4f7ee;border-color:#70c6a3;color:#17634d}
+body.light :is(.choice.wrong,.question-workspace .choice.wrong){background:#fff0f1;border-color:#e7a6ad;color:#9c3947}
+body.light :is(.choice .letter,.question-workspace .choice .letter){background:#edf2f5;color:#526779}
+body.light :is(.explanation,.question-workspace .explanation){background:#fff8e9;border-color:#ead7a8;color:#6e5629}
+body.light :is(.explanation b,.question-workspace .explanation>b){color:#986d1f}
+body.light :is(.result-ring,.daily-track,.level-track,.progress,.q-progress,.learning-progress-track,.session-progress-track,.stage-progress-track){background-color:#e3ebef}
+body.light :is(.admin-tab,.admin-role,.active-tag,.question-count-option,.exam-select-option,.exam-select-trigger,.field,.admin-create-form input,.admin-create-form select,.admin-user-actions select){
+  background:#fff;
+  border-color:#d5e0e7;
+  color:#263b50;
+}
+body.light :is(.question-count-option strong,.question-count-option span,.question-count-option small){color:#40596c}
+body.light :is(.topic-state,.report-status,.blank-answer,.daily-target-box,.daily-score,.exam-duration-modern,.exam-setup-note-modern){color:#40596c}
+body.light :is(.review-empty,.marked-empty,.exam-notes-empty){color:#526a7c}
+body.light :is(.review-empty h2,.marked-empty h2,.exam-notes-empty h2){color:#20384b}
+body.light :is(.timeout-overlay,.ag-modal-overlay){background:rgba(20,39,55,.42)}
+body.light :is(.timeout-modal,.ag-modal){background:#fff;color:#203247;border-color:#d6e1e8}
+body.light .timeout-modal p,body.light .ag-modal p{color:#5c7082}
