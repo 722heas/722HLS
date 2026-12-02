@@ -11,8 +11,8 @@ function topicStatus(g){if(!g.attempts)return {label:'Henüz çalışılmadı',t
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function load(){try{return JSON.parse(localStorage.getItem('hg-progress')||'{}')}catch{return {}}}
 let saved=load();state.answers=saved.answers||{};state.markedPool=saved.markedPool||{};state.learningCorrectCount=Math.max(0,Number(saved.learningCorrectCount)||0);state.mistakes=saved.mistakes||{};state.reviewCards=saved.reviewCards||{};state.topicStats=saved.topicStats||{};if(!Object.keys(state.topicStats).length){bank.forEach(q=>{const old=state.answers[String(q.id)]||state.answers[q.id];if(old&&typeof old.correct==='boolean')state.topicStats[String(q.id)]={correct:old.correct?1:0,wrong:old.correct?0:1,attempts:1,lastAt:0}})}let savedSession=saved.session&&saved.session.mode==='learn'?saved.session:null;
-function persist(){
-  let session=state.page==='practice'&&state.started?{mode:'learn',list:state.list,index:state.index,selected:state.selected,checked:state.checked,runAnswers:state.runAnswers,runTimes:state.runTimes,seconds:state.seconds,questionStartedAt:state.questionStartedAt,optionSeed:state.optionSeed}:null;
+function persist(preserveSession=false){
+  let session=(state.page==='practice'&&state.started)||(preserveSession&&state.started)?{mode:'learn',list:state.list,index:state.index,selected:state.selected,checked:state.checked,runAnswers:state.runAnswers,runTimes:state.runTimes,seconds:state.seconds,questionStartedAt:state.questionStartedAt,optionSeed:state.optionSeed}:null;
   localStorage.setItem('hg-progress',JSON.stringify({answers:state.answers,learningCorrectCount:state.learningCorrectCount,mistakes:state.mistakes,reviewCards:state.reviewCards,topicStats:state.topicStats,markedPool:state.markedPool,session}));
   savedSession=session
  }
@@ -27,8 +27,8 @@ function reviewCardList(){return Object.values(state.reviewCards||{}).sort((a,b)
 function dueReviewCards(){let now=Date.now();return reviewCardList().filter(card=>(card.dueAt||0)<=now)}
 function doneCount(){return Object.keys(state.answers).length}
 function correctCount(){return Object.values(state.answers).filter(a=>a.correct).length}
-function totalAttemptCount(){return Object.values(state.topicStats||{}).reduce((n,v)=>n+(Number(v.attempts)||0),0)}
-function totalCorrectCount(){return Object.values(state.topicStats||{}).reduce((n,v)=>n+(Number(v.correct)||0),0)}
+function uniqueCorrectCount(){return bank.filter(q=>{const v=state.topicStats[String(q.id)]||{};const a=state.answers[String(q.id)]||state.answers[q.id];return Number(v.correct)>0||!!(a&&a.correct)}).length}
+function uniqueAttemptedCount(){return bank.filter(q=>{const v=state.topicStats[String(q.id)]||{};const a=state.answers[String(q.id)]||state.answers[q.id];return Number(v.attempts)>0||!!a}).length}
 let adminUnlocked=false;
 const ADMIN_PASSWORD_SALT='LbvKMGJl8vKoUcKR4ya4pA';
 const ADMIN_PASSWORD_HASH='S-ReEngcTuPrl_hRFAzoRvpkex7gtvfv5SrJzqTMJaY';
@@ -97,13 +97,15 @@ function start(mode='learn',ids=bank.map(q=>q.id)){
  state.mode='learn';state.list=shuffled;state.index=0;state.selected=null;state.checked=false;state.runAnswers={};state.runTimes={};state.seconds=15;state.questionStartedAt=Date.now();state.started=true;state.optionSeed=Math.floor(Math.random()*2147483646)+1;state.page='practice';persist();render();
 }
 function home(){
- const done=totalAttemptCount(),correct=totalCorrectCount(),rate=done?Math.round(correct/done*100):0;
- app.innerHTML=`<section class="hero"><div class="eyebrow">HGSS / HG-722</div><h1>Güvenlik,<br><em>bilgiyle başlar.</em></h1><p>Havacılık güvenliği bilgini sorular çözerek geliştir.</p><button class="btn btn-primary btn-block" id="homeStart">Soru çözmeye başla ↗</button></section><section class="panel" style="margin-top:16px"><div class="eyebrow">GENEL İLERLEMEN</div><div class="stats-grid"><div class="stat"><strong>${bank.length}</strong><span>TOPLAM SORU</span></div><div class="stat"><strong>${done}</strong><span>CEVAPLANAN</span></div><div class="stat"><strong>${rate}%</strong><span>BAŞARI ORANI</span></div></div></section><section class="panel" style="margin-top:14px"><h3>Nasıl ilerleyeceksin?</h3><p class="muted">Soruları çöz, her yanıtın ardından açıklamaları incele. Zorlandığın sorular tekrar kartlarına eklenir.</p><button class="btn btn-secondary btn-block" id="homeTopics">Konulara göz at</button></section>`;
- $('#homeStart').onclick=()=>start('learn');$('#homeTopics').onclick=()=>go('training');
- if(savedSession&&Array.isArray(savedSession.list)&&savedSession.list.length){const p=document.createElement('section');p.className='panel';p.style.marginTop='14px';p.innerHTML='<b>Yarım kalan soru çözümün var.</b><p class="muted small">Kaldığın yerden devam edebilirsin.</p><button class="btn btn-primary btn-block" id="resumeHome">Devam et ↗</button>';app.appendChild(p);$('#resumeHome').onclick=()=>{Object.assign(state,{page:'practice',mode:'learn',list:savedSession.list,index:savedSession.index||0,selected:savedSession.selected||null,checked:!!savedSession.checked,runAnswers:savedSession.runAnswers||{},runTimes:savedSession.runTimes||{},seconds:savedSession.seconds||15,questionStartedAt:savedSession.questionStartedAt||Date.now(),optionSeed:savedSession.optionSeed||1,started:true});render()}}
+ const correct=uniqueCorrectCount(),answered=uniqueAttemptedCount(),rate=bank.length?Math.round(correct/bank.length*100):0;
+ const hasResume=!!(savedSession&&Array.isArray(savedSession.list)&&savedSession.list.length);
+ app.innerHTML='<section class="hero"><div class="eyebrow">HGSS / HG-722</div><h1>Güvenlik,<br><em>bilgiyle başlar.</em></h1><p>Havacılık güvenliği bilgini sorular çözerek geliştir.</p><div class="home-action-stack">'+(hasResume?'<button class="btn btn-primary btn-block home-resume-btn" id="resumeHome">↗ Kaldığın yerden devam et</button><button class="btn btn-secondary btn-block home-new-btn" id="newHome">＋ Yeni çalışma başlat</button>':'<button class="btn btn-primary btn-block home-new-btn" id="newHome">Yeni çalışma başlat ↗</button>')+'</div></section><section class="panel" style="margin-top:16px"><div class="eyebrow">GENEL İLERLEMEN</div><div class="stats-grid"><div class="stat"><strong>'+bank.length+'</strong><span>TOPLAM SORU</span></div><div class="stat"><strong>'+correct+'</strong><span>DOĞRU SORU</span></div><div class="stat"><strong>'+rate+'%</strong><span>BAŞARI ORANI</span></div></div><p class="muted small">'+answered+' / '+bank.length+' soru en az bir kez cevaplandı.</p></section><section class="panel" style="margin-top:14px"><h3>Nasıl ilerleyeceksin?</h3><p class="muted">Soruları çöz, her yanıtın ardından açıklamaları incele. Zorlandığın sorular tekrar kartlarına eklenir.</p><button class="btn btn-secondary btn-block" id="homeTopics">Konulara göz at</button></section>';
+ $('#newHome').onclick=()=>start('learn');
+ $('#homeTopics').onclick=()=>go('training');
+ if(hasResume)$('#resumeHome').onclick=()=>{Object.assign(state,{page:'practice',mode:'learn',list:savedSession.list,index:savedSession.index||0,selected:savedSession.selected||null,checked:!!savedSession.checked,runAnswers:savedSession.runAnswers||{},runTimes:savedSession.runTimes||{},seconds:savedSession.seconds||15,questionStartedAt:savedSession.questionStartedAt||Date.now(),optionSeed:savedSession.optionSeed||1,started:true});render()};
 }
 function stats(){
- const topics=topicMapData(),done=totalAttemptCount(),correct=totalCorrectCount(),wrong=Math.max(0,done-correct),rate=done?Math.round(correct/done*100):0;
+ const topics=topicMapData(),done=uniqueAttemptedCount(),correct=uniqueCorrectCount(),wrong=Math.max(0,done-correct),rate=bank.length?Math.round(correct/bank.length*100):0;
  app.innerHTML=`<div class="eyebrow">GELİŞİM TAKİBİ</div><h1 class="page-title">Soru çözme performansı</h1><p class="muted">Genel başarı durumunu ve geliştirebileceğin konuları takip et.</p><section class="stats-grid"><div class="stat"><strong>${rate}%</strong><span>GENEL BAŞARI</span></div><div class="stat"><strong>${correct}</strong><span>DOĞRU CEVAP</span></div><div class="stat"><strong>${wrong}</strong><span>YANLIŞ CEVAP</span></div></section><section class="panel"><h2>Konu bazında başarı</h2>${topics.map(g=>'<div class="topic-row"><b>'+esc(g.name)+'</b><strong>'+(g.attempts?g.rate+'%':'—')+'</strong><p class="muted small">'+g.correct+' doğru · '+g.wrong+' yanlış · '+g.attempts+' yanıt</p></div>').join('')}</section>`;
 }
 function review(){
@@ -163,7 +165,7 @@ function practice(){
  function showModal(html){let old=document.querySelector('.ag-modal-overlay');if(old)old.remove();let wrap=document.createElement('div');wrap.className='ag-modal-overlay';wrap.innerHTML='<div class="ag-modal">'+html+'</div>';document.body.appendChild(wrap);return wrap}
 function showExitConfirm(targetPage='home'){
  const m=showModal('<div class="ag-modal-icon">!</div><h3>Çalışmadan çıkılsın mı?</h3><p>Mevcut soru çözme oturumun kapatılacak. Kaydedilmiş ilerlemen korunur; istersen daha sonra kaldığın yerden devam edebilirsin.</p><button class="btn btn-primary btn-block" id="confirmExit">Evet, çık</button><button class="btn btn-secondary btn-block" id="cancelExit" style="margin-top:8px">Çalışmaya devam et</button>');
- m.querySelector('#confirmExit').onclick=()=>{state.started=false;savedSession=null;persist();m.remove();go(targetPage)};
+ m.querySelector('#confirmExit').onclick=()=>{persist(true);state.started=false;m.remove();go(targetPage)};
  m.querySelector('#cancelExit').onclick=()=>m.remove()
 }
 function result(){
