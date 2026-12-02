@@ -82,22 +82,25 @@ function render(){if(state.page==='admin'&&!adminUnlocked){showAdminLogin();retu
 function badgesPage(){const badges=badgeDefinitions(),earned=badges.filter(b=>b.ok).length;app.innerHTML=`<div class="eyebrow">BAŞARI KAYITLARI / AŞAMALAR</div><h1 class="page-title">Başarı rozetlerin</h1><p class="muted">Soru çözme çalışmalarındaki ilerlemeni tamamladığın rozetlerle takip et.</p><div class="panel badges-panel"><div class="badges-heading"><div><span class="eyebrow">ROZET DURUMU</span><b>Kazandığın başarılar</b></div><strong>${earned} / ${badges.length}</strong></div><div class="badge-grid">${badges.map(b=>`<div class="badge-item ${b.ok?'unlocked':'locked'}"><span>${b.icon}</span><div><b>${b.name}</b><small>${b.desc}</small></div><i>${b.ok?'✓':'🔒'}</i></div>`).join('')}</div></div>`}
 
 function examNotesPage(){
- let bookmarks=[];try{bookmarks=JSON.parse(localStorage.getItem('hg-exam-notes-bookmarks')||'[]')}catch{}
- const topics=['Tüm konular',...new Set(examNotesData.map(n=>n.topic))];
- const selected=state.examNotesTopic||'Tüm konular';
- const visible=examNotesData.filter(n=>(selected==='Tüm konular'||n.topic===selected)&&(!state.examNotesSavedOnly||bookmarks.includes(n.id)));
+ const total=examNotesData.length;
+ if(!Number.isInteger(state.examNotesIndex))state.examNotesIndex=0;
+ state.examNotesIndex=Math.max(0,Math.min(total-1,state.examNotesIndex));
+ const index=state.examNotesIndex,n=examNotesData[index];
+ const progress=((index+1)/total)*100;
  app.innerHTML=`<div class="eyebrow">HG-722 / SINAV HATIRLATMALARI</div><h1 class="page-title">Sınav Notları</h1>
  <section class="exam-notes-source" role="note" aria-label="Kaynak bilgilendirmesi">
   <div class="exam-notes-source-icon" aria-hidden="true">i</div>
   <div class="exam-notes-source-content"><span class="exam-notes-source-kicker">KAYNAK BİLGİLENDİRMESİ</span><h2>Sınav sonrası hatırlanan sorular</h2>
   <p>Bu sorular, daha önce sınava katılan kişilerin sınav sonrasında hatırlayarak paylaştığı bilgilerden derlenmiştir. Soruların gerçek sınavda aynen sorulacağı garanti edilmemektedir.</p></div>
  </section>
- <div class="exam-notes-toolbar"><label for="examNotesTopic">Konuya göre görüntüle</label><select id="examNotesTopic">${topics.map(t=>`<option value="${esc(t)}" ${t===selected?'selected':''}>${esc(t)}</option>`).join('')}</select><button type="button" id="examNotesSaved" class="exam-notes-saved-toggle ${state.examNotesSavedOnly?'active':''}" aria-pressed="${!!state.examNotesSavedOnly}">☆ Kaydettiklerim (${bookmarks.length})</button></div>
- <div class="exam-notes-count"><b>${visible.length} soru</b><span>${state.examNotesSavedOnly?'Kaydedilen notlar':'Soru ve cevaplar birlikte gösterilir'}</span></div>
- <section class="exam-notes-list" aria-label="Sınav notları">${visible.length?visible.map(n=>`<article class="exam-note-card"><div class="exam-note-card-top"><span class="exam-note-topic">${esc(n.topic)}</span><button type="button" class="exam-note-bookmark ${bookmarks.includes(n.id)?'saved':''}" data-note-bookmark="${n.id}" aria-label="${bookmarks.includes(n.id)?'Kaydı kaldır':'Daha sonra incelemek için kaydet'}" aria-pressed="${bookmarks.includes(n.id)}">${bookmarks.includes(n.id)?'★':'☆'}</button></div><div class="exam-note-question"><span class="exam-note-number">${String(n.id).padStart(2,'0')}</span><h2>${esc(n.question)}</h2></div><div class="exam-note-answer"><b class="${n.kind==='Cevap'?'answer-label':'note-label'}">${n.kind}:</b><p>${esc(n.answer)}</p></div></article>`).join(''):`<div class="panel exam-notes-empty"><span class="exam-notes-empty-icon" aria-hidden="true">☆</span><h2>${state.examNotesSavedOnly?'Henüz kaydettiğin not yok':'Bu konuda not bulunamadı'}</h2><p class="muted">${state.examNotesSavedOnly?'İncelemek istediğin soruların yanındaki yıldız simgesine dokunarak kaydedebilirsin.':'Başka bir konu seçerek notları görüntüleyebilirsin.'}</p></div>`}</section>`;
- $('#examNotesTopic').onchange=e=>{state.examNotesTopic=e.target.value;examNotesPage()};
- $('#examNotesSaved').onclick=()=>{state.examNotesSavedOnly=!state.examNotesSavedOnly;examNotesPage()};
- app.querySelectorAll('[data-note-bookmark]').forEach(btn=>btn.onclick=()=>{const id=Number(btn.dataset.noteBookmark);let current=[];try{current=JSON.parse(localStorage.getItem('hg-exam-notes-bookmarks')||'[]')}catch{}current=current.includes(id)?current.filter(x=>x!==id):[...current,id];try{localStorage.setItem('hg-exam-notes-bookmarks',JSON.stringify(current))}catch{}examNotesPage()});
+ <div class="exam-notes-progress"><div class="exam-notes-progress-meta"><span>NOTLAR</span><b>${index+1} / ${total}</b></div><div class="exam-notes-progress-track"><span style="width:${progress}%"></span></div></div>
+ <article class="exam-note-card exam-note-single"><div class="exam-note-card-top"><span class="exam-note-topic">${esc(n.topic)}</span><span class="exam-note-index">SORU ${String(n.id).padStart(2,'0')}</span></div>
+ <div class="exam-note-question"><h2>${esc(n.question)}</h2></div>
+ <div class="exam-note-answer"><b class="${n.kind==='Cevap'?'answer-label':'note-label'}">${n.kind}:</b><p>${esc(n.answer)}</p></div></article>
+ <nav class="exam-notes-navigation" aria-label="Notlar arasında gezinme"><button type="button" id="examNotePrev" class="btn btn-secondary" ${index===0?'disabled':''}>← Önceki</button><button type="button" id="examNoteNext" class="btn btn-primary" ${index===total-1?'disabled':''}>Sonraki →</button></nav>
+ <div class="exam-notes-endnote">${index===total-1?'Tüm sınav notlarını tamamladın.':'İlerlemeni görmek için Sonraki düğmesini kullanabilirsin.'}</div>`;
+ $('#examNotePrev').onclick=()=>{if(state.examNotesIndex>0){state.examNotesIndex--;examNotesPage();window.scrollTo({top:0,behavior:'smooth'})}};
+ $('#examNoteNext').onclick=()=>{if(state.examNotesIndex<total-1){state.examNotesIndex++;examNotesPage();window.scrollTo({top:0,behavior:'smooth'})}};
 }
 function learningMap(){
  const groups=topicMapData(),attempts=groups.reduce((n,g)=>n+g.attempts,0),studied=groups.reduce((n,g)=>n+g.coverage,0),weak=groups.filter(g=>g.attempts&&g.rate<80).sort((a,b)=>a.rate-b.rate);
