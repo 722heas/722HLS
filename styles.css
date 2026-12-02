@@ -1445,3 +1445,40 @@ body.light :is(.review-empty h2,.marked-empty h2,.exam-notes-empty h2){color:#20
 body.light :is(.timeout-overlay,.ag-modal-overlay){background:rgba(20,39,55,.42)}
 body.light :is(.timeout-modal,.ag-modal){background:#fff;color:#203247;border-color:#d6e1e8}
 body.light .timeout-modal p,body.light .ag-modal p{color:#5c7082}
+
+
+/* Sınav Notları — soru/cevap listesi */
+.exam-notes-toolbar{display:grid;grid-template-columns:1fr auto;gap:7px 12px;align-items:center;margin:17px 0 10px;padding:13px 14px;border:1px solid var(--line,#34465a);border-radius:14px;background:var(--panel,#111f30)}
+.exam-notes-toolbar label{grid-column:1/-1;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.35px}
+.exam-notes-toolbar select{width:100%;min-width:0;min-height:42px;padding:8px 34px 8px 11px;border:1px solid var(--line,#34465a);border-radius:10px;background:var(--panel2,#18283b);color:var(--text);font:600 12px inherit}
+.exam-notes-saved-toggle{min-height:42px;padding:8px 12px;border:1px solid #c8a65c66;border-radius:10px;background:#c8a65c12;color:#e6c77f;font-size:11px;font-weight:800;white-space:nowrap}
+.exam-notes-saved-toggle.active{background:#c8a65c25;border-color:#d9b66b;color:#f4d58d}
+.exam-notes-count{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 2px;color:var(--muted);font-size:11px}
+.exam-notes-count b{color:var(--text);font-size:12px}
+.exam-notes-list{display:grid;gap:11px}
+.exam-note-card{padding:15px 15px 14px;border:1px solid var(--line,#34465a);border-radius:15px;background:var(--panel,#111f30);box-shadow:0 7px 20px #02071212}
+.exam-note-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.exam-note-topic{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #59bcae38;border-radius:20px;background:#59bcae12;color:#79d8ca;font-size:10px;font-weight:800}
+.exam-note-bookmark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #c8a65c55;border-radius:10px;background:#c8a65c0d;color:#d8b66c;font-size:21px;line-height:1}
+.exam-note-bookmark.saved{background:#d5ad6122;color:#f3ce7e;border-color:#d5ad61a0}
+.exam-note-question{display:flex;align-items:flex-start;gap:10px}
+.exam-note-number{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border-radius:9px;background:#4bc5b21a;color:#78d9cb;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+.exam-note-question h2{margin:2px 0 12px;color:var(--text);font-size:14px;line-height:1.55;font-weight:800}
+.exam-note-answer{margin-left:39px;padding:11px 12px;border-left:3px solid #4dbb9a;border-radius:0 9px 9px 0;background:#4dbb9a0d}
+.exam-note-answer b{display:block;margin-bottom:4px;font-size:10px;font-weight:900;letter-spacing:.45px}
+.exam-note-answer .answer-label{color:#62d0a4}
+.exam-note-answer .note-label{color:#65c6df}
+.exam-note-answer p{margin:0;color:var(--text);font-size:12px;line-height:1.7}
+body.light .exam-notes-toolbar,body.light .exam-note-card{background:#fff;border-color:#d8e2e9;box-shadow:0 7px 20px rgba(29,54,75,.05)}
+body.light .exam-notes-toolbar select{background:#f7fafb;border-color:#d5e0e7;color:#263b50}
+body.light .exam-notes-saved-toggle{color:#78551c;background:#fbf5e8;border-color:#e5d3a8}
+body.light .exam-notes-saved-toggle.active{background:#f4e8ca;color:#704d16}
+body.light .exam-note-topic{color:#187b72;background:#e9f7f4;border-color:#b8e2d9}
+body.light .exam-note-bookmark{color:#98702b;background:#fbf5e8;border-color:#e7d6ae}
+body.light .exam-note-bookmark.saved{color:#805c1b;background:#f4e8ca}
+body.light .exam-note-number{color:#147e77;background:#e6f5f2}
+body.light .exam-note-question h2,body.light .exam-note-answer p{color:#263b50}
+body.light .exam-note-answer{background:#f0f8f5;border-left-color:#36a77e}
+body.light .exam-note-answer .answer-label{color:#21845d}
+body.light .exam-note-answer .note-label{color:#176e91}
+@media(max-width:390px){.exam-notes-toolbar{grid-template-columns:minmax(0,1fr) auto;padding:11px 10px;gap:7px}.exam-notes-saved-toggle{padding:8px 9px;font-size:10px}.exam-note-card{padding:13px 12px}.exam-note-question h2{font-size:13px}.exam-note-answer{margin-left:0}.exam-note-answer p{font-size:11.5px}}
