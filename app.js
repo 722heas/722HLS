@@ -121,19 +121,28 @@ function adminPanel(){
  if(!db){app.innerHTML='<div class="panel"><h2>Yönetim verisi kullanılamıyor</h2><p class="muted">Yerel veri modülü yüklenemedi.</p></div>';return}
  const user=db.currentUser();
  if(!user||user.role!=='admin'){app.innerHTML='<div class="panel admin-denied"><div class="eyebrow">YETKİLİ ERİŞİMİ GEREKLİ</div><h1>Yönetim erişimi gerekli</h1><p class="muted">Bu ekran yalnızca Yönetici rolündeki yerel profil için gösterilir.</p><button class="btn btn-secondary" id="adminHome">Kontrol merkezine dön</button></div>';$('#adminHome').onclick=()=>go('home');return}
- app.innerHTML=`<div class="admin-heading"><div><div class="eyebrow">HGSS / YÖNETİM</div><h1 class="page-title">Yönetim paneli</h1><p class="muted">Yerel uygulama verilerini ve yedeklerini yönet.</p></div><span class="admin-role">YÖNETİCİ</span></div>
- <div class="admin-tabs"><button class="admin-tab active" data-admin-tab="overview">Genel Bakış</button><button class="admin-tab" data-admin-tab="backup">Yedekleme</button></div><div id="adminContent"></div>
- <div class="admin-notice"><b>Yerel yönetim modu</b><p>Yerel veriler yalnızca bu tarayıcıda saklanır ve farklı cihazlarla eşitlenmez. Gerçek çok kullanıcılı yönetim için sunucu ve oturum açma altyapısı gerekir.</p></div>`;
- const content=$('#adminContent');
- const show=(tab)=>{
- document.querySelectorAll('[data-admin-tab]').forEach(b=>b.classList.toggle('active',b.dataset.adminTab===tab));
- if(tab==='overview'){content.innerHTML=`<div class="panel"><h2>Yönetim özeti</h2><p class="muted">Aktif yönetici profili: <b>${esc(user.name)}</b></p><div class="admin-summary-row"><span>Son veri güncellemesi</span><b>${new Date().toLocaleString('tr-TR')}</b></div></div>`}
- if(tab==='backup'){content.innerHTML=`<div class="panel"><h2>Veri yedekleme ve geri yükleme</h2><p class="muted">Yerel uygulama verilerini ve kullanıcı profillerini JSON dosyası olarak dışa aktarabilir, daha önce alınmış AeroGuard yedeğini geri yükleyebilirsin.</p><button class="btn btn-primary btn-block" id="downloadBackup">↓ Yedeği indir (.json)</button><label class="admin-file-label" for="restoreBackup">Yedek dosyası seç</label><input type="file" id="restoreBackup" accept=".json,application/json"><p class="muted small">Geri yükleme mevcut yerel verinin üzerine yazar. Önce yedek almanı öneririz.</p></div>`}
- };
- show('overview');
- document.querySelectorAll('[data-admin-tab]').forEach(b=>b.onclick=()=>show(b.dataset.adminTab));
- content.addEventListener('click',e=>{if(e.target.id==='downloadBackup'){let blob=new Blob([db.exportBackup()],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AeroGuard-Yedek-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)}});
- content.addEventListener('change',e=>{if(e.target.id==='restoreBackup'&&e.target.files[0]){let reader=new FileReader();reader.onload=()=>{try{let result=db.importBackup(String(reader.result));alert('Yedek geri yüklendi. Kullanıcı: '+result.users);adminPanel()}catch(err){alert(err.message)}};reader.readAsText(e.target.files[0])}});
+ app.innerHTML=`<div class="admin-heading"><div><div class="eyebrow">HGSS / YÖNETİM</div><h1 class="page-title">Yedekleme</h1><p class="muted">Soru havuzlarını cihazına indir.</p></div><span class="admin-role">YÖNETİCİ</span></div>
+ <div class="panel"><h2>Soru havuzu</h2><p class="muted">Uygulamadaki tüm çalışma soruları, seçenekleri, doğru cevapları ve açıklamaları.</p><div class="admin-export-actions"><button class="btn btn-primary" data-export="bank-json">JSON indir</button><button class="btn btn-secondary" data-export="bank-pdf">PDF olarak kaydet</button></div></div>
+ <div class="panel"><h2>Sınav notları havuzu</h2><p class="muted">Sınav notları bölümündeki tüm soru ve cevaplar.</p><div class="admin-export-actions"><button class="btn btn-primary" data-export="notes-json">JSON indir</button><button class="btn btn-secondary" data-export="notes-pdf">PDF olarak kaydet</button></div></div>`;
+ app.querySelectorAll('[data-export]').forEach(btn=>btn.addEventListener('click',()=>{
+  const type=btn.dataset.export,isBank=type.startsWith('bank'),isPdf=type.endsWith('pdf');
+  const title=isBank?'Soru Havuzu':'Sınav Notları Havuzu';
+  const data=isBank?bank:examNotesData;
+  const date=new Date().toISOString().slice(0,10);
+  if(!isPdf){
+   const blob=new Blob([JSON.stringify({title,exportDate:date,questions:data},null,2)],{type:'application/json;charset=utf-8'});
+   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(isBank?'Soru-Havuzu':'Sinav-Notlari-Havuzu')+'.json';a.click();URL.revokeObjectURL(url);return;
+  }
+  const escHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const rows=data.map((q,i)=>{
+   if(isBank)return '<article class="q"><h2>'+(i+1)+'. '+escHtml(q.question)+'</h2><p class="topic">'+escHtml(q.category||'')+'</p><ol type="A">'+(q.options||[]).map(o=>'<li>'+escHtml(o.text)+'</li>').join('')+'</ol><p><b>Doğru cevap:</b> '+escHtml(q.answer)+'</p>'+(q.explanation?'<p><b>Açıklama:</b> '+escHtml(q.explanation)+'</p>':'')+'</article>';
+   return '<article class="q"><h2>'+(i+1)+'. '+escHtml(q.question)+'</h2><p class="topic">'+escHtml(q.topic)+' · '+escHtml(q.kind)+'</p><p><b>Cevap:</b> '+escHtml(q.answer)+'</p></article>';
+  }).join('');
+  const w=window.open('','_blank');
+  if(!w){alert('PDF hazırlamak için açılır pencereye izin ver.');return}
+  w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>@page{size:A4;margin:18mm}body{font-family:Arial,"DejaVu Sans",sans-serif;color:#172033;line-height:1.5;font-size:11pt}h1{font-size:22pt;margin:0 0 5px}.meta{color:#64748b;font-size:9pt;margin-bottom:24px}.q{break-inside:avoid;border-bottom:1px solid #dbe2ea;padding:0 0 14px;margin:0 0 16px}h2{font-size:13pt;margin:0 0 5px}p{margin:6px 0}.topic{color:#64748b;font-size:9pt}li{margin:3px 0}b{color:#111827}.actions{position:sticky;top:0;background:#fff;padding:12px 0;border-bottom:1px solid #ddd;margin-bottom:18px}@media print{.actions{display:none}}</style></head><body><div class="actions"><button onclick="window.print()">PDF olarak kaydet / Yazdır</button></div><h1>'+title+'</h1><div class="meta">Toplam '+data.length+' kayıt · '+date+'</div>'+rows+'</body></html>');
+  w.document.close();w.focus();setTimeout(()=>w.print(),400);
+ }));
 }
 function badgeDefinitions(){let answered=doneCount(),topics=topicMapData(),mastered=topics.filter(g=>g.attempts>=5&&g.rate>=80).length;return [{icon:'✈',name:'İlk Adım',desc:'İlk 5 sorunu cevapla',ok:answered>=5},{icon:'◈',name:'25 Soru',desc:'25 farklı soruyu cevapla',ok:answered>=25},{icon:'◆',name:'100 Soru',desc:'100 farklı soruyu cevapla',ok:answered>=100},{icon:'★',name:'250 Soru',desc:'250 farklı soruyu cevapla',ok:answered>=250},{icon:'◎',name:'Konu Kaşifi',desc:'En az 3 konuda güçlü seviyeye ulaş',ok:mastered>=3}]}
 function chooseQuestionCount(){
