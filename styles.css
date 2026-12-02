@@ -1517,3 +1517,43 @@ body.light .exam-notes-guarantee{color:#89520b;text-decoration-color:#c58a2b}
 .menu-toggle{transition:transform .24s cubic-bezier(.2,.8,.2,1),background .2s ease,color .2s ease}
 .menu-toggle.is-open{transform:rotate(90deg);background:var(--accent-soft,#65d5d11a);color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.bottom-nav,.menu-toggle{transition:none!important}}
+
+
+/* Hamburger menu: compact content-sized panel */
+.bottom-nav.open{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  width:min(276px,calc(100vw - 36px))!important;
+  height:fit-content!important;
+  min-height:0!important;
+  max-height:min(72vh,620px)!important;
+  padding:8px 9px 9px!important;
+  gap:3px!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+}
+.bottom-nav.open .nav-group{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  gap:1px!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+}
+.bottom-nav.open .nav-group+.nav-group{padding-top:5px!important}
+.bottom-nav.open .nav-group-label{padding:3px 11px 2px!important;line-height:1.25}
+.bottom-nav.open .nav-item{flex:0 0 auto!important;min-height:38px!important;padding:0 11px!important}
+.bottom-nav.open .nav-item-featured{min-height:43px!important;padding:4px 10px!important}
+@media(max-width:560px){
+  .bottom-nav.open{
+    left:auto!important;
+    right:14px!important;
+    bottom:calc(74px + env(safe-area-inset-bottom))!important;
+    width:min(276px,calc(100vw - 36px))!important;
+    padding:8px 9px 9px!important;
+    max-height:min(72vh,620px)!important;
+  }
+}
