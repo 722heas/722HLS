@@ -1042,3 +1042,5 @@ body:not(.light) #themeBtn{color:#f3c96e;background:linear-gradient(145deg,#142b
 .admin-login-note{margin:18px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
 
 .home-action-stack{display:grid;gap:10px;margin-top:20px;position:relative;z-index:1}.home-resume-btn{min-height:54px;font-size:14px;box-shadow:0 10px 28px #48d7bd30;background:linear-gradient(135deg,#72ead2,#35c4ad);color:#08231f;border:1px solid #a2f4e5}.home-new-btn{min-height:48px;background:#ffffff10;color:#e4edf4;border:1px solid #a9c0d333}.home-new-btn:hover{background:#ffffff18;border-color:#8edfd2}body.light .home-new-btn{background:#f1f6f7;color:#23404a;border-color:#c9dadd}
+
+.question-emphasis{display:inline;color:#ff795f;background:rgba(255,105,76,.15);border:1px solid rgba(255,130,100,.34);border-radius:5px;padding:.02em .22em;font-weight:900;letter-spacing:.015em;box-decoration-break:clone;-webkit-box-decoration-break:clone}body.light .question-emphasis{color:#c43e27;background:rgba(226,75,45,.10);border-color:rgba(196,62,39,.25)}
