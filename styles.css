@@ -1743,3 +1743,21 @@ body.light .how-to-reminder-mark{background:#72d9c433;color:#eafffa}
 /* Ana sayfa sınav uyarısı */
 .exam-info-warning{background:#542b32;border:1px solid #8d4b53;color:#ffe1e1}
 body.light .exam-info-warning{background:#f3dddd;border-color:#d7a5a5;color:#762f38}
+
+
+/* Soru numaralarıyla gezinme */
+.question-navigator{margin-top:22px;padding:16px;border:1px solid var(--line,rgba(148,163,184,.2));border-radius:16px;background:var(--surface,rgba(255,255,255,.025))}
+.question-navigator-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;color:var(--text,#e8eef5);font-size:13px}
+.question-navigator-head span{color:var(--muted,#94a3b8);font-size:11px}
+.question-navigator-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.question-nav-number{min-width:0;aspect-ratio:1;border:1px solid var(--line,rgba(148,163,184,.25));border-radius:9px;background:transparent;color:var(--text,#e8eef5);font:700 12px inherit;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.question-nav-number:active{transform:scale(.95)}
+.question-nav-number.answered{background:#187b68;border-color:#38b99b;color:#fff}
+.question-nav-number.skipped{background:#8b4a32;border-color:#d18a5e;color:#fff}
+.question-nav-number.current{outline:2px solid var(--accent,#70d9d0);outline-offset:2px}
+.question-navigator-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;color:var(--muted,#94a3b8);font-size:10px}
+.question-navigator-legend span{display:inline-flex;align-items:center;gap:6px}
+.question-navigator-legend i{width:8px;height:8px;border-radius:3px;background:transparent;border:1px solid var(--line,#8793a5)}
+.question-navigator-legend i.answered{background:#187b68;border-color:#38b99b}
+.question-navigator-legend i.skipped{background:#8b4a32;border-color:#d18a5e}
+@media(max-width:420px){.question-navigator{padding:12px}.question-navigator-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}}
