@@ -1477,5 +1477,34 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
+    "id": 52,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Kapı Tipi Metal Dedektörlerinde bulunan \"Rastgele Alarm Verme Özelliği\"nin temel amacı aşağıdakilerden hangisidir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Güvenlik sürecine öngörülemezlik katarak caydırıcılığı artırmak"
+      },
+      {
+        "key": "B",
+        "text": "Sadece personel geçişlerinde alarm üretmek"
+      },
+      {
+        "key": "C",
+        "text": "Cihazın arıza durumunu operatöre bildirmek"
+      },
+      {
+        "key": "D",
+        "text": "Yolcu geçiş hızını artırmak"
+      },
+      {
+        "key": "E",
+        "text": "Metal tespit hassasiyetini tamamen devre dışı bırakmak"
+      }
+    ],
+    "answer": "A",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
   }
 ];
