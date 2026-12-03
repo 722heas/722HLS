@@ -106,7 +106,7 @@ const practicalLaws=[
 ['SHT-17.6','Havacılık İşletmeleri Güvenlik Yönetim Sistemi (SeMS) Talimatı'],
 ['SHT-17.3','Havacılık İşletmeleri Güvenlik Talimatı'],
 ['Ek-1 (MSHGKKP)','Millî Sivil Havacılık Güvenliği Kalite Kontrol Programı'],
-['GEADB','Güvenlik Eğitim ve Araştırma Daire Başkanlığı']
+['GEADB','Güvenlik Eğitim Araştırma ve Denetleme Birimi']
 ];
 function practicalPage(){
  const view=practicalView, isAnnex=view==='annexes', isLaw=view==='laws', isAlarm=view==='alarms';
