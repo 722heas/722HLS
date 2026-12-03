@@ -1,5 +1,7 @@
 (()=>{
 const bank=Array.isArray(window.QUESTION_BANK)?window.QUESTION_BANK:[], app=document.getElementById('app');
+const SUPABASE_URL='https://iolwuuvevuzvjzgerhwr.supabase.co',SUPABASE_PUBLISHABLE_KEY='sb_publishable_nMscRf98-BsZtV2DCgSLXg_4lNtrlpM',SUPABASE_SESSION_KEY='hg-supabase-session';let supabaseSession=null;try{supabaseSession=JSON.parse(sessionStorage.getItem(SUPABASE_SESSION_KEY)||'null')}catch{}
+async function getSupabaseAccessToken(force=false){if(!force&&supabaseSession?.access_token&&Number(supabaseSession.expires_at)>Date.now()+60000)return supabaseSession.access_token;if(!supabaseSession?.refresh_token)throw new Error('Yönetici oturumu sona erdi. Yeniden giriş yap.');const r=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:supabaseSession.refresh_token}),cache:'no-store'}),d=await r.json();if(!r.ok||!d.access_token||!d.refresh_token){supabaseSession=null;sessionStorage.removeItem(SUPABASE_SESSION_KEY);throw new Error(d.msg||d.error_description||'Yeniden giriş yap.')}supabaseSession={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+(Number(d.expires_in)||3600)*1000};sessionStorage.setItem(SUPABASE_SESSION_KEY,JSON.stringify(supabaseSession));return supabaseSession.access_token}
 if(!bank.length){if(app)app.innerHTML='<section class="panel"><h2>İçerik yüklenemedi</h2><p class="muted">Soru verileri tarayıcıya ulaşmadı. Sayfayı yenileyin; sorun sürerse bağlantınızı kontrol edin.</p><button class="btn btn-primary btn-block" onclick="location.reload()">Yeniden yükle</button></section>';console.error('AeroGuard: QUESTION_BANK is missing or empty.');return;}
 const categories=[...new Set(bank.map(q=>categoryName(q.category)))];
 /*__HGSS_NOTES_START__*/const examNotesData=[
@@ -21,49 +23,11 @@ const categories=[...new Set(bank.map(q=>categoryName(q.category)))];
 {id:16,topic:'Patlayıcı ve tehlikeli maddeler',question:'X-Ray cihazında tehlikeli madde tespit edilirse nasıl bir yol izlenir?',kind:'Cevap',answer:'Konveyör bandı durdurulur, bagaj tünel içinde tutulur ve yolcuya dokundurulmaz. Derhal amire ve genel kolluk kuvvetlerine (polis) haber verilir; şüpheli patlayıcı ise çevre emniyeti alınarak bomba imha uzmanı beklenir.'},
 {id:17,topic:'Yolcu ve personel güvenliği',question:'Yönlendirme görevlisi nasıl davranmalıdır?',kind:'Not',answer:'Güler yüzlü (ayrıca nazik, sabırlı, yardımsever ve açık yönlendirici).'}
 ];/*__HGSS_NOTES_END__*/
-const defaultContentSnapshot={bank:JSON.parse(JSON.stringify(bank)),notes:JSON.parse(JSON.stringify(examNotesData))};
-// Load administrator-edited content overrides from this browser so edits survive refreshes.
-function applyContentOverrides(){
- try{
-  const data=JSON.parse(localStorage.getItem('hg-content-overrides')||'{}');
-  if(Array.isArray(data.bank))bank.splice(0,bank.length,...data.bank.map(x=>JSON.parse(JSON.stringify(x))));
-  else if(data.bank&&typeof data.bank==='object')bank.forEach(q=>{const v=data.bank[String(q.id)];if(v&&typeof v==='object')Object.assign(q,JSON.parse(JSON.stringify(v)))});
-  if(Array.isArray(data.notes))examNotesData.splice(0,examNotesData.length,...data.notes.map(x=>JSON.parse(JSON.stringify(x))));
-  else if(data.notes&&typeof data.notes==='object')examNotesData.forEach(n=>{const v=data.notes[String(n.id)];if(v&&typeof v==='object')Object.assign(n,JSON.parse(JSON.stringify(v)))});
- }catch(error){console.warn('İçerik düzenlemeleri yüklenemedi.',error)}
-}
-function saveContentOverrides(){
- const data={bank:JSON.parse(JSON.stringify(bank)),notes:JSON.parse(JSON.stringify(examNotesData))};
- localStorage.setItem('hg-content-overrides',JSON.stringify(data));
-}
+const bundledNotes=JSON.parse(JSON.stringify(examNotesData));if(Array.isArray(window.__HGSS_REMOTE_NOTES__))examNotesData.splice(0,examNotesData.length,...window.__HGSS_REMOTE_NOTES__.map(x=>JSON.parse(JSON.stringify(x))));
+const defaultContentSnapshot={bank:JSON.parse(JSON.stringify(window.__HGSS_BUNDLED_BANK__||bank)),notes:bundledNotes};
+async function saveContentOverrides(){if(!window.__HGSS_CONTENT_SYNC_READY__)throw new Error('GitHub içeriği doğrulanamadı. Sayfayı yenileyip tekrar deneyin.');const payload={action:'save',bank:JSON.parse(JSON.stringify(bank)),notes:JSON.parse(JSON.stringify(examNotesData))};let token=await getSupabaseAccessToken();let r=await fetch(SUPABASE_URL+'/functions/v1/content-sync',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'});if(r.status===401){token=await getSupabaseAccessToken(true);r=await fetch(SUPABASE_URL+'/functions/v1/content-sync',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'})}let d={};try{d=await r.json()}catch{}if(!r.ok||!d.ok)throw new Error(d.error||'GitHub kaydı tamamlanamadı. HTTP '+r.status);return d}
 
-async function downloadPublishFiles(){
- const button=$('#adminPublishFiles');
- if(button){button.disabled=true;button.textContent='Dosyalar hazırlanıyor…'}
- try{
-  const [questionResponse,appResponse]=await Promise.all([fetch('./questions.js?v=27',{cache:'no-store'}),fetch('./app.js?v=123',{cache:'no-store'})]);
-  if(!questionResponse.ok||!appResponse.ok)throw new Error('Kaynak dosyalar sunucudan alınamadı. Sayfayı yenileyip tekrar deneyin.');
-  const questionSource=await questionResponse.text();let appSource=await appResponse.text();
-  const markerStart='/*__HGSS_NOTES_START__*/',markerEnd='/*__HGSS_NOTES_END__*/',start=appSource.indexOf(markerStart),end=appSource.indexOf(markerEnd);
-  if(start<0||end<0||end<start)throw new Error('Ders notları kaynak alanı bulunamadı. Uygulamanın güncel sürümünü açıp tekrar deneyin.');
-  appSource=appSource.slice(0,start)+'const examNotesData='+JSON.stringify(examNotesData,null,2)+';'+appSource.slice(end+markerEnd.length);
-  const prefix='window.QUESTION_BANK = ',qStart=questionSource.indexOf(prefix),qEnd=questionSource.lastIndexOf(';');
-  if(qStart<0||qEnd<qStart)throw new Error('Soru havuzu kaynak alanı bulunamadı.');
-  const updatedQuestions=questionSource.slice(0,qStart)+prefix+JSON.stringify(bank,null,2)+';'+questionSource.slice(qEnd+1);
-  const download=(name,content)=>{const url=URL.createObjectURL(new Blob([content],{type:'text/javascript;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)};
-  download('questions.js',updatedQuestions);setTimeout(()=>download('app.js',appSource),500);
-  alert('Güncel questions.js ve app.js dosyaları indirildi. İki dosyayı GitHub deposundaki aynı adlı dosyalarla değiştirip kaydettiğinde tüm kullanıcılar güncel içerikleri görecek.');
- }catch(error){alert('Dosyalar hazırlanamadı: '+error.message)}
- finally{if(button){button.disabled=false;button.textContent='Güncel dosyaları hazırla'}}
-}
-
-function resetContentOverrides(tab){
- const source=tab==='bank'?defaultContentSnapshot.bank:defaultContentSnapshot.notes;
- const target=tab==='bank'?bank:examNotesData;
- target.splice(0,target.length,...JSON.parse(JSON.stringify(source)));
- saveContentOverrides();
-}
-applyContentOverrides();
+function resetContentOverrides(tab){const source=tab==='bank'?defaultContentSnapshot.bank:defaultContentSnapshot.notes;const target=tab==='bank'?bank:examNotesData;target.splice(0,target.length,...JSON.parse(JSON.stringify(source)))}
 let state={page:'home',mode:'learn',list:bank.map(q=>q.id),index:0,selected:null,checked:false,answers:{},learningCorrectCount:0,runAnswers:{},runTimes:{},reviewCards:{},reviewDismissed:{},topicStats:{},reviewIndex:0,reviewTotal:0,reviewFlipped:false,markedIndex:0,markedFlipped:false,markedQuestions:{},markedPool:{},markedPage:1,markedSearch:'',markedCategory:'Tümü',dailyRun:false,filter:'Tümü',timer:null,seconds:0,started:false,questionStartedAt:0,optionSeed:1};
 const $=s=>document.querySelector(s);
 function categoryName(s){if(s.includes('Hava Kargo'))return 'Hava Kargo ve Tedarik Güvenliği';if(s.includes('Tarayıcı Personel'))return 'Tarayıcı Personel Gereklilikleri';if(s.includes('Kontrol Noktası'))return 'Kontrol Noktası Yönetimi';return 'Tarama Uygulamaları'}
@@ -100,26 +64,14 @@ function doneCount(){return Object.keys(state.answers).length}
 function correctCount(){return Object.values(state.answers).filter(a=>a.correct).length}
 function uniqueCorrectCount(){return bank.filter(q=>{const v=state.topicStats[String(q.id)]||{};const a=state.answers[String(q.id)]||state.answers[q.id];return Number(v.correct)>0||!!(a&&a.correct)}).length}
 function uniqueAttemptedCount(){return bank.filter(q=>{const v=state.topicStats[String(q.id)]||{};const a=state.answers[String(q.id)]||state.answers[q.id];return Number(v.attempts)>0||!!a}).length}
-let adminUnlocked=false;
-const ADMIN_PASSWORD_SALT='LbvKMGJl8vKoUcKR4ya4pA';
-const ADMIN_PASSWORD_HASH='S-ReEngcTuPrl_hRFAzoRvpkex7gtvfv5SrJzqTMJaY';
-async function verifyAdminPassword(value){
- try{
-  const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
-  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveBits']);
-  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:decode(ADMIN_PASSWORD_SALT),iterations:310000},material,256);
-  const actual=Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('');
-  const expected=Array.from(decode(ADMIN_PASSWORD_HASH),b=>b.toString(16).padStart(2,'0')).join('');
-  return actual===expected;
- }catch(error){console.error('Yönetici şifre doğrulaması yapılamadı.',error);return false}
-}
+let adminUnlocked=false,lastAdminAuthError='';async function verifyAdminPassword(value){try{const r=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:'722heas@gmail.com',password:value}),cache:'no-store'}),d=await r.json();if(!r.ok||!d.access_token||!d.refresh_token){lastAdminAuthError=d.msg||d.error_description||d.message||'Giriş başarısız. E-posta ve şifreyi kontrol et.';return false}supabaseSession={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+(Number(d.expires_in)||3600)*1000};sessionStorage.setItem(SUPABASE_SESSION_KEY,JSON.stringify(supabaseSession));lastAdminAuthError='';return true}catch(e){lastAdminAuthError='Supabase bağlantısı kurulamadı.';return false}}
 function showAdminLogin(){
  app.innerHTML=`<section class="panel admin-login-panel"><div class="admin-login-symbol"><svg viewBox="0 0 24 24" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z"/><rect x="8.5" y="10.5" width="7" height="5.5" rx="1.2"/><path d="M10 10.5V8.8a2 2 0 0 1 4 0v1.7"/></svg></div><div class="eyebrow">HGSS / KORUMALI ALAN</div><h1 class="page-title">Yönetici doğrulaması</h1><form id="adminLoginForm" class="admin-login-form"><label for="adminPasswordInput">Yönetici şifresi</label><div class="admin-password-wrap"><input id="adminPasswordInput" type="password" autocomplete="current-password" required maxlength="128" placeholder="Şifreni gir"><button type="button" id="toggleAdminPassword" class="admin-password-toggle" aria-label="Şifreyi göster" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p id="adminLoginError" class="admin-login-error" role="alert" aria-live="polite"></p><button class="btn btn-primary btn-block" id="adminLoginSubmit" type="submit">Yönetim paneline gir</button><button class="btn btn-secondary btn-block" id="adminLoginCancel" type="button">Geri dön</button></form></section>`;
  const form=$('#adminLoginForm'),input=$('#adminPasswordInput'),submit=$('#adminLoginSubmit'),error=$('#adminLoginError'),toggle=$('#toggleAdminPassword');
  const eye='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
  const hiddenEye='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4.2-.9"/></svg>';
  toggle.onclick=()=>{const visible=input.type==='password';input.type=visible?'text':'password';toggle.setAttribute('aria-label',visible?'Şifreyi gizle':'Şifreyi göster');toggle.setAttribute('aria-pressed',String(visible));toggle.innerHTML=visible?hiddenEye:eye;};
- form.onsubmit=async e=>{e.preventDefault();if(submit.disabled)return;submit.disabled=true;submit.textContent='Kontrol ediliyor…';error.textContent='';const valid=await verifyAdminPassword(input.value);if(valid){adminUnlocked=true;startAdminSession();state.page='admin';adminContentTab='home';adminContentView='list';adminSelectedId=null;pushAdminRoute();document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page==='admin'));render()}else{error.textContent='Şifre hatalı. Lütfen tekrar dene.';input.value='';input.focus();submit.disabled=false;submit.textContent='Yönetim paneline gir'}};
+ form.onsubmit=async e=>{e.preventDefault();if(submit.disabled)return;submit.disabled=true;submit.textContent='Kontrol ediliyor…';error.textContent='';const valid=await verifyAdminPassword(input.value);if(valid){adminUnlocked=true;startAdminSession();state.page='admin';adminContentTab='home';adminContentView='list';adminSelectedId=null;pushAdminRoute();document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page==='admin'));render()}else{error.textContent=lastAdminAuthError||'Şifre hatalı. Lütfen tekrar dene.';input.value='';input.focus();submit.disabled=false;submit.textContent='Yönetim paneline gir'}};
  $('#adminLoginCancel').onclick=()=>go('home');
  input.focus();
 }
@@ -174,12 +126,12 @@ function adminHistoryLabel(entry){return ({add:'Kayıt eklendi',edit:'Kayıt dü
 function adminFormatDate(timestamp){try{return new Date(timestamp).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'})}catch{return ''}}
 function normalizeAdminQuestion(value){return String(value||'').normalize('NFKC').toLocaleLowerCase('tr-TR').replace(/[ıİ]/g,'i').replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[\p{P}\p{S}\s]/gu,'')}
 function findDuplicateQuestion(value,target,excludeId=null){const normalized=normalizeAdminQuestion(value);if(!normalized)return null;return target.find(record=>String(record.id)!==String(excludeId)&&normalizeAdminQuestion(record.question)===normalized)||null}
-function showAdminUndoToast(){let old=document.getElementById('adminUndoToast');if(old)old.remove();const toast=document.createElement('div');toast.id='adminUndoToast';toast.setAttribute('role','status');toast.style.cssText='position:fixed;z-index:10050;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 28px),520px);box-sizing:border-box;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--surface,#172536);box-shadow:0 12px 36px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--text,#fff);font-size:13px';toast.innerHTML='<span>🗑️ Kayıt silindi</span><button type="button" id="adminUndoDelete" class="btn btn-primary" style="padding:9px 14px;white-space:nowrap">Geri al</button>';document.body.appendChild(toast);toast.querySelector('#adminUndoDelete').onclick=()=>{if(!adminPendingUndo)return;if(adminUndoTimer)clearTimeout(adminUndoTimer);const pending=adminPendingUndo;adminPendingUndo=null;toast.remove();const target=pending.tab==='bank'?bank:examNotesData;if(!target.some(x=>String(x.id)===String(pending.item.id))){target.splice(Math.min(pending.index,target.length),0,pending.item);saveContentOverrides();adminHistoryLog('restore',pending.tab,pending.item);adminSelectedId=pending.item.id;adminPanel()}};if(adminUndoTimer)clearTimeout(adminUndoTimer);adminUndoTimer=setTimeout(()=>{adminPendingUndo=null;adminUndoTimer=null;toast.remove()},8000)}
+function showAdminUndoToast(){let old=document.getElementById('adminUndoToast');if(old)old.remove();const toast=document.createElement('div');toast.id='adminUndoToast';toast.setAttribute('role','status');toast.style.cssText='position:fixed;z-index:10050;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 28px),520px);box-sizing:border-box;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--surface,#172536);box-shadow:0 12px 36px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--text,#fff);font-size:13px';toast.innerHTML='<span>🗑️ Kayıt silindi</span><button type="button" id="adminUndoDelete" class="btn btn-primary" style="padding:9px 14px;white-space:nowrap">Geri al</button>';document.body.appendChild(toast);toast.querySelector('#adminUndoDelete').onclick=async()=>{if(!adminPendingUndo)return;if(adminUndoTimer)clearTimeout(adminUndoTimer);const pending=adminPendingUndo,target=pending.tab==='bank'?bank:examNotesData;if(target.some(x=>String(x.id)===String(pending.item.id)))return;target.splice(Math.min(pending.index,target.length),0,pending.item);try{await saveContentOverrides();adminPendingUndo=null;toast.remove();adminHistoryLog('restore',pending.tab,pending.item);adminSelectedId=pending.item.id;adminPanel()}catch(e){const at=target.indexOf(pending.item);if(at>=0)target.splice(at,1);adminPendingUndo=pending;alert('Geri alma GitHub’a kaydedilemedi: '+e.message)}};if(adminUndoTimer)clearTimeout(adminUndoTimer);adminUndoTimer=setTimeout(()=>{adminPendingUndo=null;adminUndoTimer=null;toast.remove()},8000)}
 
 function adminRoute(){return 'admin/'+adminContentTab+(adminContentTab==='home'?'':'/'+adminContentView)+(adminContentView==='edit'&&adminSelectedId!==null?'/'+encodeURIComponent(String(adminSelectedId)):'')}
 function saveAdminSession(){try{const old=JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY)||'{}');if(adminUnlocked)localStorage.setItem(ADMIN_SESSION_KEY,JSON.stringify({...old,expiresAt:Date.now()+ADMIN_IDLE_MS,route:adminRoute(),tab:adminContentTab,view:adminContentView,selectedId:adminSelectedId,search:adminContentSearch,filter:adminContentFilter}))}catch{}}
 function startAdminSession(){adminUnlocked=true;saveAdminSession();armAdminIdleTimer()}
-function clearAdminSession(){adminUnlocked=false;try{localStorage.removeItem(ADMIN_SESSION_KEY)}catch{}if(adminIdleTimer)clearTimeout(adminIdleTimer);adminIdleTimer=null}
+function clearAdminSession(){adminUnlocked=false;supabaseSession=null;try{localStorage.removeItem(ADMIN_SESSION_KEY);sessionStorage.removeItem(SUPABASE_SESSION_KEY)}catch{}if(adminIdleTimer)clearTimeout(adminIdleTimer);adminIdleTimer=null}
 function armAdminIdleTimer(){if(adminIdleTimer)clearTimeout(adminIdleTimer);if(!adminUnlocked)return;adminIdleTimer=setTimeout(()=>{const session=readAdminSession();if(!session||session.expiresAt<=Date.now()){clearAdminSession();state.page='admin';history.replaceState({page:'admin'},'','#admin/login');showAdminLogin()}else armAdminIdleTimer()},Math.max(250,readAdminSession()?.expiresAt-Date.now()||0))}
 function readAdminSession(){try{const v=JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY)||'null');return v&&Number(v.expiresAt)>Date.now()?v:null}catch{return null}}
 function pushAdminRoute(){saveAdminSession();history.pushState({page:'admin',adminRoute:adminRoute()},'', '#'+adminRoute())}
@@ -227,7 +179,7 @@ function adminPanel(){
    '<button type="button" class="adm-tool" data-export="bank-pdf"><span class="adm-tool-icon">▤</span><span><b>Soru havuzu PDF</b><small>Yazdır veya PDF kaydet</small></span></button>'+
    '<button type="button" class="adm-tool" data-export="notes-json"><span class="adm-tool-icon">↓</span><span><b>Sınav notları JSON</b><small>Not verilerini indir</small></span></button>'+
    '<button type="button" class="adm-tool" data-export="notes-pdf"><span class="adm-tool-icon">▤</span><span><b>Sınav notları PDF</b><small>Yazdır veya PDF kaydet</small></span></button>'+
-   '</div><div style="margin-top:13px"><button type="button" class="btn btn-primary btn-block" id="adminPublishFiles">Güncel dosyaları hazırla</button><p class="muted small" style="margin:8px 0 0">Hazırlanan questions.js ve app.js dosyalarını GitHub deposundaki aynı adlı dosyalarla değiştirerek güncellemeleri yayınlayabilirsin.</p></div></section>'+
+   '</div><div style="margin-top:13px"><p class="muted small" style="margin:8px 0 0">Soru ve not havuzundaki değişiklikler kaydedildiğinde GitHub deposuna otomatik eşitlenir.</p></div></section>'+
    '<details class="adm-advanced"><summary>Gelişmiş işlemler</summary><div class="adm-advanced-body"><p class="muted small">Bir havuzu ilk hâline döndürmek, o havuzdaki yerel ekleme, düzenleme ve silmeleri kaldırır.</p><div class="adm-export-grid"><button class="btn btn-secondary" type="button" data-reset="bank">Soru havuzunu sıfırla</button><button class="btn btn-secondary" type="button" data-reset="notes">Notları sıfırla</button></div></div></details>'+
    '<section class="panel"><div class="adm-list-head"><div><h2 class="adm-section-title">İşlem geçmişi</h2><span class="muted small">Son yönetim işlemleri bu cihazda saklanır.</span></div><button type="button" class="btn btn-secondary" id="adminClearHistory">Geçmişi temizle</button></div><div style="display:grid;gap:10px;margin-top:12px">'+(adminHistoryRead().length?adminHistoryRead().slice(0,20).map(entry=>'<div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:9px"><span style="min-width:0"><b style="font-size:12px">'+safe(adminHistoryLabel(entry))+'</b><small class="adm-muted" style="display:block;overflow-wrap:anywhere">'+safe(entry.question||entry.detail||((entry.tab==='bank'?'Soru Havuzu':'Sınav Notları')+' · #'+entry.recordId))+'</small></span><small class="adm-muted" style="white-space:nowrap">'+safe(adminFormatDate(entry.at))+'</small></div>').join(''):'<p class="adm-muted small">Henüz işlem kaydı yok.</p>')+'</div></section>'+'</div>';
   app.querySelectorAll('[data-open-content]').forEach(btn=>btn.onclick=()=>{adminContentSearch='';adminContentFilter='';adminNavigate(btn.dataset.openContent,'list',null)});
@@ -274,16 +226,16 @@ function adminPanel(){
    const first=$('#adminContentForm [name="question"]');if(first)first.focus();
   };
   app.querySelectorAll('[data-edit-id]').forEach(btn=>btn.onclick=()=>adminNavigate(adminContentTab,'edit',btn.dataset.editId));
-  app.querySelectorAll('[data-delete-id]').forEach(btn=>btn.onclick=()=>{
-   const target=isBank?bank:examNotesData,item=target.find(x=>String(x.id)===String(btn.dataset.deleteId));if(!item)return;
-   if(!confirm('“'+String(item.question).slice(0,90)+'” kaydını silmek istediğine emin misin?'))return;
-   const at=target.indexOf(item);adminPendingUndo={tab:categoryKey,item:JSON.parse(JSON.stringify(item)),index:at};target.splice(at,1);adminSelectedId=target[Math.min(at,target.length-1)]?.id??null;saveContentOverrides();adminHistoryLog('delete',categoryKey,item);adminPanel();showAdminUndoToast();
+  app.querySelectorAll('[data-delete-id]').forEach(btn=>btn.onclick=async()=>{
+   const target=isBank?bank:examNotesData,item=target.find(x=>String(x.id)===String(btn.dataset.deleteId));if(!item)return;if(!confirm('“'+String(item.question).slice(0,90)+'” kaydını silmek istediğine emin misin?'))return;
+   const at=target.indexOf(item),prev=adminSelectedId;target.splice(at,1);adminSelectedId=target[Math.min(at,target.length-1)]?.id??null;
+   try{await saveContentOverrides();adminPendingUndo={tab:categoryKey,item:JSON.parse(JSON.stringify(item)),index:at};adminHistoryLog('delete',categoryKey,item);adminPanel();showAdminUndoToast()}catch(e){target.splice(at,0,item);adminSelectedId=prev;adminPanel();alert('GitHub kaydı başarısız; silme geri alındı. '+e.message)}
   });
   const search=$('#adminContentSearch');if(search)search.oninput=()=>{adminContentSearch=search.value;adminContentPage=1;const pos=search.selectionStart;adminPanel();const next=$('#adminContentSearch');if(next){next.focus();next.setSelectionRange(pos,pos)}};
   const filter=$('#adminContentFilter');if(filter)filter.onchange=()=>{adminContentFilter=filter.value;adminContentPage=1;adminPanel()};
   app.querySelectorAll('[data-admin-page]').forEach(btn=>btn.onclick=()=>{adminContentPage=Number(btn.dataset.adminPage)||1;adminPanel()});
-  const form=$('#adminContentForm');if(form)form.onsubmit=e=>{
-   e.preventDefault();const fd=new FormData(form),item=data.find(x=>String(x.id)===String(adminSelectedId));if(!item)return;
+  const form=$('#adminContentForm');if(form)form.onsubmit=async e=>{
+   e.preventDefault();const fd=new FormData(form),item=data.find(x=>String(x.id)===String(adminSelectedId));if(!item)return;const before=JSON.parse(JSON.stringify(item));
    const proposedQuestion=String(fd.get('question')||'').trim(),duplicate=findDuplicateQuestion(proposedQuestion,data,item.id);
    if(duplicate){alert('Bu soru havuzunda aynı soru zaten bulunuyor (Kayıt #'+duplicate.id+'). Lütfen soru metnini kontrol et.');return}
    if(isBank){
@@ -292,7 +244,7 @@ function adminPanel(){
     item.question=String(fd.get('question')||'').trim();item.category=String(fd.get('category')||'').trim();item.options=options;item.answer=String(fd.get('answer')||'A');item.explanation=String(fd.get('explanation')||'').trim();
    }else{item.topic=String(fd.get('topic')||'').trim();item.question=String(fd.get('question')||'').trim();item.kind=String(fd.get('kind')||'Not');item.answer=String(fd.get('answer')||'').trim()}
    if(!item.question||!(isBank?item.category:item.topic)||!(isBank?item.options.every(o=>o.text):item.answer)){alert('Lütfen zorunlu alanları doldur.');return}
-   try{saveContentOverrides();adminHistoryLog(adminNewRecord?'add':'edit',categoryKey,item);adminNewRecord=false;alert('Değişiklikler bu cihaza kaydedildi.');adminNavigate(adminContentTab,'list',null)}catch(error){alert('Kaydedilemedi: '+error.message)}
+   try{await saveContentOverrides();adminHistoryLog(adminNewRecord?'add':'edit',categoryKey,item);adminNewRecord=false;alert('Değişiklikler GitHub’a kaydedildi ve tüm kullanıcılara yayınlandı.');adminNavigate(adminContentTab,'list',null)}catch(error){Object.keys(item).forEach(k=>delete item[k]);Object.assign(item,before);alert('GitHub kaydı başarısız; değişiklik geri alındı. '+error.message)}
   };
  }
  const exportButtons=app.querySelectorAll('[data-export]');
@@ -304,12 +256,7 @@ function adminPanel(){
   const w=window.open('','_blank');if(!w){alert('PDF hazırlamak için açılır pencereye izin ver.');return}
   w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>@page{size:A4;margin:18mm}body{font-family:Arial,sans-serif;color:#172033;line-height:1.5;font-size:11pt}.q{break-inside:avoid;border-bottom:1px solid #dbe2ea;padding-bottom:14px;margin-bottom:16px}h2{font-size:13pt}.topic{color:#64748b;font-size:9pt}.actions{position:sticky;top:0;background:#fff;padding:12px 0}@media print{.actions{display:none}}</style></head><body><div class="actions"><button onclick="window.print()">PDF olarak kaydet / Yazdır</button></div><h1>'+title+'</h1><p>Toplam '+records.length+' kayıt · '+date+'</p>'+rows+'</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),400);
  }));
- const publishButton=$('#adminPublishFiles');if(publishButton)publishButton.onclick=downloadPublishFiles;
- app.querySelectorAll('[data-reset]').forEach(btn=>btn.onclick=()=>{
-  const tab=btn.dataset.reset,label=tab==='bank'?'soru havuzunu':'sınav notlarını';
-  if(!confirm('Tüm '+label+' varsayılan ilk hâline döndürülecek. Bu havuzdaki yerel düzenlemeler, eklemeler ve silmeler kaybolacak. Devam edilsin mi?'))return;
-  resetContentOverrides(tab);adminHistoryLog('reset',tab,{id:'—',question:''},label);adminNavigate('home','list',null);
- });
+ app.querySelectorAll('[data-reset]').forEach(btn=>btn.onclick=async()=>{const tab=btn.dataset.reset,label=tab==='bank'?'soru havuzunu':'sınav notlarını',target=tab==='bank'?bank:examNotesData,before=JSON.parse(JSON.stringify(target));if(!confirm('Tüm '+label+' varsayılan ilk hâline döndürülecek. Devam edilsin mi?'))return;resetContentOverrides(tab);try{await saveContentOverrides();adminHistoryLog('reset',tab,{id:'—',question:''},label);adminNavigate('home','list',null)}catch(e){target.splice(0,target.length,...before);alert('GitHub kaydı başarısız; sıfırlama geri alındı. '+e.message)}});
 }
 function badgeDefinitions(){let answered=doneCount(),topics=topicMapData(),mastered=topics.filter(g=>g.attempts>=5&&g.rate>=80).length;return [{icon:'✈',name:'İlk Adım',desc:'İlk 5 sorunu cevapla',ok:answered>=5},{icon:'◈',name:'25 Soru',desc:'25 farklı soruyu cevapla',ok:answered>=25},{icon:'◆',name:'100 Soru',desc:'100 farklı soruyu cevapla',ok:answered>=100},{icon:'★',name:'250 Soru',desc:'250 farklı soruyu cevapla',ok:answered>=250},{icon:'◎',name:'Konu Kaşifi',desc:'En az 3 konuda güçlü seviyeye ulaş',ok:mastered>=3}]}
 function chooseQuestionCount(){
@@ -513,7 +460,7 @@ const initialPage=initialRoute.split('/')[0];
 if(validPages.includes(initialPage))state.page=initialPage;
 if(state.page==='admin'){
  const adminSession=readAdminSession();
- if(adminSession){adminUnlocked=true;restoreAdminRoute(initialRoute.startsWith('admin/')?initialRoute:adminSession.route||'admin/home');armAdminIdleTimer()}
+ if(adminSession&&supabaseSession?.refresh_token){adminUnlocked=true;getSupabaseAccessToken().catch(()=>{clearAdminSession();state.page='admin';showAdminLogin()});restoreAdminRoute(initialRoute.startsWith('admin/')?initialRoute:adminSession.route||'admin/home');armAdminIdleTimer()}
  else{clearAdminSession();adminUnlocked=false;restoreAdminRoute('admin/home')}
 }
 if(state.page==='practice'&&savedSession&&Array.isArray(savedSession.list)&&savedSession.list.length){
