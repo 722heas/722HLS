@@ -1390,5 +1390,34 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
+    "id": 49,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "LEDS sistemleri hangi bagaj türlerinde kullanılabilir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sadece Uçak altı bagajlarda"
+      },
+      {
+        "key": "B",
+        "text": "El bagajı ve yolcu üzerinde taşınan sıvılarda"
+      },
+      {
+        "key": "C",
+        "text": "Sadece diplomatik bagajda"
+      },
+      {
+        "key": "D",
+        "text": "Sadece kayıtlı bagajda"
+      },
+      {
+        "key": "E",
+        "text": "Yalnızca kargo bagajında"
+      }
+    ],
+    "answer": "B",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
   }
 ];
