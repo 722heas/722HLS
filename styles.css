@@ -1741,3 +1741,14 @@ body.light .exam-notes-source .exam-notes-guarantee{color:#9aeee0}
 .home-hero{padding:20px 21px 16px}
 .home-hero h1{margin:13px 0 8px}
 .home-hero p{margin-bottom:14px}
+
+
+/* Sınav notları bilgilendirme kartında metin kontrastını güçlendir */
+.exam-notes-source{background:#172b3a;border-color:#496477;box-shadow:0 8px 22px #02071224}
+.exam-notes-source h2{color:#fff!important}
+.exam-notes-source p{color:#f0f4f8!important}
+.exam-notes-source-kicker{color:#ffda91}
+body.light .exam-notes-source{background:#f4f7fa;border-color:#cbd7e1;box-shadow:0 8px 20px #28384a0d}
+body.light .exam-notes-source h2{color:#1d3042!important}
+body.light .exam-notes-source p{color:#354b60!important}
+body.light .exam-notes-source-kicker{color:#87601d}
