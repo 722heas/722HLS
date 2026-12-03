@@ -1778,3 +1778,7 @@ body.light .exam-info-warning{background:#f3dddd;border-color:#d7a5a5;color:#762
 /* Boş bırakılan sorular: amber vurgu, iki temada da yüksek okunabilirlik */
 .question-nav-number.skipped{background:#F59E0B;border-color:#D97706;color:#422006}
 .question-navigator-legend i.skipped{background:#F59E0B;border-color:#D97706}
+
+
+/* Soru numarası kutucuklarını %40 küçült */
+.question-nav-number{width:60%;justify-self:center;font-size:10px}
