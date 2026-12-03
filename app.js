@@ -8,9 +8,9 @@ const categories=[...new Set(bank.map(q=>categoryName(q.category)))];
   {
     "id": 1,
     "topic": "Sertifika ve eğitim",
-    "question": "Patlayıcı tespit köpek sertifikası ne kadar sürede bir yenilenir?",
+    "question": "Patlayıcı tespit köpek sertifikası (EDD) ne kadar sürede bir yenilenir?",
     "kind": "Not",
-    "answer": "Köpek sertifikası 12 ayda 1 (yılda bir) yenilenir."
+    "answer": "12 ayda 1 (yılda bir) yenilenir."
   },
   {
     "id": 2,
