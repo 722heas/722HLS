@@ -1274,34 +1274,5 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "explanation": "ICAO Uluslararası Sivil Havacılık Sözleşmesi'nin güvenlik ile ilgili eki olan Ek-17'de kargonun tanımına yer verilmiştir."
-  },
-  {
-    "id": 45,
-    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
-    "question": "Joygbm",
-    "options": [
-      {
-        "key": "A",
-        "text": "Cııckv"
-      },
-      {
-        "key": "B",
-        "text": "7f7fıf"
-      },
-      {
-        "key": "C",
-        "text": "Icıfıc"
-      },
-      {
-        "key": "D",
-        "text": "Icıf7f"
-      },
-      {
-        "key": "E",
-        "text": "Cııcıc"
-      }
-    ],
-    "answer": "A",
-    "explanation": "Kckcjc"
   }
 ];
