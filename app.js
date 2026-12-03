@@ -139,7 +139,7 @@ function adminPanel(){
  const user=db.currentUser();
  if(!user||user.role!=='admin'){app.innerHTML='<div class="panel admin-denied"><div class="eyebrow">YETKİLİ ERİŞİMİ GEREKLİ</div><h1>Yönetim erişimi gerekli</h1><p class="muted">Bu ekran yalnızca Yönetici rolündeki yerel profil için gösterilir.</p><button class="btn btn-secondary" id="adminHome">Kontrol merkezine dön</button></div>';$('#adminHome').onclick=()=>go('home');return}
  const isBank=true,data=bank;
- const label='Soru Havuzu',count=data.length;
+ const label=adminContentTab==='reports'?'Hatalı Soru Bildirimleri':'Soru Havuzu',count=data.length;
  const safe=esc;
  const categoryKey='bank';
   const filtered=data.filter(item=>{
