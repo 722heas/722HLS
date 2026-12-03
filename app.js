@@ -58,7 +58,71 @@ function showAdminLogin(){
 function go(page){if(page==='admin'&&!adminUnlocked){state.page='admin';history.pushState({page:'admin'},'','#admin/home');showAdminLogin();return}if(state.started&&state.page==='practice'&&page!=='practice')persist(true);if(page==='review'){state.reviewIndex=0;state.reviewTotal=dueReviewCards().length;state.reviewFlipped=false}state.page=page;if(page==='admin'){adminContentTab='home';adminContentView='list';adminSelectedId=null;pushAdminRoute()}else history.pushState({page},'',`#${page}`);document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
 function current(){return bank.find(q=>q.id===state.list[state.index])}
 function displayOptions(q){let items=q.options.slice(),h=2166136261;for(const ch of String(state.optionSeed||1)+':'+String(q.id)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}let seed=h>>>0;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};for(let i=items.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items.map((o,i)=>({...o,label:String.fromCharCode(65+i)}))}
-function render(){if(state.page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.page==='home')home();else if(state.page==='stats')stats();else if(state.page==='training')training();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='admin')adminPanel();else home()}
+function render(){if(state.page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.page==='home')home();else if(state.page==='stats')stats();else if(state.page==='training')training();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='practical')practicalPage();else if(state.page==='admin')adminPanel();else home()}
+
+
+
+let practicalView='home';
+const practicalAnnexes=[
+['1','Millî Sivil Havacılık Güvenliği Kalite Kontrol Programı','GİZLİ'],
+['2','Örnek Havaalanı Güvenlik Programı'],
+['3','Örnek Havaalanı Muhtemel Hareket Tarzı Planı'],
+['4','Resmi olarak boş bırakılmıştır','BOŞ'],
+['5','Örnek Havayolu İşletmeleri Güvenlik Planı'],
+['6','Yasadışı Müdahale Eylemlerine Karşı Yapılacak İşlemler Yönergesi','GİZLİ'],
+['7','Yasadışı Müdahale Eylem Raporları (7A, 7B, 7C)'],
+['8','Güvenlik (Giriş) Kontrol Noktası İşletim Talimatı'],
+['9','Havaalanı Çalışanları İçin Kart Kullanım ve Güvenlik Talimatı'],
+['10','Havaalanı Güvenlik Sistem ve Cihazları (Lahika 2 ve 3)','GİZLİ'],
+['11','Hareket Yeteneği Kısıtlı Şahıslara Uygulanacak Kontrol Prensipleri'],
+['12','Genel Havacılık Faaliyetleri ve Küçük/Kontrolsüz Alanlar'],
+['13','Davranış Tespiti İle İlgili Temel Prensipler'],
+['14','Havaalanı Yapısal Güvenlik Unsurları'],
+['15','Havaalanları Güvenlik Risk Tehdit Değerlendirme ve Alarm Planı'],
+['16','Uçuş Tedariklerinin Yetkili Tedarikçisi'],
+['17','Güvenlik Tahditli Alanlarda Bulundurulması Yasaklı Maddeler ile Yolcu/Kabin Ekibi Tarafından Taşınabilen Tehlikeli Maddeler'],
+['18','Havaalanları Dışında Biniş Kaydı (Check-in) İşlemi'],
+['19','Siber Tehditlere Karşı Yapılacak İşlemler Talimatı'],
+['20','Havaalanı Tedariklerinin Bilinen Tedarikçisi'],
+['21','Güvenlik İrtibat Noktaları Listesi'],
+['22','Kara Tarafı Güvenlik Tedbir ve Kontrolleri (Lahika-1)','GİZLİ'],
+['23','Ulusal ve Uluslararası Dokümanların Dağıtım Prosedürü'],
+['24','Yüksek Riskli Kargo ve Posta Kapsamında Tanımlanan Ülkeler','GİZLİ'],
+['25','MSHGP ve Uluslararası Havacılık Güvenliği Standartlarına Eş Ülkelerin Listesi'],
+['26a','Korumalarına Kabinde Silah Taşımasına İzin Verilen Protokol Listesi'],
+['26b','VIP Uçak İçi Koruma Görevlisi Taahhüt Beyanı'],
+['26c','VIP Uçak İçi Koruma Görevlisi Eğitim İçeriği'],
+['27','Yerli Havayolu İşletmeleri İçin Yeni Hat Uçuş İzni Gereklilikleri Kontrol Formu'],
+['28','Sivil Havacılık Güvenliği Risk Tehdit Değerlendirme Komisyonu Çalışma Talimatı'],
+['29','Muafiyetler']
+];
+const practicalLaws=[
+['SHY-Güvenlik','Sivil Havacılık Güvenliği Yönetmeliği'],
+['SHT-Tedarik','Tedarik Zinciri Güvenliği Talimatı'],
+['SHT-Eğitim','Sivil Havacılık Güvenliği Eğitim ve Sertifikasyon Talimatı'],
+['SHT-18','Tehlikeli Maddelerin Havayoluyla Taşınması Hakkında Talimat'],
+['SHT-17.1','Tüm Havalimanları Giriş Kartı ve Havaalanı Güvenliği Talimatı'],
+['SHT-17.5','Hava Kargo ve Posta Güvenliği Talimatı'],
+['SHT-17.6','Havacılık İşletmeleri Güvenlik Yönetim Sistemi (SeMS) Talimatı'],
+['SHT-17.3','Havacılık İşletmeleri Güvenlik Talimatı'],
+['Ek-1 (MSHGKKP)','Millî Sivil Havacılık Güvenliği Kalite Kontrol Programı'],
+['GEADB','Güvenlik Eğitim ve Araştırma Daire Başkanlığı']
+];
+function practicalPage(){
+ const view=practicalView, isAnnex=view==='annexes', isLaw=view==='laws';
+ const title=isAnnex?'MSHGP Ekler Listesi':'İlgili Mevzuat ve Ders Notları';
+ const rows=isAnnex?practicalAnnexes:practicalLaws;
+ app.innerHTML=view==='home'?'<div class="eyebrow">HIZLI BAŞVURU / KAYNAKLAR</div><h1 class="page-title">Pratik Bilgiler</h1><p class="muted practical-intro">Sivil havacılık güvenliği mevzuatı ve MSHGP eklerine hızlıca ulaş.</p><section class="practical-hero"><span class="practical-hero-icon">✦</span><div><b>Bilgiye hızlı ulaş</b><p>Ek numarası, mevzuat kısaltması veya başlık üzerinden arama yap.</p></div></section><label class="practical-search-wrap"><span aria-hidden="true">⌕</span><input id="practicalSearchHome" type="search" placeholder="Ek veya mevzuat ara..." aria-label="Pratik bilgilerde ara"></label><div class="practical-category-grid"><button type="button" class="practical-category" data-practical-view="annexes"><span class="practical-category-icon">▤</span><b>MSHGP Ekleri</b><strong>29</strong><small>Ek 1–29 ve alt ekler</small><span class="practical-category-arrow">›</span></button><button type="button" class="practical-category" data-practical-view="laws"><span class="practical-category-icon">§</span><b>İlgili Mevzuat</b><strong>10</strong><small>Mevzuat ve kısaltmalar</small><span class="practical-category-arrow">›</span></button></div><section class="panel practical-note"><b>İçerik hakkında</b><p class="muted small">Bu bölüm, gönderdiğin PDF’deki liste ve tanımları esas alır. Ayrıntılı mevzuat metinleri ve ek belgeler geldikçe ilgili başlıklara eklenecektir.</p></section><div id="practicalSearchResults" class="practical-search-results" hidden></div>': '<div class="eyebrow">PRATİK BİLGİLER / KAYNAKLAR</div><button type="button" class="btn btn-secondary practical-back" id="practicalBack">← Pratik Bilgiler</button><h1 class="page-title">'+title+'</h1><p class="muted practical-intro">'+(isAnnex?'MSHGP 13. Baskı, Rev. No: 00 • PDF’deki ek adları':'PDF’de yer alan mevzuat ve kısaltma açıklamaları')+'</p><label class="practical-search-wrap"><span aria-hidden="true">⌕</span><input id="practicalSearch" type="search" placeholder="'+(isAnnex?'Ek numarası veya ek adı ara...':'Mevzuat veya kısaltma ara...')+'" aria-label="'+title+' içinde ara"></label><div class="practical-list-meta"><b id="practicalResultCount">'+rows.length+' kayıt</b><span>Kaynak: gönderilen PDF</span></div><div class="practical-entry-list" id="practicalEntryList">'+rows.map((row,i)=>'<article class="practical-entry" data-search="'+esc((row[0]+' '+row[1]).toLocaleLowerCase('tr-TR'))+'"><span class="practical-entry-number">'+(isAnnex?esc(row[0]):String(i+1).padStart(2,'0'))+'</span><div class="practical-entry-copy"><b>'+(isAnnex?'EK '+esc(row[0]):esc(row[0]))+'</b><p>'+esc(row[1])+'</p></div>'+(row[2]==='GİZLİ'?'<span class="practical-tag is-secret">GİZLİ</span>':row[2]==='BOŞ'?'<span class="practical-tag">BOŞ</span>':'')+'</article>').join('')+'</div><p class="practical-empty" id="practicalEmpty" hidden>Aramanla eşleşen kayıt bulunamadı.</p>';
+ if(view==='home'){
+  const input=$('#practicalSearchHome'),results=$('#practicalSearchResults');
+  input.addEventListener('input',()=>{const term=input.value.trim().toLocaleLowerCase('tr-TR');if(!term){results.hidden=true;results.innerHTML='';return}const found=[...practicalAnnexes.map(x=>({kind:'annexes',code:'EK '+x[0],name:x[1]})),...practicalLaws.map(x=>({kind:'laws',code:x[0],name:x[1]}))].filter(x=>(x.code+' '+x.name).toLocaleLowerCase('tr-TR').includes(term)).slice(0,12);results.hidden=false;results.innerHTML=found.length?found.map(x=>'<button type="button" class="practical-search-result" data-practical-view="'+x.kind+'"><b>'+esc(x.code)+'</b><span>'+esc(x.name)+'</span><i>›</i></button>').join(''):'<p class="muted small">Eşleşen kayıt bulunamadı.</p>';results.querySelectorAll('[data-practical-view]').forEach(b=>b.onclick=()=>{practicalView=b.dataset.practicalView;practicalPage()})});
+  app.querySelectorAll('[data-practical-view]').forEach(b=>b.onclick=()=>{practicalView=b.dataset.practicalView;practicalPage()});
+ }else{
+  $('#practicalBack').onclick=()=>{practicalView='home';practicalPage()};
+  const input=$('#practicalSearch'),entries=[...app.querySelectorAll('.practical-entry')],count=$('#practicalResultCount'),empty=$('#practicalEmpty');
+  input.addEventListener('input',()=>{const term=input.value.trim().toLocaleLowerCase('tr-TR');let visible=0;entries.forEach(el=>{const show=el.dataset.search.includes(term);el.hidden=!show;if(show)visible++});count.textContent=visible+' kayıt';empty.hidden=visible!==0});
+ }
+}
 
 
 function learningMap(){
