@@ -11,5 +11,5 @@ try{
  if(!r.ok||!Array.isArray(d.bank)||!d.bank.length||!Array.isArray(d.notes))throw Error(d.error||'Uzak içerik geçerli değil; yerel yedek kullanılacak.');
  window.QUESTION_BANK=d.bank;window.__HGSS_REMOTE_NOTES__=d.notes;window.__HGSS_CONTENT_SYNC_READY__=true;
 }catch(e){console.error('Uzak içerik yüklenemedi; yerel soru yedeği kullanılacak.',e)}
-const s=document.createElement('script');s.src='./app.js?v=133';s.onerror=()=>{const a=document.getElementById('app');if(a)a.innerHTML='<section class="panel"><h2>Uygulama yüklenemedi</h2><p class="muted">Uygulama dosyası yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.</p><button class="btn btn-primary btn-block" onclick="location.reload()">Yeniden yükle</button></section>'};document.body.appendChild(s);
+const s=document.createElement('script');s.src='./app.js?v=134';s.onerror=()=>{const a=document.getElementById('app');if(a)a.innerHTML='<section class="panel"><h2>Uygulama yüklenemedi</h2><p class="muted">Uygulama dosyası yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.</p><button class="btn btn-primary btn-block" onclick="location.reload()">Yeniden yükle</button></section>'};document.body.appendChild(s);
 })();
