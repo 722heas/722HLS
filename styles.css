@@ -1764,3 +1764,7 @@ body.light .exam-info-warning{background:#f3dddd;border-color:#d7a5a5;color:#762
 .how-to-reminder-mark{background:#8d4b53;color:#fff0f0}
 body.light .how-to-reminder{background:#f3dddd;border-color:#d7a5a5;color:#762f38}
 body.light .how-to-reminder-mark{background:#e8c3c3;color:#762f38}
+
+
+/* Sınav Notları butonunu Yeni çalışma başlat ile aynı ölçüye getir */
+.home-notes-promo-button{display:flex;width:100%;min-height:54px;padding:13px 18px;font-size:14px;letter-spacing:.15px;border-radius:10px}
