@@ -1773,3 +1773,8 @@ body.light .exam-info-warning{background:#f3dddd;border-color:#d7a5a5;color:#762
 .question-navigator-tools .btn{min-height:36px;padding:0 11px;font-size:10px}
 .question-navigator-tools #nextUnanswered{margin-left:auto}
 @media(max-width:420px){.question-navigator-pages{gap:5px}.question-navigator-pages .btn{padding:0 7px;font-size:9px}.question-navigator-pages>span{font-size:9px}.question-navigator-tools{gap:6px}.question-navigator-tools #nextUnanswered{margin-left:0}}
+
+
+/* Boş bırakılan sorular: amber vurgu, iki temada da yüksek okunabilirlik */
+.question-nav-number.skipped{background:#F59E0B;border-color:#D97706;color:#422006}
+.question-navigator-legend i.skipped{background:#F59E0B;border-color:#D97706}
