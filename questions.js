@@ -1506,5 +1506,34 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
+    "id": 53,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Kapı Tipi Metal Dedektörlerinin (KTMD) çalışma prensibiyle ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Metal nesneler, manyetik alan içinde girdap akımları oluşturarak ikincil manyetik alan meydana getirir"
+      },
+      {
+        "key": "B",
+        "text": "KTMD yalnızca demir içerikli metalleri algılayabilir"
+      },
+      {
+        "key": "C",
+        "text": "Metal nesneler cihazdan geçen kişinin vücudunda elektrik yükü oluşturur"
+      },
+      {
+        "key": "D",
+        "text": "Cihaz metal tespitini optik sensörler aracılığıyla yapar"
+      },
+      {
+        "key": "E",
+        "text": "Alarm yalnızca metalin ağırlığına bağlı olarak üretilir"
+      }
+    ],
+    "answer": "A",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
   }
 ];
