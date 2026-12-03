@@ -1906,3 +1906,25 @@ body:not(.light) .question-nav-number.empty{background:#343b45;border-color:#596
 body:not(.light) .question-navigator-legend i.correct{background:#244c3b;border-color:#477e61}
 body:not(.light) .question-navigator-legend i.incorrect{background:#592f35;border-color:#92515a}
 body:not(.light) .question-navigator-legend i.empty{background:#343b45;border-color:#596371}
+
+/* Keep all question navigator cells perfectly square */
+.question-nav-number{
+  box-sizing:border-box!important;
+  width:32px!important;
+  min-width:32px!important;
+  max-width:32px!important;
+  height:32px!important;
+  min-height:32px!important;
+  max-height:32px!important;
+  aspect-ratio:1/1!important;
+  padding:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 32px!important;
+  line-height:1!important;
+}
+.question-nav-number.empty{background:#E7EBEF;border-color:#CDD5DD;color:#566372}
+.question-navigator-legend i.empty{background:#E7EBEF;border-color:#CDD5DD}
+body:not(.light) .question-nav-number.empty{background:#3B4652;border-color:#596675;color:#E5EBF1}
+body:not(.light) .question-navigator-legend i.empty{background:#3B4652;border-color:#596675}
