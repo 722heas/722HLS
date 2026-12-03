@@ -1627,3 +1627,15 @@ body.light .session-action-btn.report{background:#fff2f2;border-color:#efc9cc}
 @keyframes brandGlow{0%,100%{box-shadow:0 0 0 1px #65d5d122,0 7px 22px #45d5d733}50%{box-shadow:0 0 0 2px #65d5d155,0 7px 27px #45d5d766}}
 @media(prefers-reduced-motion:reduce){.brand-mark,.brand-mark:after{animation:none!important}}
 @media(max-width:380px){.brand{gap:10px}.brand-mark{width:42px;height:42px;flex-basis:42px}.brand b{font-size:15px}.brand small{font-size:10px;letter-spacing:.8px}}
+
+
+/* İşaretlenenler sayfası bilgilendirme kartı */
+.marked-info-card{display:flex;align-items:flex-start;gap:11px;margin:0 0 16px;padding:13px 15px;border:1px solid #4aa8d833;border-radius:15px;background:linear-gradient(135deg,#122a3e,#101f31);box-shadow:0 8px 22px #02091430}
+.marked-info-icon{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid #65d5d155;border-radius:9px;background:#65d5d114;color:#65d5d1;font:800 13px Manrope}
+.marked-info-card>div{min-width:0}
+.marked-info-card b{display:block;margin:1px 0 4px;color:#8bb7c8;font-size:9px;font-weight:850;letter-spacing:1.15px}
+.marked-info-card p{margin:0;color:#aebfcd;font-size:11px;line-height:1.55}
+body.light .marked-info-card{background:linear-gradient(135deg,#fff,#f1f7f8);border-color:#d2e2e5;box-shadow:0 8px 20px rgba(29,54,75,.055)}
+body.light .marked-info-icon{background:#e7f5f2;border-color:#b9dfd8;color:#218b82}
+body.light .marked-info-card b{color:#327d80}
+body.light .marked-info-card p{color:#5d7181}
