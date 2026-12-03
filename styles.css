@@ -1892,3 +1892,17 @@ body.light .practical-alarm-card{background:#fff;border-color:#dce5e9}
 @media(min-width:560px){.practical-category-list{grid-template-columns:repeat(2,minmax(0,1fr))}.practical-category-row:last-child{grid-column:1/-1}.practical-stats-strip>div{padding:14px}}
 body.light .practical-category-row{background:#fff;border-color:#e0e7eb;box-shadow:0 4px 14px #203c5009}
 body.light .practical-stats-strip>div{background:#fff}
+
+/* Soru numaraları: cevap doğruluğuna göre yumuşak durum renkleri */
+.question-nav-number.correct{background:#dcefe5;border-color:#a9d4b9;color:#245b3d}
+.question-nav-number.incorrect{background:#f7e1e1;border-color:#e8b5b5;color:#873d42}
+.question-nav-number.empty{background:#e9edf1;border-color:#d2d9e0;color:#586574}
+.question-navigator-legend i.correct{background:#dcefe5;border-color:#a9d4b9}
+.question-navigator-legend i.incorrect{background:#f7e1e1;border-color:#e8b5b5}
+.question-navigator-legend i.empty{background:#e9edf1;border-color:#d2d9e0}
+body:not(.light) .question-nav-number.correct{background:#244c3b;border-color:#477e61;color:#e0f4e7}
+body:not(.light) .question-nav-number.incorrect{background:#592f35;border-color:#92515a;color:#ffe6e7}
+body:not(.light) .question-nav-number.empty{background:#343b45;border-color:#596371;color:#e1e6ec}
+body:not(.light) .question-navigator-legend i.correct{background:#244c3b;border-color:#477e61}
+body:not(.light) .question-navigator-legend i.incorrect{background:#592f35;border-color:#92515a}
+body:not(.light) .question-navigator-legend i.empty{background:#343b45;border-color:#596371}
