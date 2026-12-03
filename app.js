@@ -172,7 +172,7 @@ function adminHistoryRead(){try{const v=JSON.parse(localStorage.getItem(ADMIN_HI
 function adminHistoryLog(action,tab,item,detail=''){const entries=adminHistoryRead();entries.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),action,tab,recordId:item?.id??'',question:String(item?.question||'').slice(0,180),detail,at:Date.now()});try{localStorage.setItem(ADMIN_HISTORY_KEY,JSON.stringify(entries.slice(0,100)))}catch(error){console.warn('İşlem geçmişi kaydedilemedi.',error)}}
 function adminHistoryLabel(entry){return ({add:'Kayıt eklendi',edit:'Kayıt düzenlendi',delete:'Kayıt silindi',restore:'Kayıt geri alındı',reset:'Havuz sıfırlandı'})[entry.action]||'İşlem'}
 function adminFormatDate(timestamp){try{return new Date(timestamp).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'})}catch{return ''}}
-function normalizeAdminQuestion(value){return String(value||'').normalize('NFKC').toLocaleLowerCase('tr-TR').replace(/[ıİ]/g,'i').replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[\\p{P}\\p{S}\\s]/gu,'')}
+function normalizeAdminQuestion(value){return String(value||'').normalize('NFKC').toLocaleLowerCase('tr-TR').replace(/[ıİ]/g,'i').replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[\p{P}\p{S}\s]/gu,'')}
 function findDuplicateQuestion(value,target,excludeId=null){const normalized=normalizeAdminQuestion(value);if(!normalized)return null;return target.find(record=>String(record.id)!==String(excludeId)&&normalizeAdminQuestion(record.question)===normalized)||null}
 function showAdminUndoToast(){let old=document.getElementById('adminUndoToast');if(old)old.remove();const toast=document.createElement('div');toast.id='adminUndoToast';toast.setAttribute('role','status');toast.style.cssText='position:fixed;z-index:10050;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 28px),520px);box-sizing:border-box;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--surface,#172536);box-shadow:0 12px 36px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--text,#fff);font-size:13px';toast.innerHTML='<span>🗑️ Kayıt silindi</span><button type="button" id="adminUndoDelete" class="btn btn-primary" style="padding:9px 14px;white-space:nowrap">Geri al</button>';document.body.appendChild(toast);toast.querySelector('#adminUndoDelete').onclick=()=>{if(!adminPendingUndo)return;if(adminUndoTimer)clearTimeout(adminUndoTimer);const pending=adminPendingUndo;adminPendingUndo=null;toast.remove();const target=pending.tab==='bank'?bank:examNotesData;if(!target.some(x=>String(x.id)===String(pending.item.id))){target.splice(Math.min(pending.index,target.length),0,pending.item);saveContentOverrides();adminHistoryLog('restore',pending.tab,pending.item);adminSelectedId=pending.item.id;adminPanel()}};if(adminUndoTimer)clearTimeout(adminUndoTimer);adminUndoTimer=setTimeout(()=>{adminPendingUndo=null;adminUndoTimer=null;toast.remove()},8000)}
 
@@ -284,14 +284,14 @@ function adminPanel(){
   app.querySelectorAll('[data-admin-page]').forEach(btn=>btn.onclick=()=>{adminContentPage=Number(btn.dataset.adminPage)||1;adminPanel()});
   const form=$('#adminContentForm');if(form)form.onsubmit=e=>{
    e.preventDefault();const fd=new FormData(form),item=data.find(x=>String(x.id)===String(adminSelectedId));if(!item)return;
+   const proposedQuestion=String(fd.get('question')||'').trim(),duplicate=findDuplicateQuestion(proposedQuestion,data,item.id);
+   if(duplicate){alert('Bu soru havuzunda aynı soru zaten bulunuyor (Kayıt #'+duplicate.id+'). Lütfen soru metnini kontrol et.');return}
    if(isBank){
     const options=item.options.map(o=>({...o,text:String(fd.get('option_'+o.key)||'').trim()}));
     if(options.some(o=>!o.text)){alert('Tüm cevap şıkları doldurulmalıdır.');return}
     item.question=String(fd.get('question')||'').trim();item.category=String(fd.get('category')||'').trim();item.options=options;item.answer=String(fd.get('answer')||'A');item.explanation=String(fd.get('explanation')||'').trim();
    }else{item.topic=String(fd.get('topic')||'').trim();item.question=String(fd.get('question')||'').trim();item.kind=String(fd.get('kind')||'Not');item.answer=String(fd.get('answer')||'').trim()}
    if(!item.question||!(isBank?item.category:item.topic)||!(isBank?item.options.every(o=>o.text):item.answer)){alert('Lütfen zorunlu alanları doldur.');return}
-   const duplicate=findDuplicateQuestion(item.question,data,item.id);
-   if(duplicate){alert('Bu soru havuzunda aynı soru zaten bulunuyor (Kayıt #'+duplicate.id+'). Lütfen soru metnini kontrol et.');return}
    try{saveContentOverrides();adminHistoryLog(adminNewRecord?'add':'edit',categoryKey,item);adminNewRecord=false;alert('Değişiklikler bu cihaza kaydedildi.');adminNavigate(adminContentTab,'list',null)}catch(error){alert('Kaydedilemedi: '+error.message)}
   };
  }
