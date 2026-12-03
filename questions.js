@@ -1448,5 +1448,34 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
+    "id": 51,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Patlayıcı İz Tespit (PİT-ETD) cihazlarının temel çalışma prensibi aşağıdakilerden hangisidir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sadece bagaj içindeki patlayıcıları algılamak"
+      },
+      {
+        "key": "B",
+        "text": "Yüzeylerden veya buhardan alınan mikroskobik izleri analiz ederek alarm üretmek"
+      },
+      {
+        "key": "C",
+        "text": "Metal yoğunluğunu ölçerek patlayıcıları tespit etmek"
+      },
+      {
+        "key": "D",
+        "text": "X-ray görüntüleri üzerinden kimyasal analiz yapmak"
+      },
+      {
+        "key": "E",
+        "text": "Radyoaktif kaynak kullanarak moleküler tarama yapmak"
+      }
+    ],
+    "answer": "B",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
   }
 ];
