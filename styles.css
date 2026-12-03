@@ -1731,3 +1731,7 @@ body.light .exam-notes-source-kicker{color:#8ce9db}
 body.light .exam-notes-source p{color:#d0e2e8}
 body.light .exam-notes-source .exam-notes-guarantee{color:#9aeee0}
 @media(max-width:420px){.exam-notes-source{padding:15px 14px}.exam-notes-source p{font-size:11px}}
+
+
+/* Soru havuzunu keşfet kartı: butonların üstündeki boşluğu azalt */
+.home-action-stack{margin-top:10px}
