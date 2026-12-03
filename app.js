@@ -123,13 +123,6 @@ const categories=[...new Set(bank.map(q=>categoryName(q.category)))];
     "question": "Yönlendirme görevlisi nasıl davranmalıdır?",
     "kind": "Not",
     "answer": "Güler yüzlü (ayrıca nazik, sabırlı, yardımsever ve açık yönlendirici)."
-  },
-  {
-    "id": 18,
-    "topic": "Arama ve tarama prosedürleri",
-    "question": "Ufıckvkvk",
-    "kind": "Not",
-    "answer": "İcıcıckck"
   }
 ];/*__HGSS_NOTES_END__*/
 const bundledNotes=JSON.parse(JSON.stringify(examNotesData));if(Array.isArray(window.__HGSS_REMOTE_NOTES__))examNotesData.splice(0,examNotesData.length,...window.__HGSS_REMOTE_NOTES__.map(x=>JSON.parse(JSON.stringify(x))));
