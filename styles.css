@@ -1955,3 +1955,25 @@ body:not(.light) .question-nav-number.correct{background:#327C50!important;borde
 body:not(.light) .question-nav-number.incorrect{background:#963E48!important;border-color:#F08A91!important;color:#FFF3F3!important}
 body:not(.light) .question-navigator-legend i.correct{background:#327C50!important;border-color:#69D58A!important}
 body:not(.light) .question-navigator-legend i.incorrect{background:#963E48!important;border-color:#F08A91!important}
+
+/* Pratik Bilgiler ana ekranı — rafine bilgi merkezi düzeni */
+.practical-home-v2{max-width:720px}
+.practical-home-v2 .practical-hero-premium{padding:20px 18px 17px;border-radius:20px;margin-bottom:12px}
+.practical-home-v2 .practical-hero-premium h1{position:relative;z-index:1;margin:14px 0 5px;color:#f5fffd;font-size:clamp(26px,6vw,32px);line-height:1.12;letter-spacing:-1px;font-weight:900}
+.practical-home-v2 .practical-hero-premium>p{max-width:340px;margin:0 0 15px;font-size:11px;line-height:1.55}
+.practical-home-v2 .practical-stats-strip{gap:9px;margin-bottom:22px}
+.practical-home-v2 .practical-stats-strip>div{min-height:67px;justify-content:center;padding:12px;border-radius:13px}
+.practical-home-v2 .practical-stats-strip strong{font-size:22px}
+.practical-home-v2 .practical-stats-strip span{font-size:9px}
+.practical-home-v2 .practical-category-list{gap:9px}
+.practical-home-v2 .practical-category-row{min-height:76px;padding:12px 13px;border-radius:15px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.practical-home-v2 .practical-category-row:active{transform:scale(.99)}
+.practical-home-v2 .practical-category-row .practical-category-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;font-size:20px}
+.practical-home-v2 .practical-category-content b{font-size:12px}
+.practical-home-v2 .practical-category-content small{font-size:9px}
+.practical-home-v2 .practical-category-row .practical-category-total{font-size:18px}
+.practical-home-v2 .practical-note-premium{margin-top:2px;padding:13px 14px;border-radius:13px}
+.practical-home-v2 .practical-note-premium b{font-size:11px}
+.practical-home-v2 .practical-note-premium p{font-size:10px}
+@media(min-width:560px){.practical-home-v2 .practical-category-list{grid-template-columns:repeat(2,minmax(0,1fr))}.practical-home-v2 .practical-category-row:last-child{grid-column:1/-1}}
+@media(max-width:380px){.practical-home-v2 .practical-stats-strip{gap:6px}.practical-home-v2 .practical-stats-strip>div{padding:10px 7px}.practical-home-v2 .practical-stats-strip span{font-size:8px}.practical-home-v2 .practical-category-row{gap:8px;padding:10px}.practical-home-v2 .practical-category-content small{font-size:8px}}
