@@ -282,14 +282,14 @@ function chooseQuestionCount(){
  const options=[20,30,40,50];
  const available=bank.length;
  const m=showModal('<div class="ag-modal-icon">?</div><h3>Kaç soru çözmek istersin?</h3><p>Çalışma uzunluğunu seç. Sorular soru havuzundan rastgele belirlenir.</p><div class="question-count-grid">'+options.map(n=>'<button type="button" class="question-count-option" data-question-count="'+n+'" '+(n>available?'disabled':'')+'><strong>'+n+'</strong><span>Soru</span>'+(n>available?'<small>Havuzda yeterli soru yok</small>':'')+'</button>').join('')+'</div><button type="button" class="question-count-all" data-question-count="all">Tüm Sorular <span>('+available+')</span></button><button type="button" class="btn btn-secondary btn-block" id="cancelQuestionCount" style="margin-top:10px">Vazgeç</button>');
- m.querySelectorAll('[data-question-count]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.disabled)return;let ids=bank.map(q=>q.id);const amount=btn.dataset.questionCount==='all'?ids.length:Number(btn.dataset.questionCount);for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}start('learn',ids.slice(0,amount));m.remove()}));
+ m.querySelectorAll('[data-question-count]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.disabled)return;let ids=bank.map(q=>q.id);const amount=btn.dataset.questionCount==='all'?ids.length:Number(btn.dataset.questionCount);start('learn',ids.slice(0,amount));m.remove()}));
  m.querySelector('#cancelQuestionCount').onclick=()=>m.remove();
 }
 function start(mode='learn',ids=bank.map(q=>q.id)){
  if(state.timer)clearInterval(state.timer);
- const shuffled=[...ids];
- for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
- state.mode='learn';state.list=shuffled;state.index=0;state.selected=null;state.checked=false;state.runAnswers={};state.runTimes={};state.seconds=15;state.questionStartedAt=Date.now();state.started=true;state.optionSeed=Math.floor(Math.random()*2147483646)+1;state.page='practice';persist();render();
+ const selectedIds=new Set(ids.map(id=>String(id)));
+ const ordered=bank.map(q=>q.id).filter(id=>selectedIds.has(String(id)));
+ state.mode='learn';state.list=ordered;state.index=0;state.selected=null;state.checked=false;state.runAnswers={};state.runTimes={};state.seconds=15;state.questionStartedAt=Date.now();state.started=true;state.optionSeed=Math.floor(Math.random()*2147483646)+1;state.page='practice';persist();render();
 }
 function home(){
  let resumeSession=null;
