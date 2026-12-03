@@ -1639,3 +1639,24 @@ body.light .marked-info-card{background:linear-gradient(135deg,#fff,#f1f7f8);bor
 body.light .marked-info-icon{background:#e7f5f2;border-color:#b9dfd8;color:#218b82}
 body.light .marked-info-card b{color:#327d80}
 body.light .marked-info-card p{color:#5d7181}
+
+
+/* Anasayfa: Sınav Notları yönlendirme kartı */
+.home-notes-promo{position:relative;isolation:isolate;display:flex;align-items:center;gap:15px;overflow:hidden;margin:13px 0 16px;padding:17px 16px;border:1px solid #55c7b34a;border-radius:17px;background:linear-gradient(125deg,#142f40 0%,#12283a 58%,#173b43 100%);box-shadow:0 9px 24px #02091430}
+.home-notes-promo-mark{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 45px;width:45px;height:45px;border:1px solid #72dfca55;border-radius:14px;background:#65d5d11a;color:#83e1d1;box-shadow:inset 0 0 18px #65d5d10c}
+.home-notes-promo-mark svg{width:23px;height:23px}
+.home-notes-promo-copy{position:relative;z-index:1;min-width:0;flex:1}
+.home-notes-promo-kicker{display:block;margin:0 0 5px;color:#8bd8ca;font-size:9px;font-weight:900;letter-spacing:1.15px}
+.home-notes-promo-copy p{margin:0 0 12px;color:#d2e0e7;font-size:11.5px;line-height:1.6;font-weight:550}
+.home-notes-promo-button{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:36px;padding:0 14px;border:1px solid #72d9c477;border-radius:10px;background:linear-gradient(105deg,#246d70,#247f78);color:#f2fffc;font:850 10px Manrope,sans-serif;letter-spacing:.55px;box-shadow:0 5px 13px #061a2540;cursor:pointer;transition:transform .18s ease,filter .18s ease,border-color .18s ease}
+.home-notes-promo-button span{font-size:15px;line-height:1;transition:transform .18s ease}
+.home-notes-promo-button:hover{filter:brightness(1.12);border-color:#91ead7}
+.home-notes-promo-button:hover span{transform:translateX(3px)}
+.home-notes-promo-button:active{transform:scale(.98)}
+.home-notes-promo-shine{position:absolute;z-index:0;right:-38px;top:-62px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#63d6c51c 0%,#63d6c500 70%);pointer-events:none}
+body.light .home-notes-promo{background:linear-gradient(125deg,#f7fcfb 0%,#edf7f6 58%,#e8f5f2 100%);border-color:#c8e3dd;box-shadow:0 8px 21px rgba(29,54,75,.065)}
+body.light .home-notes-promo-kicker{color:#347f78}
+body.light .home-notes-promo-copy p{color:#536b78}
+body.light .home-notes-promo-mark{background:#e2f3ef;border-color:#b9dfd6;color:#238b7c}
+@media(max-width:390px){.home-notes-promo{gap:11px;padding:14px 12px}.home-notes-promo-mark{flex-basis:40px;width:40px;height:40px}.home-notes-promo-copy p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.home-notes-promo-button,.home-notes-promo-button span{transition:none!important}}
