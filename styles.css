@@ -1615,3 +1615,15 @@ body.light .session-action-btn.report{background:#fff2f2;border-color:#efc9cc}
  .marked-deck .review-card-face{min-height:0}
  .marked-deck .review-card-front,.marked-deck .review-card-back{min-height:340px}
 }
+
+
+/* Marka alanı: hafif büyütme ve zarif parlama geçişi */
+.brand{gap:13px}
+.brand-mark{width:44px;height:44px;flex:0 0 44px;font-size:19px;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 0 0 1px #65d5d122,0 7px 22px #45d5d744;animation:brandGlow 3.8s ease-in-out infinite}
+.brand-mark:after{content:"";position:absolute;inset:-35% auto -35% -65%;width:42%;background:linear-gradient(90deg,transparent,#ffffffa8,transparent);transform:skewX(-22deg);animation:brandShine 4.8s ease-in-out infinite;pointer-events:none}
+.brand b{font-size:16px;letter-spacing:2.1px}
+.brand small{font-size:11px;letter-spacing:1.15px;margin-top:4px}
+@keyframes brandShine{0%,58%{left:-65%;opacity:0}66%{opacity:.8}82%,100%{left:135%;opacity:0}}
+@keyframes brandGlow{0%,100%{box-shadow:0 0 0 1px #65d5d122,0 7px 22px #45d5d733}50%{box-shadow:0 0 0 2px #65d5d155,0 7px 27px #45d5d766}}
+@media(prefers-reduced-motion:reduce){.brand-mark,.brand-mark:after{animation:none!important}}
+@media(max-width:380px){.brand{gap:10px}.brand-mark{width:42px;height:42px;flex-basis:42px}.brand b{font-size:15px}.brand small{font-size:10px;letter-spacing:.8px}}
