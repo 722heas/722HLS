@@ -5,23 +5,125 @@ async function getSupabaseAccessToken(force=false){if(!force&&supabaseSession?.a
 if(!bank.length){if(app)app.innerHTML='<section class="panel"><h2>İçerik yüklenemedi</h2><p class="muted">Soru verileri tarayıcıya ulaşmadı. Sayfayı yenileyin; sorun sürerse bağlantınızı kontrol edin.</p><button class="btn btn-primary btn-block" onclick="location.reload()">Yeniden yükle</button></section>';console.error('AeroGuard: QUESTION_BANK is missing or empty.');return;}
 const categories=[...new Set(bank.map(q=>categoryName(q.category)))];
 /*__HGSS_NOTES_START__*/const examNotesData=[
-{id:1,topic:'Sertifika ve eğitim',question:'Köpek sertifikası ne kadar sürede bir yenilenir?',kind:'Not',answer:'Köpek sertifikası 12 ayda 1 (yılda bir) yenilenir.'},
-{id:2,topic:'EDS ve X-Ray sistemleri',question:'EDS (Patlayıcı Tespit Sistemi) cihazı testi ne sıklıkla yapılır?',kind:'Not',answer:'EDS cihazı 24 saatte 1 kez test edilir.'},
-{id:3,topic:'EDS ve X-Ray sistemleri',question:'Havalimanlarında kullanılan güvenlik cihazları nelerdir?',kind:'Not',answer:'X-Ray cihazı, kapı tipi metal dedektörü ve vücut görüntüleme cihazı (Hepsi).'},
-{id:4,topic:'Patlayıcı ve tehlikeli maddeler',question:'Hangisi bomba unsurlarıdır? (El yapımı patlayıcı / bomba bileşenleri nelerdir?)',kind:'Cevap',answer:'Bombanın 4 temel unsuru vardır: Ana patlayıcı madde, fünye (ateşleyici), güç kaynağı (pil/batarya) ve anahtar/zamanlayıcı mekanizması (bunları birleştiren kablolar).'},
-{id:5,topic:'EDS ve X-Ray sistemleri',question:'Şut altındaki cihazların 3D (üç boyutlu) olma sebebi nedir?',kind:'Not',answer:'Bagajın altını ve üstünü (her açısını) net şekilde görüntülemek.'},
-{id:6,topic:'Patlayıcı ve tehlikeli maddeler',question:'Hangisi uçak altında (kargo/bagaj bölümünde) taşınmaz?',kind:'Not',answer:'Fünye ve patlayıcı maddeler (ayrıca yanıcı, parlayıcı, radyoaktif ve tehlikeli maddeler).'},
-{id:7,topic:'Yolcu ve personel güvenliği',question:'Kalp pili olanlar, yaşlılar ve hamileler güvenlik kontrolünden geçerken neler yapılır?',kind:'Cevap',answer:'Kapı tipi veya el tipi metal dedektörlerinden geçirilmezler; yolcunun rızası alınarak özel kabinde/uygun alanda elle arama (veya varsa milimetre dalga vücut tarayıcı) yöntemiyle kontrol edilirler.'},
-{id:8,topic:'Arama ve tarama prosedürleri',question:'Araçların ve yolcuların rastgele (sürekli) arama oranları nedir?',kind:'Not',answer:'Araçların tamamı (%100), yolcuların ise en az %10’u (rastgele / sürekli tarama kapsamında) kontrol edilir.'},
-{id:9,topic:'Arama ve tarama prosedürleri',question:'TIP (Tehdit Görüntü İzdüşümü) sisteminin amacı nedir?',kind:'Cevap',answer:'X-Ray operatörlerinin dikkatini ölçmek, yasaklı maddeleri (silah, bomba, bıçak vb.) tanıma becerilerini geliştirmek ve operasyonel performanslarını düzenli olarak takip etmektir.'},
-{id:10,topic:'Arama ve tarama prosedürleri',question:'Vücut tarama cihazında görüntü nasıl görünür?',kind:'Cevap',answer:'Kişinin özel mahremiyetini koruyacak şekilde standart bir insan silüeti (çizim/avatar) üzerinde, yalnızca gizlenen nesnenin bulunduğu bölge sarı/kırmızı kutucukla işaretlenerek görünür.'},
-{id:11,topic:'EDS ve X-Ray sistemleri',question:'Bagajlarda "Seviye 2" incelemesine neden bakılır?',kind:'Cevap',answer:'Seviye 1 (otomatik EDS taraması) sırasında cihazın şüpheli bir yoğunluk veya patlayıcı ihtimali tespit edip alarm vermesi durumunda, bagajın operatör tarafından ekranda detaylı analiz edilmesi için bakılır.'},
-{id:12,topic:'EDS ve X-Ray sistemleri',question:'Hangisi X-Ray cihazının ana parçası değildir?',kind:'Not',answer:'Acil durum butonu (güvenlik/durdurma donanımıdır; ana görüntüleme bileşeni değildir).'},
-{id:13,topic:'Patlayıcı ve tehlikeli maddeler',question:'Patlayıcı maddeyi hangisi tetikler?',kind:'Not',answer:'Fünye (ateşleyici mekanizma).'},
-{id:14,topic:'EDS ve X-Ray sistemleri',question:'X-Ray ekranında kırmızı çizgi içine alınan cismin yeşil renge dönme sebebi nedir?',kind:'Not',answer:'Cismin metal yoğunluğunun az olması (düşük atom numaralı/organik veya ince alaşımlı madde olması).'},
-{id:15,topic:'Yolcu ve personel güvenliği',question:'Silah ve mermiler uçakta nasıl taşınır?',kind:'Cevap',answer:'Kabin içine kesinlikle alınmaz. Ruhsatlı silahlar boşaltılmış olarak, mermiler ise onaylı kutusunda ve ayrı paketlenmiş şekilde kayıt altına alınarak uçak altı kargo/bagaj bölümünde (kilitli/güvenli bölmede) taşınır.'},
-{id:16,topic:'Patlayıcı ve tehlikeli maddeler',question:'X-Ray cihazında tehlikeli madde tespit edilirse nasıl bir yol izlenir?',kind:'Cevap',answer:'Konveyör bandı durdurulur, bagaj tünel içinde tutulur ve yolcuya dokundurulmaz. Derhal amire ve genel kolluk kuvvetlerine (polis) haber verilir; şüpheli patlayıcı ise çevre emniyeti alınarak bomba imha uzmanı beklenir.'},
-{id:17,topic:'Yolcu ve personel güvenliği',question:'Yönlendirme görevlisi nasıl davranmalıdır?',kind:'Not',answer:'Güler yüzlü (ayrıca nazik, sabırlı, yardımsever ve açık yönlendirici).'}
+  {
+    "id": 1,
+    "topic": "Sertifika ve eğitim",
+    "question": "Köpek sertifikası ne kadar sürede bir yenilenir?",
+    "kind": "Not",
+    "answer": "Köpek sertifikası 12 ayda 1 (yılda bir) yenilenir."
+  },
+  {
+    "id": 2,
+    "topic": "EDS ve X-Ray sistemleri",
+    "question": "EDS (Patlayıcı Tespit Sistemi) cihazı testi ne sıklıkla yapılır?",
+    "kind": "Not",
+    "answer": "EDS cihazı 24 saatte 1 kez test edilir."
+  },
+  {
+    "id": 3,
+    "topic": "EDS ve X-Ray sistemleri",
+    "question": "Havalimanlarında kullanılan güvenlik cihazları nelerdir?",
+    "kind": "Not",
+    "answer": "X-Ray cihazı, kapı tipi metal dedektörü ve vücut görüntüleme cihazı (Hepsi)."
+  },
+  {
+    "id": 4,
+    "topic": "Patlayıcı ve tehlikeli maddeler",
+    "question": "Hangisi bomba unsurlarıdır? (El yapımı patlayıcı / bomba bileşenleri nelerdir?)",
+    "kind": "Cevap",
+    "answer": "Bombanın 4 temel unsuru vardır: Ana patlayıcı madde, fünye (ateşleyici), güç kaynağı (pil/batarya) ve anahtar/zamanlayıcı mekanizması (bunları birleştiren kablolar)."
+  },
+  {
+    "id": 5,
+    "topic": "EDS ve X-Ray sistemleri",
+    "question": "Şut altındaki cihazların 3D (üç boyutlu) olma sebebi nedir?",
+    "kind": "Not",
+    "answer": "Bagajın altını ve üstünü (her açısını) net şekilde görüntülemek."
+  },
+  {
+    "id": 6,
+    "topic": "Patlayıcı ve tehlikeli maddeler",
+    "question": "Hangisi uçak altında (kargo/bagaj bölümünde) taşınmaz?",
+    "kind": "Not",
+    "answer": "Fünye ve patlayıcı maddeler (ayrıca yanıcı, parlayıcı, radyoaktif ve tehlikeli maddeler)."
+  },
+  {
+    "id": 7,
+    "topic": "Yolcu ve personel güvenliği",
+    "question": "Kalp pili olanlar, yaşlılar ve hamileler güvenlik kontrolünden geçerken neler yapılır?",
+    "kind": "Cevap",
+    "answer": "Kapı tipi veya el tipi metal dedektörlerinden geçirilmezler; yolcunun rızası alınarak özel kabinde/uygun alanda elle arama (veya varsa milimetre dalga vücut tarayıcı) yöntemiyle kontrol edilirler."
+  },
+  {
+    "id": 8,
+    "topic": "Arama ve tarama prosedürleri",
+    "question": "Araçların ve yolcuların rastgele (sürekli) arama oranları nedir?",
+    "kind": "Not",
+    "answer": "Araçların tamamı (%100), yolcuların ise en az %10’u (rastgele / sürekli tarama kapsamında) kontrol edilir."
+  },
+  {
+    "id": 9,
+    "topic": "Arama ve tarama prosedürleri",
+    "question": "TIP (Tehdit Görüntü İzdüşümü) sisteminin amacı nedir?",
+    "kind": "Cevap",
+    "answer": "X-Ray operatörlerinin dikkatini ölçmek, yasaklı maddeleri (silah, bomba, bıçak vb.) tanıma becerilerini geliştirmek ve operasyonel performanslarını düzenli olarak takip etmektir."
+  },
+  {
+    "id": 10,
+    "topic": "Arama ve tarama prosedürleri",
+    "question": "Vücut tarama cihazında görüntü nasıl görünür?",
+    "kind": "Cevap",
+    "answer": "Kişinin özel mahremiyetini koruyacak şekilde standart bir insan silüeti (çizim/avatar) üzerinde, yalnızca gizlenen nesnenin bulunduğu bölge sarı/kırmızı kutucukla işaretlenerek görünür."
+  },
+  {
+    "id": 11,
+    "topic": "EDS ve X-Ray sistemleri",
+    "question": "Bagajlarda \"Seviye 2\" incelemesine neden bakılır?",
+    "kind": "Cevap",
+    "answer": "Seviye 1 (otomatik EDS taraması) sırasında cihazın şüpheli bir yoğunluk veya patlayıcı ihtimali tespit edip alarm vermesi durumunda, bagajın operatör tarafından ekranda detaylı analiz edilmesi için bakılır."
+  },
+  {
+    "id": 12,
+    "topic": "EDS ve X-Ray sistemleri",
+    "question": "Hangisi X-Ray cihazının ana parçası değildir?",
+    "kind": "Not",
+    "answer": "Acil durum butonu (güvenlik/durdurma donanımıdır; ana görüntüleme bileşeni değildir)."
+  },
+  {
+    "id": 13,
+    "topic": "Patlayıcı ve tehlikeli maddeler",
+    "question": "Patlayıcı maddeyi hangisi tetikler?",
+    "kind": "Not",
+    "answer": "Fünye (ateşleyici mekanizma)."
+  },
+  {
+    "id": 14,
+    "topic": "EDS ve X-Ray sistemleri",
+    "question": "X-Ray ekranında kırmızı çizgi içine alınan cismin yeşil renge dönme sebebi nedir?",
+    "kind": "Not",
+    "answer": "Cismin metal yoğunluğunun az olması (düşük atom numaralı/organik veya ince alaşımlı madde olması)."
+  },
+  {
+    "id": 15,
+    "topic": "Yolcu ve personel güvenliği",
+    "question": "Silah ve mermiler uçakta nasıl taşınır?",
+    "kind": "Cevap",
+    "answer": "Kabin içine kesinlikle alınmaz. Ruhsatlı silahlar boşaltılmış olarak, mermiler ise onaylı kutusunda ve ayrı paketlenmiş şekilde kayıt altına alınarak uçak altı kargo/bagaj bölümünde (kilitli/güvenli bölmede) taşınır."
+  },
+  {
+    "id": 16,
+    "topic": "Patlayıcı ve tehlikeli maddeler",
+    "question": "X-Ray cihazında tehlikeli madde tespit edilirse nasıl bir yol izlenir?",
+    "kind": "Cevap",
+    "answer": "Konveyör bandı durdurulur, bagaj tünel içinde tutulur ve yolcuya dokundurulmaz. Derhal amire ve genel kolluk kuvvetlerine (polis) haber verilir; şüpheli patlayıcı ise çevre emniyeti alınarak bomba imha uzmanı beklenir."
+  },
+  {
+    "id": 17,
+    "topic": "Yolcu ve personel güvenliği",
+    "question": "Yönlendirme görevlisi nasıl davranmalıdır?",
+    "kind": "Not",
+    "answer": "Güler yüzlü (ayrıca nazik, sabırlı, yardımsever ve açık yönlendirici)."
+  }
 ];/*__HGSS_NOTES_END__*/
 const bundledNotes=JSON.parse(JSON.stringify(examNotesData));if(Array.isArray(window.__HGSS_REMOTE_NOTES__))examNotesData.splice(0,examNotesData.length,...window.__HGSS_REMOTE_NOTES__.map(x=>JSON.parse(JSON.stringify(x))));
 const defaultContentSnapshot={bank:JSON.parse(JSON.stringify(window.__HGSS_BUNDLED_BANK__||bank)),notes:bundledNotes};
