@@ -1757,3 +1757,10 @@ body.light .exam-notes-source-kicker{color:#87601d}
 /* Ana sayfa sınav uyarısı: ölçülü koyu kırmızı vurgu */
 .exam-info-warning{background:#542b32;border:1px solid #8d4b53;color:#ffe1e1}
 body.light .exam-info-warning{background:#f3dddd;border-color:#d7a5a5;color:#762f38}
+
+
+/* Tekrar kartı hatırlatması: uyarı metniyle uyumlu ölçülü bordo vurgu */
+.how-to-reminder{background:#542b32;border:1px solid #8d4b53;color:#ffe1e1}
+.how-to-reminder-mark{background:#8d4b53;color:#fff0f0}
+body.light .how-to-reminder{background:#f3dddd;border-color:#d7a5a5;color:#762f38}
+body.light .how-to-reminder-mark{background:#e8c3c3;color:#762f38}
