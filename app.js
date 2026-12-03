@@ -135,12 +135,13 @@ function recordTopicResult(q,correct){const key=String(q.id),v=state.topicStats[
 function topicMapData(){const ids=bank.map(q=>q.id),g={name:'Tüm sorular',ids,correct:0,wrong:0,attempts:0};ids.forEach(id=>{const v=state.topicStats[String(id)]||{};g.correct+=v.correct||0;g.wrong+=v.wrong||0;g.attempts+=v.attempts||0});return [{...g,total:ids.length,rate:g.attempts?Math.round(g.correct/g.attempts*100):0,coverage:ids.filter(id=>(state.topicStats[String(id)]?.attempts||0)>0).length}]}
 function topicStatus(g){if(!g.attempts)return {label:'Henüz çalışılmadı',tone:'neutral',color:'#8793a5'};if(g.rate>=80)return {label:'Güçlü',tone:'good',color:'#2dbb83'};if(g.rate>=60)return {label:'Gelişiyor',tone:'mid',color:'#e5a83b'};return {label:'Çalışılmalı',tone:'weak',color:'#ed6a68'}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function highlightQuestion(s){
- const terms=['doğru olmayan','yanlış olan','doğru değildir','doğru değil','yanlış değildir','yanlış değil','yer almaz','yer almayan','yer almamaktadır','söylenemez','belirtilmemiştir','ifade edilemez','mümkün değildir','zorunlu değildir','gerekli değildir','hariçtir','istisnadır','değildir','yanlıştır','yanlışı','yanlış','olamaz','bulunmaz','yoktur','yapılmaz','uygulanmaz','edilmez','verilmez','kullanılmaz','almaz','değil'];
+function highlightText(s){
+ const terms=['kabul edilmemektedir','uygulanmamalıdır','yapılmamalıdır','taşınmamalıdır','bulunmamaktadır','belirtilmemiştir','yer almamaktadır','doğru olmayan','yanlış olan','doğru değildir','yanlış değildir','mevcut değildir','geçerli değildir','uygun değildir','zorunlu değildir','gerekli değildir','mümkün değildir','ifade edilemez','yer almayan','yer almaz','söylenemez','kabul edilmez','verilemez','yapılamaz','bulunmaz','hatalıdır','yanlıştır','taşınmaz','kullanılmaz','uygulanmaz','yapılmaz','edilemez','verilmez','alınmaz','yasaktır','hariçtir','istisnadır','değildir','yanlış','hatalı','olamaz','yoktur','edilmez','almaz','değil'];
  const pattern=terms.sort((a,b)=>b.length-a.length).join('|');
  const safe=esc(s);
- return safe.replace(new RegExp('(^|[^\\p{L}\\p{N}_])('+pattern+')(?=$|[^\\p{L}\\p{N}_])','giu'),(m,prefix,term)=>prefix+'<mark class="question-emphasis">'+term+'</mark>');
+ return safe.replace(new RegExp('(^|[^\\p{L}\\p{N}_])('+pattern+')(?=$|[^\\p{L}\\p{N}_])','giu'),(m,prefix,term)=>prefix+'<span class="question-emphasis">'+term+'</span>');
 }
+function highlightQuestion(s){return highlightText(s)}
 function load(){try{return JSON.parse(localStorage.getItem('hg-progress')||'{}')}catch{return {}}}
 let saved=load();state.answers=saved.answers||{};state.markedPool=saved.markedPool||{};state.learningCorrectCount=Math.max(0,Number(saved.learningCorrectCount)||0);state.mistakes=saved.mistakes||{};state.reviewCards=saved.reviewCards||{};state.reviewDismissed=saved.reviewDismissed||{};state.topicStats=saved.topicStats||{};if(!Object.keys(state.topicStats).length){bank.forEach(q=>{const old=state.answers[String(q.id)]||state.answers[q.id];if(old&&typeof old.correct==='boolean')state.topicStats[String(q.id)]={correct:old.correct?1:0,wrong:old.correct?0:1,attempts:1,lastAt:0}})}let savedSession=saved.session&&saved.session.mode==='learn'?saved.session:null;
 function persist(preserveSession=false){
@@ -181,10 +182,7 @@ function displayOptions(q){let items=q.options.slice(),h=2166136261;for(const ch
 function render(){if(state.page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.page==='home')home();else if(state.page==='training')training();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='notes')examNotesPage();else if(state.page==='admin')adminPanel();else home()}
 
 
-function formatExamQuestion(text){
- const safe=esc(text);
- return safe.replace(/\\b(taşınmaz|değildir|bulunmamaktadır|yanlıştır|yanlış|yapılamaz|edilemez|verilmez|alınmaz|kullanılmaz|yasaktır|mümkün değildir|doğru değildir|hariçtir|olamaz)(?=[?!.,;:]?\\s*$)/iu,'<span class="exam-question-emphasis">$1</span>');
-}
+function formatExamQuestion(text){return highlightText(text)}
 
 function examNotesPage(){
  const total=examNotesData.length;
@@ -201,7 +199,7 @@ function examNotesPage(){
  <div class="exam-notes-progress"><div class="exam-notes-progress-meta"><span>NOTLAR</span><b>${index+1} / ${total}</b></div><div class="exam-notes-progress-track"><span style="width:${progress}%"></span></div></div>
  <article class="exam-note-card exam-note-single"><div class="exam-note-card-top"><span class="exam-note-index">SORU ${String(n.id).padStart(2,'0')}</span></div>
  <div class="exam-note-question"><h2>${formatExamQuestion(n.question)}</h2></div>
- <div class="exam-note-answer"><b class="${n.kind==='Cevap'?'answer-label':'note-label'}">${n.kind}:</b><p>${esc(n.answer)}</p></div></article>
+ <div class="exam-note-answer"><b class="${n.kind==='Cevap'?'answer-label':'note-label'}">${n.kind}:</b><p>${highlightText(n.answer)}</p></div></article>
  <nav class="exam-notes-navigation" aria-label="Notlar arasında gezinme"><button type="button" id="examNotePrev" class="btn btn-secondary" ${index===0?'disabled':''}>← Önceki</button><button type="button" id="examNoteNext" class="btn btn-primary" ${index===total-1?'disabled':''}>Sonraki →</button></nav>
  <div class="exam-notes-endnote">${index===total-1?'Tüm sınav notlarını tamamladın.':'İlerlemeni görmek için Sonraki düğmesini kullanabilirsin.'}</div>`;
  $('#examNotePrev').onclick=()=>{if(state.examNotesIndex>0){state.examNotesIndex--;examNotesPage();window.scrollTo({top:0,behavior:'smooth'})}};
@@ -457,8 +455,8 @@ function review(){
     </span>
     <span class="review-card-face review-card-back">
      <span class="review-face-kicker"><span class="review-face-dot"></span> DOĞRU CEVAP</span>
-     <span class="review-answer-text">${esc(answer)}</span>
-     ${note?'<span class="review-note"><b>BİLGİ NOTU</b><span>'+esc(note)+'</span></span>':'<span class="review-no-note">Bu soru için ek bilgi notu bulunmuyor.</span>'}
+     <span class="review-answer-text">${highlightText(answer)}</span>
+     ${note?'<span class="review-note"><b>BİLGİ NOTU</b><span>'+highlightText(note)+'</span></span>':'<span class="review-no-note">Bu soru için ek bilgi notu bulunmuyor.</span>'}
      <span class="review-tap-hint">↻ <span>Soruyu görmek için dokun</span></span>
     </span>
    </span>
@@ -502,8 +500,8 @@ function markedQuestionsPage(){
     </span>
     <span class="review-card-face review-card-back">
      <span class="review-face-kicker"><span class="review-face-dot"></span> CEVAP ŞIKLARI</span>
-     <span class="marked-options">${q.options.map(o=>'<span class="marked-option '+(o.key===q.answer?'is-correct':'')+'"><b>'+esc(o.key)+'</b><span>'+esc(o.text)+'</span>'+(o.key===q.answer?'<i>DOĞRU CEVAP</i>':'')+'</span>').join('')}</span>
-     ${q.explanation?'<span class="review-note"><b>BİLGİ NOTU</b><span>'+esc(q.explanation)+'</span></span>':''}
+     <span class="marked-options">${q.options.map(o=>'<span class="marked-option '+(o.key===q.answer?'is-correct':'')+'"><b>'+esc(o.key)+'</b><span>'+highlightText(o.text)+'</span>'+(o.key===q.answer?'<i>DOĞRU CEVAP</i>':'')+'</span>').join('')}</span>
+     ${q.explanation?'<span class="review-note"><b>BİLGİ NOTU</b><span>'+highlightText(q.explanation)+'</span></span>':''}
      <span class="review-tap-hint">↻ <span>Soruyu görmek için dokun</span></span>
     </span>
    </span>
@@ -531,8 +529,8 @@ function training(){
  <section class="question-workspace"><div class="question-workspace-head"><div></div><button class="question-bookmark ${state.markedPool[q.id]?'is-marked':''}" id="markQuestion" aria-pressed="${!!state.markedPool[q.id]}"><span>${state.markedPool[q.id]?'★':'☆'}</span><span>${state.markedPool[q.id]?'İşareti kaldır':'Soruyu işaretle'}</span></button></div>
  <div class="question-card"><span class="question-quote question-quote-open">“</span><div class="question-card-label">SORU ${String(n).padStart(2,'0')}</div><h2 class="question">${highlightQuestion(q.question)}</h2><span class="question-quote question-quote-close">”</span></div>
  <div class="choice-section-head"><b>Doğru olduğunu düşündüğün seçeneği işaretle</b><span>4 seçenek</span></div>
- <div class="choice-grid">${shuffledOptions.map(o=>{let cls='';if(state.checked){if(o.key===q.answer)cls='correct';else if(o.key===chosen)cls='wrong'}else if(o.key===chosen)cls='selected';return `<button type="button" class="choice ${cls}" data-choice="${o.key}" ${state.checked?'disabled':''} aria-pressed="${o.key===chosen}" ${state.checked?'aria-disabled="true"':''}><span class="letter">${o.label}</span><span class="choice-copy">${esc(o.text)}</span><span class="choice-state" aria-hidden="true">${state.checked&&o.key===q.answer?'✓':o.key===chosen?'●':''}</span></button>`}).join('')}</div>
- ${state.checked?`<div class="answer-feedback ${chosen===q.answer?'good':'bad'}"><span class="answer-feedback-icon">${chosen===q.answer?'✓':'!'}</span><div><b>${chosen===q.answer?'Doğru cevap':'Bu cevap doğru değil'}</b><small>${chosen===q.answer?'Tebrikler, doğru seçeneği buldun.':'Doğru seçenek yukarıda gösterildi.'}</small></div></div><div class="explanation"><b>Bilgi Notu</b><span>${esc(q.explanation)}</span></div>`:''}
+ <div class="choice-grid">${shuffledOptions.map(o=>{let cls='';if(state.checked){if(o.key===q.answer)cls='correct';else if(o.key===chosen)cls='wrong'}else if(o.key===chosen)cls='selected';return `<button type="button" class="choice ${cls}" data-choice="${o.key}" ${state.checked?'disabled':''} aria-pressed="${o.key===chosen}" ${state.checked?'aria-disabled="true"':''}><span class="letter">${o.label}</span><span class="choice-copy">${highlightText(o.text)}</span><span class="choice-state" aria-hidden="true">${state.checked&&o.key===q.answer?'✓':o.key===chosen?'●':''}</span></button>`}).join('')}</div>
+ ${state.checked?`<div class="answer-feedback ${chosen===q.answer?'good':'bad'}"><span class="answer-feedback-icon">${chosen===q.answer?'✓':'!'}</span><div><b>${chosen===q.answer?'Doğru cevap':'Bu cevap doğru değil'}</b><small>${chosen===q.answer?'Tebrikler, doğru seçeneği buldun.':'Doğru seçenek yukarıda gösterildi.'}</small></div></div><div class="explanation"><b>Bilgi Notu</b><span>${highlightText(q.explanation)}</span></div>`:''}
  <div class="question-mark-meta"><span>☆ İşaretlenen sorular</span><b>${markedCount} soru</b></div>
  <div class="q-actions learning-mode-actions">${state.index>0?'<button class="btn btn-secondary" id="prev">Önceki</button>':''}${!state.checked?`<button class="btn btn-primary" id="check" ${!chosen?'disabled':''}>Cevabı kontrol et</button>`: `<button class="btn btn-primary" id="next">${n===total?'Çalışmayı tamamla':'Sonraki'}</button>`}</div></section>
  <button class="btn btn-secondary btn-block exit-session-button" id="exit">Çalışmadan çık</button>`;
@@ -557,7 +555,7 @@ function result(){
  const total=state.list.length,correct=state.list.filter(id=>state.runAnswers[id]?.correct).length,answered=state.list.filter(id=>state.runAnswers[id]?.choice).length,wrong=answered-correct,rate=answered?Math.round(correct/answered*100):0;
  const wrongIds=state.list.filter(id=>state.runAnswers[id]?.choice&&!state.runAnswers[id]?.correct);
  state.started=false;savedSession=null;persist();
- const wrongCards=wrongIds.map(id=>{const q=bank.find(x=>x.id===id),a=state.runAnswers[id],chosen=q.options.find(o=>o.key===a?.choice),correctOption=q.options.find(o=>o.key===q.answer);return `<article class="panel review-card report-question"><div class="report-question-head"><b>Soru ${id}</b><span class="report-status wrong">Tekrar edilmeli</span></div><p>${highlightQuestion(q.question)}</p><div class="review-answer wrong-answer"><small>VERDİĞİN CEVAP</small><strong>${esc((a?.displayChoice||a?.choice)+' — '+(chosen?.text||''))}</strong></div><div class="review-answer correct-answer"><small>DOĞRU CEVAP</small><strong>${esc((displayOptions(q).find(o=>o.key===q.answer)?.label||q.answer)+' — '+(correctOption?.text||''))}</strong></div><div class="explanation"><b>Bilgi Notu</b>${esc(q.explanation)}</div></article>`}).join('');
+ const wrongCards=wrongIds.map(id=>{const q=bank.find(x=>x.id===id),a=state.runAnswers[id],chosen=q.options.find(o=>o.key===a?.choice),correctOption=q.options.find(o=>o.key===q.answer);return `<article class="panel review-card report-question"><div class="report-question-head"><b>Soru ${id}</b><span class="report-status wrong">Tekrar edilmeli</span></div><p>${highlightQuestion(q.question)}</p><div class="review-answer wrong-answer"><small>VERDİĞİN CEVAP</small><strong>${esc((a?.displayChoice||a?.choice)+' — '+(chosen?.text||''))}</strong></div><div class="review-answer correct-answer"><small>DOĞRU CEVAP</small><strong>${esc((displayOptions(q).find(o=>o.key===q.answer)?.label||q.answer)+' — '+(correctOption?.text||''))}</strong></div><div class="explanation"><b>Bilgi Notu</b>${highlightText(q.explanation)}</div></article>`}).join('');
  app.innerHTML=`<div class="panel result-summary"><div class="eyebrow" style="text-align:center">SORU ÇÖZME TAMAMLANDI</div><h1 style="font:800 25px Manrope;text-align:center;margin:9px 0">Çalışma özeti</h1><div class="result-ring" style="--score:${rate*3.6}deg"><div><strong>${rate}</strong><span>BAŞARI</span></div></div><div class="stats-grid"><div class="stat"><strong>${correct}</strong><span>Doğru</span></div><div class="stat"><strong>${wrong}</strong><span>Yanlış</span></div><div class="stat"><strong>${total-answered}</strong><span>Yanıtlanmayan</span></div></div><p class="muted small" style="text-align:center">Bu oturumda ${answered} soru yanıtladın.</p></div>${wrongCards?'<div class="section-head"><h2>Tekrar etmen gereken sorular</h2></div>'+wrongCards:'<div class="panel empty">Harika! Bu oturumdaki tüm cevapların doğru.</div>'}<button class="btn btn-primary btn-block" id="again">Yeniden soru çöz</button><button class="btn btn-secondary btn-block" id="home" style="margin-top:9px">Ana sayfaya dön</button>`;
  $('#again').onclick=()=>chooseQuestionCount();$('#home').onclick=()=>go('home')
 }
