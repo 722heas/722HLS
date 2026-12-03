@@ -289,7 +289,7 @@ function adminPanel(){
    '</div><p class="muted small" style="margin:8px 0 0">Tam yedek; soru havuzunu ve sınav notlarını tek JSON dosyasında saklar. Geri yükleme mevcut iki havuzu değiştirir ve GitHub’a kaydeder.</p><div style="margin-top:13px"><p class="muted small" style="margin:8px 0 0">Soru ve not havuzundaki değişiklikler kaydedildiğinde GitHub deposuna otomatik eşitlenir.</p></div></section>'+
    '<details class="adm-advanced"><summary>Gelişmiş işlemler</summary><div class="adm-advanced-body"><p class="muted small">Bir havuzu ilk hâline döndürmek, o havuzdaki yerel ekleme, düzenleme ve silmeleri kaldırır.</p><div class="adm-export-grid"><button class="btn btn-secondary" type="button" data-reset="bank">Soru havuzunu sıfırla</button><button class="btn btn-secondary" type="button" data-reset="notes">Notları sıfırla</button></div></div></details>'+
    '<section class="panel"><div class="adm-list-head"><div><h2 class="adm-section-title">İşlem geçmişi</h2><span class="muted small">Son yönetim işlemleri bu cihazda saklanır.</span></div><button type="button" class="btn btn-secondary" id="adminClearHistory">Geçmişi temizle</button></div><div style="display:grid;gap:10px;margin-top:12px">'+(adminHistoryRead().length?adminHistoryRead().slice(0,20).map(entry=>'<div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:9px"><span style="min-width:0"><b style="font-size:12px">'+safe(adminHistoryLabel(entry))+'</b><small class="adm-muted" style="display:block;overflow-wrap:anywhere">'+safe(entry.question||entry.detail||((entry.tab==='bank'?'Soru Havuzu':'Sınav Notları')+' · #'+entry.recordId))+'</small></span><small class="adm-muted" style="white-space:nowrap">'+safe(adminFormatDate(entry.at))+'</small></div>').join(''):'<p class="adm-muted small">Henüz işlem kaydı yok.</p>')+'</div></section>'+'</div>';
-  app.querySelectorAll('[data-open-content]').forEach(btn=>btn.onclick=()=>{adminContentSearch='';adminContentFilter='';adminNavigate(btn.dataset.openContent,'list',null)});
+  app.querySelectorAll('[data-open-content]').forEach(btn=>btn.onclick=()=>{adminContentSearch='';adminNavigate(btn.dataset.openContent,'list',null)});
   const clearHistory=$('#adminClearHistory');if(clearHistory)clearHistory.onclick=()=>{if(!confirm('İşlem geçmişinin tamamı silinsin mi?'))return;localStorage.removeItem(ADMIN_HISTORY_KEY);adminPanel()};
  }else{
   const selectedIsVisible=selected&&filtered.some(x=>String(x.id)===String(selected.id));
@@ -318,7 +318,7 @@ function adminPanel(){
   if(addButton)addButton.onclick=()=>{
    const target=isBank?bank:examNotesData,id=target.reduce((max,item)=>Math.max(max,Number(item.id)||0),0)+1;
    const item=isBank?{id,category:bank[0]?.category||'Havacılık Güvenliğinde Tarama Uygulamaları',question:'',options:['A','B','C','D','E'].map(key=>({key,text:''})),answer:'A',explanation:''}:{id,topic:'',question:'',kind:'Not',answer:''};
-   target.push(item);adminNewRecord=true;adminContentSearch='';adminContentFilter='';adminNavigate(adminContentTab,'edit',id);
+   target.push(item);adminNewRecord=true;adminContentSearch='';adminNavigate(adminContentTab,'edit',id);
    const first=$('#adminContentForm [name="question"]');if(first)first.focus();
   };
   app.querySelectorAll('[data-edit-id]').forEach(btn=>btn.onclick=()=>adminNavigate(adminContentTab,'edit',btn.dataset.editId));
