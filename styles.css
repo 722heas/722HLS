@@ -1715,3 +1715,19 @@ body.light .home-notes-promo-copy p{color:#d0e2e8}
 body.light .home-notes-art-caption{color:#b9dce0}
 @media(max-width:390px){.home-notes-promo{grid-template-columns:minmax(0,1fr) 105px;min-height:165px;gap:3px;padding:15px 12px}.home-notes-promo-art{min-height:125px}.home-notes-promo-art svg{width:118px}.home-notes-art-caption{font-size:5.7px;right:-4px}.home-notes-promo-copy p{font-size:10.5px}}
 @media(prefers-reduced-motion:reduce){.home-notes-promo-art svg{animation:none!important}}
+
+
+/* Sınav Notları kaynak bilgilendirme — site kartlarıyla uyumlu */
+.exam-notes-source{position:relative;isolation:isolate;display:block;overflow:hidden;margin:17px 0 16px;padding:17px 18px;border:1px solid #65d8d044;border-radius:18px;background:radial-gradient(ellipse at 88% 35%,#1c6470 0%,transparent 43%),linear-gradient(128deg,#102b40 0%,#12394b 58%,#102c40 100%);box-shadow:0 10px 26px #020b1733,inset 0 1px #b3fff31a}
+.exam-notes-source:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-100px;top:-125px;border:1px solid #83e8d62c;border-radius:50%;box-shadow:0 0 0 20px #83e8d609,0 0 0 42px #83e8d606;pointer-events:none}
+.exam-notes-source-content{position:relative;z-index:1;min-width:0}
+.exam-notes-source-kicker{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:#8ce9db;font:850 9px Manrope,sans-serif;letter-spacing:1.1px}
+.exam-notes-source-kicker i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#79e5d5;box-shadow:0 0 10px #79e5d5}
+.exam-notes-source p{margin:0;color:#c9dce3;font:500 11.5px/1.7 'Plus Jakarta Sans',sans-serif}
+.exam-notes-source .exam-notes-guarantee{color:#8fe6d8;font-weight:800}
+.exam-notes-source-glow{position:absolute;z-index:0;right:-36px;bottom:-78px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#63d6c51c 0%,#63d6c500 70%);pointer-events:none}
+body.light .exam-notes-source{background:radial-gradient(ellipse at 88% 35%,#1b6871 0%,transparent 43%),linear-gradient(128deg,#15364a,#17485a 58%,#12374b);border-color:#64cfc54d;box-shadow:0 10px 25px #163a4b18}
+body.light .exam-notes-source-kicker{color:#8ce9db}
+body.light .exam-notes-source p{color:#d0e2e8}
+body.light .exam-notes-source .exam-notes-guarantee{color:#9aeee0}
+@media(max-width:420px){.exam-notes-source{padding:15px 14px}.exam-notes-source p{font-size:11px}}
