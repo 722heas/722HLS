@@ -1735,3 +1735,9 @@ body.light .exam-notes-source .exam-notes-guarantee{color:#9aeee0}
 
 /* Soru havuzunu keşfet kartı: butonların üstündeki boşluğu azalt */
 .home-action-stack{margin-top:10px}
+
+
+/* Soru havuzunu keşfet kartını biraz daha kompakt tut */
+.home-hero{padding:20px 21px 16px}
+.home-hero h1{margin:13px 0 8px}
+.home-hero p{margin-bottom:14px}
