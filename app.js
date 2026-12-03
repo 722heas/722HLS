@@ -281,7 +281,11 @@ function adminPanel(){
    '<button type="button" class="adm-tool" data-export="bank-pdf"><span class="adm-tool-icon">▤</span><span><b>Soru havuzu PDF</b><small>Yazdır veya PDF kaydet</small></span></button>'+
    '<button type="button" class="adm-tool" data-export="notes-json"><span class="adm-tool-icon">↓</span><span><b>Sınav notları JSON</b><small>Not verilerini indir</small></span></button>'+
    '<button type="button" class="adm-tool" data-export="notes-pdf"><span class="adm-tool-icon">▤</span><span><b>Sınav notları PDF</b><small>Yazdır veya PDF kaydet</small></span></button>'+
-   '</div><div style="margin-top:13px"><p class="muted small" style="margin:8px 0 0">Soru ve not havuzundaki değişiklikler kaydedildiğinde GitHub deposuna otomatik eşitlenir.</p></div></section>'+
+   '</div><div class="adm-export-grid" style="margin-top:12px">'+
+   '<button type="button" class="btn btn-primary" id="adminFullBackup">↓ Tüm verileri yedekle</button>'+
+   '<button type="button" class="btn btn-secondary" id="adminImportBackup">↑ Yedekten geri yükle</button>'+
+   '<input type="file" id="adminBackupFile" accept=".json,application/json" hidden>'+
+   '</div><p class="muted small" style="margin:8px 0 0">Tam yedek; soru havuzunu ve sınav notlarını tek JSON dosyasında saklar. Geri yükleme mevcut iki havuzu değiştirir ve GitHub’a kaydeder.</p><div style="margin-top:13px"><p class="muted small" style="margin:8px 0 0">Soru ve not havuzundaki değişiklikler kaydedildiğinde GitHub deposuna otomatik eşitlenir.</p></div></section>'+
    '<details class="adm-advanced"><summary>Gelişmiş işlemler</summary><div class="adm-advanced-body"><p class="muted small">Bir havuzu ilk hâline döndürmek, o havuzdaki yerel ekleme, düzenleme ve silmeleri kaldırır.</p><div class="adm-export-grid"><button class="btn btn-secondary" type="button" data-reset="bank">Soru havuzunu sıfırla</button><button class="btn btn-secondary" type="button" data-reset="notes">Notları sıfırla</button></div></div></details>'+
    '<section class="panel"><div class="adm-list-head"><div><h2 class="adm-section-title">İşlem geçmişi</h2><span class="muted small">Son yönetim işlemleri bu cihazda saklanır.</span></div><button type="button" class="btn btn-secondary" id="adminClearHistory">Geçmişi temizle</button></div><div style="display:grid;gap:10px;margin-top:12px">'+(adminHistoryRead().length?adminHistoryRead().slice(0,20).map(entry=>'<div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:9px"><span style="min-width:0"><b style="font-size:12px">'+safe(adminHistoryLabel(entry))+'</b><small class="adm-muted" style="display:block;overflow-wrap:anywhere">'+safe(entry.question||entry.detail||((entry.tab==='bank'?'Soru Havuzu':'Sınav Notları')+' · #'+entry.recordId))+'</small></span><small class="adm-muted" style="white-space:nowrap">'+safe(adminFormatDate(entry.at))+'</small></div>').join(''):'<p class="adm-muted small">Henüz işlem kaydı yok.</p>')+'</div></section>'+'</div>';
   app.querySelectorAll('[data-open-content]').forEach(btn=>btn.onclick=()=>{adminContentSearch='';adminContentFilter='';adminNavigate(btn.dataset.openContent,'list',null)});
@@ -358,6 +362,38 @@ function adminPanel(){
   const w=window.open('','_blank');if(!w){alert('PDF hazırlamak için açılır pencereye izin ver.');return}
   w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>@page{size:A4;margin:18mm}body{font-family:Arial,sans-serif;color:#172033;line-height:1.5;font-size:11pt}.q{break-inside:avoid;border-bottom:1px solid #dbe2ea;padding-bottom:14px;margin-bottom:16px}h2{font-size:13pt}.topic{color:#64748b;font-size:9pt}.actions{position:sticky;top:0;background:#fff;padding:12px 0}@media print{.actions{display:none}}</style></head><body><div class="actions"><button onclick="window.print()">PDF olarak kaydet / Yazdır</button></div><h1>'+title+'</h1><p>Toplam '+records.length+' kayıt · '+date+'</p>'+rows+'</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),400);
  }));
+ const fullBackupButton=$('#adminFullBackup'),importBackupButton=$('#adminImportBackup'),backupFileInput=$('#adminBackupFile');
+ if(fullBackupButton)fullBackupButton.onclick=()=>{
+  const payload={format:'HGSS-CONTENT-BACKUP',version:1,createdAt:new Date().toISOString(),bank:JSON.parse(JSON.stringify(bank)),notes:JSON.parse(JSON.stringify(examNotesData))};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='HGSS-Tam-Yedek-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+ if(importBackupButton&&backupFileInput){
+  importBackupButton.onclick=()=>backupFileInput.click();
+  backupFileInput.onchange=async()=>{
+   const file=backupFileInput.files&&backupFileInput.files[0];backupFileInput.value='';if(!file)return;
+   if(file.size>25*1024*1024){alert('Yedek dosyası 25 MB sınırını aşıyor.');return}
+   let parsed;try{parsed=JSON.parse(await file.text())}catch{alert('Dosya okunamadı. Geçerli bir JSON yedek dosyası seç.');return}
+   if(!parsed||parsed.format!=='HGSS-CONTENT-BACKUP'||parsed.version!==1||!Array.isArray(parsed.bank)||!Array.isArray(parsed.notes)){alert('Yedek biçimi tanınmadı. Yalnızca HGSS tam yedek dosyaları kullanılabilir.');return}
+   const validIdList=items=>items.every(x=>x&&((typeof x.id==='string'&&x.id.trim())||(typeof x.id==='number'&&Number.isFinite(x.id))))&&new Set(items.map(x=>String(x.id))).size===items.length;
+   const validBank=parsed.bank.length>0&&validIdList(parsed.bank)&&parsed.bank.every(q=>q&&typeof q.question==='string'&&q.question.trim()&&typeof q.category==='string'&&q.category.trim()&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=10&&q.options.every(o=>o&&typeof o.key==='string'&&o.key.trim()&&typeof o.text==='string'&&o.text.trim())&&new Set(q.options.map(o=>o.key)).size===q.options.length&&q.options.some(o=>o.key===q.answer));
+   const validNotes=parsed.notes.length>0&&validIdList(parsed.notes)&&parsed.notes.every(n=>n&&typeof n.topic==='string'&&n.topic.trim()&&typeof n.question==='string'&&n.question.trim()&&typeof n.answer==='string'&&n.answer.trim());
+   if(!validBank||!validNotes){alert('Yedek dosyasındaki veriler doğrulanamadı. Mevcut içerik korunmuştur; dosyada eksik veya hatalı kayıt olabilir.');return}
+   if(!confirm('Yedek doğrulandı.\n\nSoru: '+parsed.bank.length+'\nSınav notu: '+parsed.notes.length+'\n\nMevcut iki havuz bu yedekteki verilerle değiştirilecek ve GitHub’a kaydedilecek. Devam edilsin mi?'))return;
+   const oldBank=JSON.parse(JSON.stringify(bank)),oldNotes=JSON.parse(JSON.stringify(examNotesData));
+   bank.splice(0,bank.length,...JSON.parse(JSON.stringify(parsed.bank)));
+   examNotesData.splice(0,examNotesData.length,...JSON.parse(JSON.stringify(parsed.notes)));
+   try{
+    await saveContentOverrides();
+    adminHistoryLog('restore','bank',{id:'yedek',question:'Tam yedekten geri yükleme'},'Soru: '+bank.length+' · Not: '+examNotesData.length);
+    alert('Yedek başarıyla geri yüklendi ve GitHub’a kaydedildi. Tüm kullanıcılar güncel verileri alacak.');
+    adminNavigate('home','list',null);
+   }catch(error){
+    bank.splice(0,bank.length,...oldBank);examNotesData.splice(0,examNotesData.length,...oldNotes);
+    alert('Geri yükleme GitHub’a kaydedilemedi. Önceki içerik geri yüklendi. '+error.message);
+   }
+  };
+ }
  app.querySelectorAll('[data-reset]').forEach(btn=>btn.onclick=async()=>{const tab=btn.dataset.reset,label=tab==='bank'?'soru havuzunu':'sınav notlarını',target=tab==='bank'?bank:examNotesData,before=JSON.parse(JSON.stringify(target));if(!confirm('Tüm '+label+' varsayılan ilk hâline döndürülecek. Devam edilsin mi?'))return;resetContentOverrides(tab);try{await saveContentOverrides();adminHistoryLog('reset',tab,{id:'—',question:''},label);adminNavigate('home','list',null)}catch(e){target.splice(0,target.length,...before);alert('GitHub kaydı başarısız; sıfırlama geri alındı. '+e.message)}});
 }
 function badgeDefinitions(){let answered=doneCount(),topics=topicMapData(),mastered=topics.filter(g=>g.attempts>=5&&g.rate>=80).length;return [{icon:'✈',name:'İlk Adım',desc:'İlk 5 sorunu cevapla',ok:answered>=5},{icon:'◈',name:'25 Soru',desc:'25 farklı soruyu cevapla',ok:answered>=25},{icon:'◆',name:'100 Soru',desc:'100 farklı soruyu cevapla',ok:answered>=100},{icon:'★',name:'250 Soru',desc:'250 farklı soruyu cevapla',ok:answered>=250},{icon:'◎',name:'Konu Kaşifi',desc:'En az 3 konuda güçlü seviyeye ulaş',ok:mastered>=3}]}
