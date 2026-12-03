@@ -1787,3 +1787,7 @@ body.light .how-to-reminder-mark{background:#72d9c433;color:#eafffa}
 body.light .exam-notes-source{background:var(--panel);border-color:var(--line);box-shadow:0 8px 22px #28384a0d}
 body.light .exam-notes-source h2,body.light .exam-notes-source p{color:var(--text)!important}
 body.light .exam-notes-source-kicker{color:var(--accent)}
+
+
+/* Sınav Notları butonu: kompakt, içerik genişliğinde */
+.home-notes-promo-button{display:inline-flex;width:auto;min-width:0;min-height:38px;padding:0 14px;font-size:10px;letter-spacing:.55px;border-radius:10px}
