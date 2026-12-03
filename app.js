@@ -159,7 +159,6 @@ function adminPanel(){
   app.innerHTML=styles+'<div class="adm-wrap">'+top+
    '<div class="adm-grid">'+
    '<button type="button" class="adm-card" data-open-content="bank"><span class="adm-card-icon">▤</span><strong>Soru Havuzu</strong><span class="adm-count">'+bank.length.toLocaleString('tr-TR')+'</span><small>Toplam soru</small><span class="adm-card-link">Soruları yönet →</span></button>'+
-   '
    '<button type="button" class="adm-card" data-open-reports><span class="adm-card-icon">⚑</span><strong>Hatalı Soru Bildirimleri</strong><span class="adm-count">↗</span><small>Kullanıcı bildirimlerini incele</small><span class="adm-card-link">Bildirimleri kontrol et →</span></button>'+
    '</div>'+
    '<section class="panel" id="adminSystemStatus"><div class="adm-list-head"><div><h2 class="adm-section-title">Güvenlik ve Sistem Durumu</h2></div><button type="button" class="btn btn-secondary" id="adminSystemRefresh">Bağlantıyı kontrol et</button></div>'+
@@ -169,7 +168,7 @@ function adminPanel(){
    '<section class="panel"><h2 class="adm-section-title">Yedekleme ve yayınlama</h2><p class="muted small">İçeriklerini cihazına indir veya tüm kullanıcılar için yayınlanmaya hazırla.</p><div class="adm-tools">'+
    '<button type="button" class="adm-tool" data-export="bank-json"><span class="adm-tool-icon">↓</span><span><b>Soru havuzu JSON</b><small>Soru verilerini indir</small></span></button>'+
    '<button type="button" class="adm-tool" data-export="bank-pdf"><span class="adm-tool-icon">▤</span><span><b>Soru havuzu PDF</b><small>Yazdır veya PDF kaydet</small></span></button>'+
-   '''</div><div class="adm-export-grid" style="margin-top:12px">'+
+   '</div><div class="adm-export-grid" style="margin-top:12px">'+
    '<button type="button" class="btn btn-primary" id="adminFullBackup">↓ Tüm verileri yedekle</button>'+
    '<button type="button" class="btn btn-secondary" id="adminImportBackup">↑ Yedekten geri yükle</button>'+
    '<input type="file" id="adminBackupFile" accept=".json,application/json" hidden>'+
