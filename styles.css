@@ -1510,8 +1510,8 @@ body.light .exam-note-question .exam-question-emphasis{color:#a45b08;text-decora
 
 
 /* Sınav notları: sınav garantisi uyarısı — her iki tema */
-.exam-notes-guarantee{display:inline;color:#f0c66f;font-weight:850;text-decoration:underline;text-decoration-color:#d9a94e;text-decoration-thickness:1px;text-underline-offset:3px}
-body.light .exam-notes-guarantee{color:#89520b;text-decoration-color:#c58a2b}
+.exam-notes-guarantee{display:inline;color:#72e5d0;font-weight:900;text-decoration:underline;text-decoration-color:#72e5d0;text-decoration-thickness:2px;text-underline-offset:3px}
+body.light .exam-notes-guarantee{color:#087f73;text-decoration-color:#087f73}
 
 /* Hamburger menu open/close motion */
 .menu-toggle{transition:transform .32s cubic-bezier(.22,1,.36,1),background .28s ease,color .28s ease}
