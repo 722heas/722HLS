@@ -1274,5 +1274,34 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "explanation": "ICAO Uluslararası Sivil Havacılık Sözleşmesi'nin güvenlik ile ilgili eki olan Ek-17'de kargonun tanımına yer verilmiştir."
+  },
+  {
+    "id": 45,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Tarayıcı personelinin eğitiminde en önemli ilkelerden biri aşağıdakilerden hangisidir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sadece amir talimatlarını bilmek"
+      },
+      {
+        "key": "B",
+        "text": "Hızlı işlem yapmayı her şeyin önünde tutmak"
+      },
+      {
+        "key": "C",
+        "text": "Yolcu memnuniyetini tamamen göz ardı etmek"
+      },
+      {
+        "key": "D",
+        "text": "Fiziksel güç kullanımını öğrenmek"
+      },
+      {
+        "key": "E",
+        "text": "Dikkat, tarafsızlık ve gizliliği koruma"
+      }
+    ],
+    "answer": "E",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
   }
 ];
