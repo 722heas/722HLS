@@ -3,132 +3,11 @@ const bank=Array.isArray(window.QUESTION_BANK)?window.QUESTION_BANK:[], app=docu
 const SUPABASE_URL='https://iolwuuvevuzvjzgerhwr.supabase.co',SUPABASE_PUBLISHABLE_KEY='sb_publishable_nMscRf98-BsZtV2DCgSLXg_4lNtrlpM',SUPABASE_SESSION_KEY='hg-supabase-session';let supabaseSession=null;try{supabaseSession=JSON.parse(sessionStorage.getItem(SUPABASE_SESSION_KEY)||'null')}catch{}
 async function getSupabaseAccessToken(force=false){if(!force&&supabaseSession?.access_token&&Number(supabaseSession.expires_at)>Date.now()+60000)return supabaseSession.access_token;if(!supabaseSession?.refresh_token)throw new Error('Yönetici oturumu sona erdi. Yeniden giriş yap.');const r=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:supabaseSession.refresh_token}),cache:'no-store'}),d=await r.json();if(!r.ok||!d.access_token||!d.refresh_token){supabaseSession=null;sessionStorage.removeItem(SUPABASE_SESSION_KEY);throw new Error(d.msg||d.error_description||'Yeniden giriş yap.')}supabaseSession={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+(Number(d.expires_in)||3600)*1000};sessionStorage.setItem(SUPABASE_SESSION_KEY,JSON.stringify(supabaseSession));return supabaseSession.access_token}
 if(!bank.length){if(app)app.innerHTML='<section class="panel"><h2>İçerik yüklenemedi</h2><p class="muted">Soru verileri tarayıcıya ulaşmadı. Sayfayı yenileyin; sorun sürerse bağlantınızı kontrol edin.</p><button class="btn btn-primary btn-block" onclick="location.reload()">Yeniden yükle</button></section>';console.error('AeroGuard: QUESTION_BANK is missing or empty.');return;}
-/*__HGSS_NOTES_START__*/const examNotesData=[
-  {
-    "id": 1,
-    "topic": "Sertifika ve eğitim",
-    "question": "Patlayıcı tespit köpek sertifikası (EDD) ne kadar sürede bir yenilenir?",
-    "kind": "Not",
-    "answer": "12 ayda 1 (yılda bir) yenilenir."
-  },
-  {
-    "id": 2,
-    "topic": "EDS ve X-Ray sistemleri",
-    "question": "EDS (Patlayıcı Tespit Sistemi) cihazı testi ne sıklıkla yapılır?",
-    "kind": "Not",
-    "answer": "EDS cihazı 24 saatte 1 kez test edilir."
-  },
-  {
-    "id": 3,
-    "topic": "EDS ve X-Ray sistemleri",
-    "question": "Havalimanlarında kullanılan güvenlik cihazları nelerdir?",
-    "kind": "Not",
-    "answer": "X-Ray cihazı, kapı tipi metal dedektörü ve vücut görüntüleme cihazı (Hepsi)."
-  },
-  {
-    "id": 4,
-    "topic": "Patlayıcı ve tehlikeli maddeler",
-    "question": "Hangisi bomba unsurlarıdır? (El yapımı patlayıcı / bomba bileşenleri nelerdir?)",
-    "kind": "Cevap",
-    "answer": "Bombanın 4 temel unsuru vardır: Ana patlayıcı madde, fünye (ateşleyici), güç kaynağı (pil/batarya) ve anahtar/zamanlayıcı mekanizması (bunları birleştiren kablolar)."
-  },
-  {
-    "id": 5,
-    "topic": "EDS ve X-Ray sistemleri",
-    "question": "Şut altındaki cihazların 3D (üç boyutlu) olma sebebi nedir?",
-    "kind": "Not",
-    "answer": "Bagajın altını ve üstünü (her açısını) net şekilde görüntülemek."
-  },
-  {
-    "id": 6,
-    "topic": "Patlayıcı ve tehlikeli maddeler",
-    "question": "Hangisi uçak altında (kargo/bagaj bölümünde) taşınmaz?",
-    "kind": "Not",
-    "answer": "Fünye ve patlayıcı maddeler (ayrıca yanıcı, parlayıcı, radyoaktif ve tehlikeli maddeler)."
-  },
-  {
-    "id": 7,
-    "topic": "Yolcu ve personel güvenliği",
-    "question": "Kalp pili olanlar, yaşlılar ve hamileler güvenlik kontrolünden geçerken neler yapılır?",
-    "kind": "Cevap",
-    "answer": "Kapı tipi veya el tipi metal dedektörlerinden geçirilmezler; yolcunun rızası alınarak özel kabinde/uygun alanda elle arama (veya varsa milimetre dalga vücut tarayıcı) yöntemiyle kontrol edilirler."
-  },
-  {
-    "id": 8,
-    "topic": "Arama ve tarama prosedürleri",
-    "question": "Araçların ve yolcuların rastgele (sürekli) arama oranları nedir?",
-    "kind": "Not",
-    "answer": "Araçların tamamı (%100), yolcuların ise en az %10’u (rastgele / sürekli tarama kapsamında) kontrol edilir."
-  },
-  {
-    "id": 9,
-    "topic": "Arama ve tarama prosedürleri",
-    "question": "TIP (Tehdit Görüntü İzdüşümü) sisteminin amacı nedir?",
-    "kind": "Cevap",
-    "answer": "X-Ray operatörlerinin dikkatini ölçmek, yasaklı maddeleri (silah, bomba, bıçak vb.) tanıma becerilerini geliştirmek ve operasyonel performanslarını düzenli olarak takip etmektir."
-  },
-  {
-    "id": 10,
-    "topic": "Arama ve tarama prosedürleri",
-    "question": "Vücut tarama cihazında görüntü nasıl görünür?",
-    "kind": "Cevap",
-    "answer": "Kişinin özel mahremiyetini koruyacak şekilde standart bir insan silüeti (çizim/avatar) üzerinde, yalnızca gizlenen nesnenin bulunduğu bölge sarı/kırmızı kutucukla işaretlenerek görünür."
-  },
-  {
-    "id": 11,
-    "topic": "EDS ve X-Ray sistemleri",
-    "question": "Bagajlarda \"Seviye 2\" incelemesine neden bakılır?",
-    "kind": "Cevap",
-    "answer": "Seviye 1 (otomatik EDS taraması) sırasında cihazın şüpheli bir yoğunluk veya patlayıcı ihtimali tespit edip alarm vermesi durumunda, bagajın operatör tarafından ekranda detaylı analiz edilmesi için bakılır."
-  },
-  {
-    "id": 12,
-    "topic": "EDS ve X-Ray sistemleri",
-    "question": "Hangisi X-Ray cihazının ana parçası değildir?",
-    "kind": "Not",
-    "answer": "Acil durum butonu (güvenlik/durdurma donanımıdır; ana görüntüleme bileşeni değildir)."
-  },
-  {
-    "id": 13,
-    "topic": "Patlayıcı ve tehlikeli maddeler",
-    "question": "Patlayıcı maddeyi hangisi tetikler?",
-    "kind": "Not",
-    "answer": "Fünye (ateşleyici mekanizma)."
-  },
-  {
-    "id": 14,
-    "topic": "EDS ve X-Ray sistemleri",
-    "question": "X-Ray ekranında kırmızı çizgi içine alınan cismin yeşil renge dönme sebebi nedir?",
-    "kind": "Not",
-    "answer": "Cismin metal yoğunluğunun az olması (düşük atom numaralı/organik veya ince alaşımlı madde olması)."
-  },
-  {
-    "id": 15,
-    "topic": "Yolcu ve personel güvenliği",
-    "question": "Silah ve mermiler uçakta nasıl taşınır?",
-    "kind": "Cevap",
-    "answer": "Kabin içine kesinlikle alınmaz. Ruhsatlı silahlar boşaltılmış olarak, mermiler ise onaylı kutusunda ve ayrı paketlenmiş şekilde kayıt altına alınarak uçak altı kargo/bagaj bölümünde (kilitli/güvenli bölmede) taşınır."
-  },
-  {
-    "id": 16,
-    "topic": "Patlayıcı ve tehlikeli maddeler",
-    "question": "X-Ray cihazında tehlikeli madde tespit edilirse nasıl bir yol izlenir?",
-    "kind": "Cevap",
-    "answer": "Konveyör bandı durdurulur, bagaj tünel içinde tutulur ve yolcuya dokundurulmaz. Derhal amire ve genel kolluk kuvvetlerine (polis) haber verilir; şüpheli patlayıcı ise çevre emniyeti alınarak bomba imha uzmanı beklenir."
-  },
-  {
-    "id": 17,
-    "topic": "Yolcu ve personel güvenliği",
-    "question": "Yönlendirme görevlisi nasıl davranmalıdır?",
-    "kind": "Not",
-    "answer": "Güler yüzlü (ayrıca nazik, sabırlı, yardımsever ve açık yönlendirici)."
-  }
-];/*__HGSS_NOTES_END__*/
-const bundledNotes=JSON.parse(JSON.stringify(examNotesData));if(Array.isArray(window.__HGSS_REMOTE_NOTES__))examNotesData.splice(0,examNotesData.length,...window.__HGSS_REMOTE_NOTES__.map(x=>JSON.parse(JSON.stringify(x))));
-const defaultContentSnapshot={bank:JSON.parse(JSON.stringify(window.__HGSS_BUNDLED_BANK__||bank)),notes:bundledNotes};
+const examNotesData=Array.isArray(window.__HGSS_REMOTE_NOTES__)?JSON.parse(JSON.stringify(window.__HGSS_REMOTE_NOTES__)):[];
+const defaultContentSnapshot={bank:JSON.parse(JSON.stringify(window.__HGSS_BUNDLED_BANK__||bank))};
 async function saveContentOverrides(){if(!window.__HGSS_CONTENT_SYNC_READY__)throw new Error('GitHub içeriği doğrulanamadı. Sayfayı yenileyip tekrar deneyin.');const payload={action:'save',bank:JSON.parse(JSON.stringify(bank)),notes:JSON.parse(JSON.stringify(examNotesData))};let token=await getSupabaseAccessToken();let r=await fetch(SUPABASE_URL+'/functions/v1/content-sync',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'});if(r.status===401){token=await getSupabaseAccessToken(true);r=await fetch(SUPABASE_URL+'/functions/v1/content-sync',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'})}let d={};try{d=await r.json()}catch{}if(!r.ok||!d.ok)throw new Error(d.error||'GitHub kaydı tamamlanamadı. HTTP '+r.status);try{localStorage.setItem('hg-admin-last-sync',new Date().toISOString())}catch{}return d}
 
-function resetContentOverrides(tab){const source=tab==='bank'?defaultContentSnapshot.bank:defaultContentSnapshot.notes;const target=tab==='bank'?bank:examNotesData;target.splice(0,target.length,...JSON.parse(JSON.stringify(source)))}
+function resetContentOverrides(){bank.splice(0,bank.length,...JSON.parse(JSON.stringify(defaultContentSnapshot.bank)))}
 let state={page:'home',mode:'learn',list:bank.map(q=>q.id),index:0,selected:null,checked:false,answers:{},learningCorrectCount:0,runAnswers:{},runTimes:{},reviewCards:{},reviewDismissed:{},topicStats:{},reviewIndex:0,reviewTotal:0,reviewFlipped:false,markedIndex:0,markedFlipped:false,markedQuestions:{},markedPool:{},markedPage:1,markedSearch:'',markedCategory:'Tümü',dailyRun:false,filter:'Tümü',timer:null,seconds:0,started:false,questionStartedAt:0,optionSeed:1};
 const $=s=>document.querySelector(s);
 function recordTopicResult(q,correct){const key=String(q.id),v=state.topicStats[key]||{correct:0,wrong:0,attempts:0};v.attempts++;if(correct)v.correct++;else v.wrong++;v.lastAt=Date.now();state.topicStats[key]=v}
@@ -179,32 +58,9 @@ function showAdminLogin(){
 function go(page){if(page==='admin'&&!adminUnlocked){state.page='admin';history.pushState({page:'admin'},'','#admin/home');showAdminLogin();return}if(state.started&&state.page==='practice'&&page!=='practice')persist(true);if(page==='review'){state.reviewIndex=0;state.reviewTotal=dueReviewCards().length;state.reviewFlipped=false}state.page=page;if(page==='admin'){adminContentTab='home';adminContentView='list';adminSelectedId=null;pushAdminRoute()}else history.pushState({page},'',`#${page}`);document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
 function current(){return bank.find(q=>q.id===state.list[state.index])}
 function displayOptions(q){let items=q.options.slice(),h=2166136261;for(const ch of String(state.optionSeed||1)+':'+String(q.id)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}let seed=h>>>0;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};for(let i=items.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items.map((o,i)=>({...o,label:String.fromCharCode(65+i)}))}
-function render(){if(state.page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.page==='home')home();else if(state.page==='stats')stats();else if(state.page==='training')training();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='notes')examNotesPage();else if(state.page==='admin')adminPanel();else home()}
+function render(){if(state.page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.page==='home')home();else if(state.page==='stats')stats();else if(state.page==='training')training();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='admin')adminPanel();else home()}
 
 
-function formatExamQuestion(text){return highlightText(text)}
-
-function examNotesPage(){
- const total=examNotesData.length;
- if(!Number.isInteger(state.examNotesIndex))state.examNotesIndex=0;
- state.examNotesIndex=Math.max(0,Math.min(total-1,state.examNotesIndex));
- const index=state.examNotesIndex,n=examNotesData[index];
- const progress=((index+1)/total)*100;
- app.innerHTML=`<div class="eyebrow">HG-722 / SINAV HATIRLATMALARI</div><h1 class="page-title">Sınav Notları</h1>
- <section class="exam-notes-source" role="note" aria-label="Kaynak bilgilendirmesi">
-  <div class="exam-notes-source-content"><span class="exam-notes-source-kicker"><i aria-hidden="true"></i> KAYNAK BİLGİLENDİRMESİ</span>
-  <p>Bu sorular, daha önce sınava katılan kişilerin sınav sonrasında hatırlayarak paylaştığı bilgilerden derlenmiştir. <strong class="exam-notes-guarantee">Soruların gerçek sınavda aynen sorulacağı garanti edilmemektedir.</strong></p></div>
-  <span class="exam-notes-source-glow" aria-hidden="true"></span>
- </section>
- <div class="exam-notes-progress"><div class="exam-notes-progress-meta"><span>NOTLAR</span><b>${index+1} / ${total}</b></div><div class="exam-notes-progress-track"><span style="width:${progress}%"></span></div></div>
- <article class="exam-note-card exam-note-single"><div class="exam-note-card-top"><span class="exam-note-index">SORU ${String(n.id).padStart(2,'0')}</span></div>
- <div class="exam-note-question"><h2>${formatExamQuestion(n.question)}</h2></div>
- <div class="exam-note-answer"><b class="${n.kind==='Cevap'?'answer-label':'note-label'}">${n.kind}:</b><p>${highlightText(n.answer)}</p></div></article>
- <nav class="exam-notes-navigation" aria-label="Notlar arasında gezinme"><button type="button" id="examNotePrev" class="btn btn-secondary" ${index===0?'disabled':''}>← Önceki</button><button type="button" id="examNoteNext" class="btn btn-primary" ${index===total-1?'disabled':''}>Sonraki →</button></nav>
- <div class="exam-notes-endnote">${index===total-1?'Tüm sınav notlarını tamamladın.':'İlerlemeni görmek için Sonraki düğmesini kullanabilirsin.'}</div>`;
- $('#examNotePrev').onclick=()=>{if(state.examNotesIndex>0){state.examNotesIndex--;examNotesPage();window.scrollTo({top:0,behavior:'smooth'})}};
- $('#examNoteNext').onclick=()=>{if(state.examNotesIndex<total-1){state.examNotesIndex++;examNotesPage();window.scrollTo({top:0,behavior:'smooth'})}};
-}
 function learningMap(){
  const groups=topicMapData(),attempts=groups.reduce((n,g)=>n+g.attempts,0),studied=groups.reduce((n,g)=>n+g.coverage,0),weak=groups.filter(g=>g.attempts&&g.rate<80).sort((a,b)=>a.rate-b.rate);
  app.innerHTML='<div class="eyebrow">ÖĞRENME ANALİZİ / GENEL İLERLEME</div><h1 class="page-title">Genel öğrenme haritası</h1><p class="muted">Genel doğru cevap oranını ve çalışma kapsamını takip et.</p><div class="map-summary"><div><strong>'+studied+' / '+bank.length+'</strong><span>ÇALIŞILAN SORU</span></div><div><strong>'+attempts+'</strong><span>TOPLAM YANIT</span></div><div><strong>'+weak.length+'</strong><span>GELİŞİM ALANI</span></div></div><div class="map-legend"><span><i class="good"></i> Güçlü ≥ %80</span><span><i class="mid"></i> Gelişiyor %60–79</span><span><i class="weak"></i> Çalışılmalı < %60</span><span><i class="neutral"></i> Veri yok</span></div><div class="topic-map-grid">'+groups.map(g=>{const st=topicStatus(g);const pct=g.attempts?g.rate:0;return '<article class="topic-map-card '+st.tone+'"><div class="topic-map-top"><span class="topic-dot" style="--topic-color:'+st.color+'"></span><span class="topic-status">'+st.label+'</span></div><h3>'+esc(g.name)+'</h3><div class="topic-rate"><strong>'+ (g.attempts?'%'+g.rate:'—') +'</strong><small>'+g.correct+' doğru · '+g.wrong+' yanlış</small></div><div class="topic-bar"><i style="width:'+pct+'%;--topic-color:'+st.color+'"></i></div><div class="topic-foot"><span>'+g.coverage+' / '+g.total+' soru çalışıldı</span><span>'+g.attempts+' yanıt</span></div><button class="btn '+(g.attempts&&g.rate<80?'btn-primary':'btn-secondary')+' btn-block" data-topic-start="'+g.name.replace(/"/g,'&quot;')+'">Bu konuda çalış ↗</button></article>'}).join('')+'</div>'+(weak.length?'<section class="panel topic-focus"><div class="eyebrow">KİŞİSEL GELİŞİM ODAĞI</div><h2>Öncelikli gelişim alanın</h2><p class="muted small">En düşük başarı oranına sahip konudan başlayarak eksiklerini güçlendir.</p><button class="btn btn-primary btn-block" id="startWeakTopic">En zayıf konuya çalış: '+esc(weak[0].name)+'</button></section>':'<section class="panel topic-focus"><h2>Güzel gidiyorsun!</h2><p class="muted small">'+(attempts?'Çalıştığın konularda başarı oranların güçlü. Düzenli tekrarlarla seviyeni koru.':'Haritan henüz boş. İlk öğrenme oturumundan sonra konu bazlı ilerlemen burada görünecek.')+'</p><button class="btn btn-primary btn-block" id="mapStartTraining">Öğrenmeye başla</button></section>');
@@ -234,7 +90,7 @@ function armAdminIdleTimer(){if(adminIdleTimer)clearTimeout(adminIdleTimer);if(!
 function readAdminSession(){try{const v=JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY)||'null');return v&&Number(v.expiresAt)>Date.now()?v:null}catch{return null}}
 function pushAdminRoute(){saveAdminSession();history.pushState({page:'admin',adminRoute:adminRoute()},'', '#'+adminRoute())}
 function adminNavigate(tab,view='list',id=null){adminContentTab=tab;adminContentView=view;adminSelectedId=id;pushAdminRoute();adminPanel()}
-function restoreAdminRoute(route){const parts=String(route||'').replace(/^#/,'').split('/');if(parts[0]!=='admin')return false;const tab=['home','bank','notes','reports'].includes(parts[1])?parts[1]:'home';adminContentTab=tab;adminContentView=tab==='home'?'list':(parts[2]==='edit'?'edit':'list');adminSelectedId=adminContentView==='edit'&&parts[3]?decodeURIComponent(parts[3]):null;const saved=readAdminSession();if(saved){adminContentSearch=saved.search||'';}return true}
+function restoreAdminRoute(route){const parts=String(route||'').replace(/^#/,'').split('/');if(parts[0]!=='admin')return false;const tab=['home','bank','reports'].includes(parts[1])?parts[1]:'home';adminContentTab=tab;adminContentView=tab==='home'?'list':(parts[2]==='edit'?'edit':'list');adminSelectedId=adminContentView==='edit'&&parts[3]?decodeURIComponent(parts[3]):null;const saved=readAdminSession();if(saved){adminContentSearch=saved.search||'';}return true}
 app.addEventListener('click',e=>{const crumb=e.target.closest('[data-admin-crumb]');if(crumb)adminNavigate(crumb.dataset.adminCrumb,'list',null)});
 function touchAdminSession(){if(!adminUnlocked)return;const session=readAdminSession();if(!session){clearAdminSession();state.page='admin';showAdminLogin();return}saveAdminSession();armAdminIdleTimer()}
 ['pointerdown','touchstart','keydown','click','input'].forEach(type=>window.addEventListener(type,()=>{if(adminUnlocked)touchAdminSession()},{passive:true}));
@@ -282,10 +138,10 @@ function adminPanel(){
  if(!db){app.innerHTML='<div class="panel"><h2>Yönetim verisi kullanılamıyor</h2><p class="muted">Yerel veri modülü yüklenemedi.</p></div>';return}
  const user=db.currentUser();
  if(!user||user.role!=='admin'){app.innerHTML='<div class="panel admin-denied"><div class="eyebrow">YETKİLİ ERİŞİMİ GEREKLİ</div><h1>Yönetim erişimi gerekli</h1><p class="muted">Bu ekran yalnızca Yönetici rolündeki yerel profil için gösterilir.</p><button class="btn btn-secondary" id="adminHome">Kontrol merkezine dön</button></div>';$('#adminHome').onclick=()=>go('home');return}
- const isBank=adminContentTab==='bank',data=isBank?bank:examNotesData;
- const label=isBank?'Soru Havuzu':adminContentTab==='reports'?'Hatalı Soru Bildirimleri':'Sınav Notları',count=data.length;
+ const isBank=true,data=bank;
+ const label='Soru Havuzu',count=data.length;
  const safe=esc;
- const categoryKey=isBank?'bank':'notes';
+ const categoryKey='bank';
   const filtered=data.filter(item=>{
   const hay=[item.question,item.answer,item.explanation,item.kind,...(item.options||[]).map(o=>o.text)].filter(Boolean).join(' ');
   return hay.toLocaleLowerCase('tr').includes(adminContentSearch.toLocaleLowerCase('tr'));
@@ -298,12 +154,12 @@ function adminPanel(){
  '.adm-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 2px}.adm-breadcrumb button{border:0;background:transparent;color:var(--accent,#6eb5ff);font:inherit;font-weight:700;padding:4px 0;cursor:pointer}.adm-breadcrumb-current{font-weight:700;color:var(--text)}'+
  '.adm-wrap{display:grid;gap:16px}.adm-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.adm-hero h1{margin:4px 0 6px}.adm-sub{margin:0;max-width:620px}.adm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.adm-card{border:1px solid var(--line,rgba(148,163,184,.22));border-radius:17px;padding:18px;background:var(--surface,rgba(255,255,255,.025));color:inherit;text-align:left;display:flex;flex-direction:column;gap:9px;min-width:0;cursor:pointer;transition:border-color .18s,transform .18s}.adm-card:active{transform:scale(.99)}.adm-card:hover{border-color:var(--accent,#70d9d0)}.adm-card-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(76,184,200,.12);color:#54bdc8;font-size:21px}.adm-card.notes .adm-card-icon{background:rgba(69,185,139,.12);color:#45b98b}.adm-card strong{font-size:16px}.adm-count{font-size:28px;font-weight:800;letter-spacing:-1px}.adm-card small,.adm-muted{color:var(--muted,#91a0b4)}.adm-card-link{font-size:12px;font-weight:700;color:var(--accent,#70d9d0);margin-top:3px}.adm-section-title{font-size:15px;margin:0 0 4px}.adm-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.adm-tool{border:1px solid var(--line,rgba(148,163,184,.2));border-radius:13px;padding:13px;display:flex;align-items:center;gap:11px;background:transparent;color:inherit;text-align:left;min-width:0}.adm-tool-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--surface-2,rgba(255,255,255,.05));font-size:17px;flex:0 0 auto}.adm-tool b{display:block;font-size:13px}.adm-tool small{display:block;color:var(--muted,#91a0b4);font-size:11px;margin-top:3px;line-height:1.4}.adm-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.adm-filters{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:9px}.adm-field{width:100%;box-sizing:border-box;border:1px solid var(--line,rgba(148,163,184,.24));border-radius:12px;padding:12px;background:var(--surface-2,rgba(255,255,255,.04));color:inherit;font:inherit;min-width:0}.adm-items{display:grid;gap:9px}.adm-pagination{display:flex;align-items:center;justify-content:center;gap:14px;padding-top:8px}.adm-pagination span{font-size:12px;font-weight:800;color:var(--muted,#91a0b4);font-variant-numeric:tabular-nums}.adm-pagination .btn{min-width:112px}.adm-item{border:1px solid var(--line,rgba(148,163,184,.2));border-radius:14px;padding:14px;display:grid;gap:10px;background:var(--surface,rgba(255,255,255,.02))}.adm-item-top,.adm-item-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}.adm-item h3{font-size:14px;line-height:1.5;margin:0;font-weight:650}.adm-item-meta{font-size:11px;color:var(--muted,#91a0b4)}.adm-item-actions{justify-content:flex-end;border-top:1px solid var(--line,rgba(148,163,184,.14));padding-top:11px;gap:9px}.adm-action-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:104px;min-height:42px;padding:8px 13px;border:1px solid transparent;border-radius:11px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:transform .16s ease,filter .16s ease,background .16s ease}.adm-action-btn:active{transform:scale(.96)}.adm-action-btn svg{width:17px;height:17px;flex:0 0 auto;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.adm-action-btn.edit{color:#75c8ff;background:rgba(53,151,224,.15);border-color:rgba(83,173,239,.34)}.adm-action-btn.delete{color:#ff9292;background:rgba(225,75,75,.14);border-color:rgba(238,105,105,.35)}.adm-action-btn:hover{filter:brightness(1.14)}body.light .adm-action-btn.edit{color:#176da9;background:#e8f4fc;border-color:#b8d9ef}body.light .adm-action-btn.delete{color:#b52f3a;background:#fff0f0;border-color:#f1c1c4}@media(max-width:380px){.adm-action-btn{min-width:0;flex:1;padding:8px 9px}}.adm-editor{display:grid;gap:14px}.adm-editor .adm-field{margin-top:6px}.adm-editor label{display:block;font-size:12px;font-weight:700;color:var(--text,#e8eef6)}.adm-editor textarea{resize:vertical;line-height:1.55}.adm-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.adm-editor-actions{display:flex;gap:9px;flex-wrap:wrap}.adm-editor-actions .btn{flex:1 1 140px}.adm-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.adm-option-label{display:flex;align-items:center;gap:8px}.adm-option-label span{font-weight:800;color:var(--accent,#70d9d0);min-width:16px}.adm-advanced{border:1px solid var(--line,rgba(148,163,184,.2));border-radius:13px;padding:13px}.adm-advanced summary{font-weight:700;font-size:13px;cursor:pointer}.adm-advanced-body{display:grid;gap:10px;padding-top:13px}.adm-export-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.adm-export-grid .btn{width:100%}.adm-empty{padding:24px 12px;text-align:center;color:var(--muted,#91a0b4)}.adm-pill{font-size:10px;padding:5px 8px;border-radius:20px;background:rgba(76,184,200,.12);color:#55bdc9;font-weight:800}.adm-pill.answer{background:rgba(69,185,139,.12);color:#45b98b}@media(max-width:600px){.adm-grid{gap:9px}.adm-card{padding:14px}.adm-count{font-size:25px}.adm-tools{grid-template-columns:1fr}.adm-filters{grid-template-columns:1fr}.adm-editor-grid,.adm-options{grid-template-columns:1fr}.adm-hero{align-items:center}.adm-hero .admin-role{display:none}}'+
  '</style>';
- const crumb='<nav class="adm-breadcrumb" aria-label="Yönetim konumu"><button type="button" data-admin-crumb="home">Yönetim</button>'+(adminContentTab!=='home'?'<span>›</span><button type="button" data-admin-crumb="'+adminContentTab+'">'+(adminContentTab==='bank'?'Soru Havuzu':adminContentTab==='reports'?'Hatalı Soru Bildirimleri':'Sınav Notları')+'</button>':'')+(adminContentView==='edit'?'<span>›</span><span class="adm-breadcrumb-current">Soru Düzenle</span>':'')+'</nav>';const top=crumb+'<div class="adm-hero"><div><div class="eyebrow">HGSS / YÖNETİM</div><h1 class="page-title">'+(adminContentTab==='home'?'İçerik yönetimi':label)+'</h1><p class="muted adm-sub">'+(adminContentTab==='home'?'Soru havuzunu ve sınav notlarını kolayca düzenle.':'Kayıtlarını ara, incele ve düzenle.')+'</p></div><span class="admin-role">YÖNETİCİ</span></div>';
+ const crumb='<nav class="adm-breadcrumb" aria-label="Yönetim konumu"><button type="button" data-admin-crumb="home">Yönetim</button>'+(adminContentTab!=='home'?'<span>›</span><button type="button" data-admin-crumb="'+adminContentTab+'">'+(adminContentTab==='bank'?'Soru Havuzu':'Hatalı Soru Bildirimleri')+'</button>':'')+(adminContentView==='edit'?'<span>›</span><span class="adm-breadcrumb-current">Soru Düzenle</span>':'')+'</nav>';const top=crumb+'<div class="adm-hero"><div><div class="eyebrow">HGSS / YÖNETİM</div><h1 class="page-title">'+(adminContentTab==='home'?'İçerik yönetimi':label)+'</h1><p class="muted adm-sub">'+(adminContentTab==='home'?'Soru havuzunu kolayca düzenle.':'Kayıtlarını ara, incele ve düzenle.')+'</p></div><span class="admin-role">YÖNETİCİ</span></div>';
  if(adminContentTab==='home'){
   app.innerHTML=styles+'<div class="adm-wrap">'+top+
    '<div class="adm-grid">'+
    '<button type="button" class="adm-card" data-open-content="bank"><span class="adm-card-icon">▤</span><strong>Soru Havuzu</strong><span class="adm-count">'+bank.length.toLocaleString('tr-TR')+'</span><small>Toplam soru</small><span class="adm-card-link">Soruları yönet →</span></button>'+
-   '<button type="button" class="adm-card notes" data-open-content="notes"><span class="adm-card-icon">▧</span><strong>Sınav Notları</strong><span class="adm-count">'+examNotesData.length.toLocaleString('tr-TR')+'</span><small>Toplam not</small><span class="adm-card-link">Notları yönet →</span></button>'+
+   '
    '<button type="button" class="adm-card" data-open-reports><span class="adm-card-icon">⚑</span><strong>Hatalı Soru Bildirimleri</strong><span class="adm-count">↗</span><small>Kullanıcı bildirimlerini incele</small><span class="adm-card-link">Bildirimleri kontrol et →</span></button>'+
    '</div>'+
    '<section class="panel" id="adminSystemStatus"><div class="adm-list-head"><div><h2 class="adm-section-title">Güvenlik ve Sistem Durumu</h2></div><button type="button" class="btn btn-secondary" id="adminSystemRefresh">Bağlantıyı kontrol et</button></div>'+
@@ -313,14 +169,12 @@ function adminPanel(){
    '<section class="panel"><h2 class="adm-section-title">Yedekleme ve yayınlama</h2><p class="muted small">İçeriklerini cihazına indir veya tüm kullanıcılar için yayınlanmaya hazırla.</p><div class="adm-tools">'+
    '<button type="button" class="adm-tool" data-export="bank-json"><span class="adm-tool-icon">↓</span><span><b>Soru havuzu JSON</b><small>Soru verilerini indir</small></span></button>'+
    '<button type="button" class="adm-tool" data-export="bank-pdf"><span class="adm-tool-icon">▤</span><span><b>Soru havuzu PDF</b><small>Yazdır veya PDF kaydet</small></span></button>'+
-   '<button type="button" class="adm-tool" data-export="notes-json"><span class="adm-tool-icon">↓</span><span><b>Sınav notları JSON</b><small>Not verilerini indir</small></span></button>'+
-   '<button type="button" class="adm-tool" data-export="notes-pdf"><span class="adm-tool-icon">▤</span><span><b>Sınav notları PDF</b><small>Yazdır veya PDF kaydet</small></span></button>'+
-   '</div><div class="adm-export-grid" style="margin-top:12px">'+
+   '''</div><div class="adm-export-grid" style="margin-top:12px">'+
    '<button type="button" class="btn btn-primary" id="adminFullBackup">↓ Tüm verileri yedekle</button>'+
    '<button type="button" class="btn btn-secondary" id="adminImportBackup">↑ Yedekten geri yükle</button>'+
    '<input type="file" id="adminBackupFile" accept=".json,application/json" hidden>'+
-   '</div><p class="muted small" style="margin:8px 0 0">Tam yedek; soru havuzunu ve sınav notlarını tek JSON dosyasında saklar. Geri yükleme mevcut iki havuzu değiştirir ve GitHub’a kaydeder.</p><div style="margin-top:13px"><p class="muted small" style="margin:8px 0 0">Soru ve not havuzundaki değişiklikler kaydedildiğinde GitHub deposuna otomatik eşitlenir.</p></div></section>'+
-   '<details class="adm-advanced"><summary>Gelişmiş işlemler</summary><div class="adm-advanced-body"><p class="muted small">Bir havuzu ilk hâline döndürmek, o havuzdaki yerel ekleme, düzenleme ve silmeleri kaldırır.</p><div class="adm-export-grid"><button class="btn btn-secondary" type="button" data-reset="bank">Soru havuzunu sıfırla</button><button class="btn btn-secondary" type="button" data-reset="notes">Notları sıfırla</button></div></div></details>'+
+   '</div><p class="muted small" style="margin:8px 0 0">Yedek; soru havuzunu tek JSON dosyasında saklar. Geri yükleme soru havuzunu değiştirir ve GitHub’a kaydeder.</p><div style="margin-top:13px"><p class="muted small" style="margin:8px 0 0">Soru havuzundaki değişiklikler kaydedildiğinde GitHub deposuna otomatik eşitlenir.</p></div></section>'+
+   '<details class="adm-advanced"><summary>Gelişmiş işlemler</summary><div class="adm-advanced-body"><p class="muted small">Bir havuzu ilk hâline döndürmek, o havuzdaki yerel ekleme, düzenleme ve silmeleri kaldırır.</p><div class="adm-export-grid"><button class="btn btn-secondary" type="button" data-reset="bank">Soru havuzunu sıfırla</button></div></div></details>'+
    '<section class="panel"><div class="adm-list-head"><div><h2 class="adm-section-title">İşlem geçmişi</h2><span class="muted small">Son yönetim işlemleri bu cihazda saklanır.</span></div><button type="button" class="btn btn-secondary" id="adminClearHistory">Geçmişi temizle</button></div><div style="display:grid;gap:10px;margin-top:12px">'+(adminHistoryRead().length?adminHistoryRead().slice(0,20).map(entry=>'<div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:9px"><span style="min-width:0"><b style="font-size:12px">'+safe(adminHistoryLabel(entry))+'</b><small class="adm-muted" style="display:block;overflow-wrap:anywhere">'+safe(entry.question||entry.detail||((entry.tab==='bank'?'Soru Havuzu':'Sınav Notları')+' · #'+entry.recordId))+'</small></span><small class="adm-muted" style="white-space:nowrap">'+safe(adminFormatDate(entry.at))+'</small></div>').join(''):'<p class="adm-muted small">Henüz işlem kaydı yok.</p>')+'</div></section>'+'</div>';
   app.querySelectorAll('[data-open-content]').forEach(btn=>btn.onclick=()=>{adminContentSearch='';adminNavigate(btn.dataset.openContent,'list',null)});
   const openReports=$('[data-open-reports]');if(openReports)openReports.onclick=()=>adminNavigate('reports','list',null);
@@ -422,7 +276,7 @@ function adminPanel(){
    }
   };
  }
- app.querySelectorAll('[data-reset]').forEach(btn=>btn.onclick=async()=>{const tab=btn.dataset.reset,label=tab==='bank'?'soru havuzunu':'sınav notlarını',target=tab==='bank'?bank:examNotesData,before=JSON.parse(JSON.stringify(target));if(!confirm('Tüm '+label+' varsayılan ilk hâline döndürülecek. Devam edilsin mi?'))return;resetContentOverrides(tab);try{await saveContentOverrides();adminHistoryLog('reset',tab,{id:'—',question:''},label);adminNavigate('home','list',null)}catch(e){target.splice(0,target.length,...before);alert('GitHub kaydı başarısız; sıfırlama geri alındı. '+e.message)}});
+ app.querySelectorAll('[data-reset]').forEach(btn=>btn.onclick=async()=>{const tab=btn.dataset.reset,label='soru havuzunu',target=bank,before=JSON.parse(JSON.stringify(target));if(!confirm('Tüm '+label+' varsayılan ilk hâline döndürülecek. Devam edilsin mi?'))return;resetContentOverrides();try{await saveContentOverrides();adminHistoryLog('reset',tab,{id:'—',question:''},label);adminNavigate('home','list',null)}catch(e){target.splice(0,target.length,...before);alert('GitHub kaydı başarısız; sıfırlama geri alındı. '+e.message)}});
 }
 function badgeDefinitions(){let answered=doneCount(),topics=topicMapData(),mastered=topics.filter(g=>g.attempts>=5&&g.rate>=80).length;return [{icon:'✈',name:'İlk Adım',desc:'İlk 5 sorunu cevapla',ok:answered>=5},{icon:'◈',name:'25 Soru',desc:'25 farklı soruyu cevapla',ok:answered>=25},{icon:'◆',name:'100 Soru',desc:'100 farklı soruyu cevapla',ok:answered>=100},{icon:'★',name:'250 Soru',desc:'250 farklı soruyu cevapla',ok:answered>=250},{icon:'◎',name:'Güçlü Başlangıç',desc:'En az 5 soru yanıtla ve güçlü başarıya ulaş',ok:answered>=5&&mastered>=1}]}
 function chooseQuestionCount(){
@@ -452,10 +306,9 @@ function home(){
   }
  }catch{}
  const hasResume=!!resumeSession;
- app.innerHTML='<section class="learning-launch-card home-learning-launch-card"><div class="learning-launch-copy"><span class="learning-mode-label"><i></i> HGSS / HG-722</span><h2>Soru havuzunu<br><em>keşfet.</em></h2><p>Konu bazlı sorularla çalış, cevaplarını değerlendir ve gelişimini takip et.</p><div class="home-action-stack">'+(hasResume?'<button class="btn btn-primary btn-block home-resume-btn" id="resumeHome">↗ Kaldığın yerden devam et</button>':'')+'<button class="btn btn-secondary btn-block home-new-btn" id="newHome">＋ Yeni çalışma başlat</button></div></div> <div class="learning-launch-art" aria-hidden="true">   <svg viewBox="0 0 190 172" role="img">    <defs><linearGradient id="learnShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#70e5d0"/><stop offset="1" stop-color="#319fc1"/></linearGradient><linearGradient id="learnPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7ffff"/><stop offset="1" stop-color="#dceef0"/></linearGradient></defs>    <circle cx="105" cy="83" r="69" fill="#6ce3d2" opacity=".07"/><circle cx="105" cy="83" r="55" fill="none" stroke="#7de4d5" stroke-dasharray="3 7" opacity=".3"/>    <g transform="translate(39 20) rotate(-7 53 65)"><rect x="7" y="5" width="102" height="133" rx="13" fill="#071827" stroke="#5fc9c6" stroke-width="2"/><rect x="16" y="14" width="84" height="115" rx="8" fill="url(#learnPaper)"/><rect x="42" y="9" width="32" height="5" rx="2.5" fill="#7ed9d0"/>     <rect x="27" y="29" width="61" height="8" rx="3" fill="#b8d7dc"/><path d="m28 53 5 5 9-11m9 7h33M28 77l5 5 9-11m9 7h33M28 101l5 5 9-11m9 7h25" fill="none" stroke="#258f91" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>    </g>    <g transform="translate(108 86)"><circle cx="28" cy="28" r="29" fill="#102f43" stroke="#65d8ca" stroke-width="2"/><path d="M28 7 45 14v13c0 13-8 22-17 27-9-5-17-14-17-27V14z" fill="url(#learnShield)"/><path d="m19 28 6 6 13-14" fill="none" stroke="#0e3442" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>    <path d="m14 47 20-7-8 9 16 4-2 4-17-3-6 8-3-1 3-10-6-2z" fill="#9ce9df" opacity=".8"/>    <circle cx="157" cy="25" r="4" fill="#7be1d2"/><circle cx="24" cy="132" r="3" fill="#7be1d2" opacity=".7"/>   </svg>   <span class="learning-art-caption">HG-722 <i>•</i> ÖĞREN VE GELİŞ</span>  </div>  <span class="learning-card-corner" aria-hidden="true">✦</span></section><section class="home-notes-promo" aria-label="Sınav notları"><div class="home-notes-promo-copy"><span class="home-notes-promo-kicker">SINAVA DAİR PAYLAŞIMLAR</span><p>Sınava katılan kişilerin sınav sonrasında hatırlayarak paylaştığı bilgilerden derlenen notlar bölümü</p><button type="button" class="home-notes-promo-button" id="homeNotes">SINAV NOTLARI <span aria-hidden="true">→</span></button></div><div class="home-notes-promo-art" aria-hidden="true"><svg viewBox="0 0 190 172"><defs><linearGradient id="notesBook" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7ffff"/><stop offset="1" stop-color="#cfe8ef"/></linearGradient><linearGradient id="notesCover" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#72e5d0"/><stop offset="1" stop-color="#319fc1"/></linearGradient></defs><circle cx="100" cy="83" r="68" fill="#6ce3d2" opacity=".07"/><circle cx="100" cy="83" r="55" fill="none" stroke="#7de4d5" stroke-dasharray="3 7" opacity=".32"/><g transform="translate(25 38) rotate(-7 68 48)"><path d="M14 9Q49-1 70 15v91Q47 80 14 92Z" fill="url(#notesCover)" stroke="#75dfd2" stroke-width="2"/><path d="M70 15Q94-1 128 9v83Q94 80 70 106Z" fill="url(#notesBook)" stroke="#b7d9df" stroke-width="2"/><path d="M70 15v91" stroke="#248d91" stroke-width="3"/><path d="M27 25q20-6 34 3M27 42q20-6 34 3M27 59q20-6 34 3M84 27q19-7 32-3M84 44q19-7 32-3M84 61q19-7 32-3" fill="none" stroke="#278f96" stroke-width="3" stroke-linecap="round" opacity=".72"/><path d="m91 76 7 7 14-16" fill="none" stroke="#279d8e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><path d="m15 48 18-7-7 9 14 4-2 4-15-3-5 8-3-1 2-10-5-2z" fill="#9ce9df" opacity=".85"/><circle cx="157" cy="25" r="4" fill="#7be1d2"/><circle cx="24" cy="132" r="3" fill="#7be1d2" opacity=".7"/><path d="m151 116 4 4 8-9" fill="none" stroke="#83e5d5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="home-notes-art-caption">HG-722 <i>•</i> SINAV NOTLARI</span></div><span class="home-notes-promo-shine" aria-hidden="true"></span></section><section class="panel exam-info-card" role="note" aria-label="Önemli bilgilendirme"><span class="exam-info-glow" aria-hidden="true"></span><div class="exam-info-copy"><div class="exam-info-kicker">BİLGİLENDİRME</div><p>Sorular; eğitim sürecinde işlenen konular ve daha önce sınava giren kişilerin hatırlayarak paylaştığı sorular esas alınarak hazırlanmıştır.</p><strong class="exam-info-warning">Gerçek sınavda farklı sorularla karşılaşabilirsiniz.</strong></div></section><section class="panel how-to-card" aria-label="Nasıl ilerleyeceksin?"><div class="how-to-kicker">ÇALIŞMA REHBERİ</div><h3>Nasıl ilerleyeceksin?</h3><p class="how-to-description">Soruları çöz, her yanıtın ardından açıklamaları incele. Daha sonra gözatmak istediğiniz sorular için <span class="how-to-action-word">“Soruyu işaretle”</span> butonuna tıklayabilirsiniz.</p><p class="how-to-reminder"><span class="how-to-reminder-mark" aria-hidden="true">✓</span><strong>Zorlandığın sorular otomatik olarak tekrar kartlarına eklenir.</strong></p><button class="btn btn-secondary btn-block" id="homeTopics">Konulara göz at</button></section>';
+ app.innerHTML='<section class="learning-launch-card home-learning-launch-card"><div class="learning-launch-copy"><span class="learning-mode-label"><i></i> HGSS / HG-722</span><h2>Soru havuzunu<br><em>keşfet.</em></h2><p>Konu bazlı sorularla çalış, cevaplarını değerlendir ve gelişimini takip et.</p><div class="home-action-stack">'+(hasResume?'<button class="btn btn-primary btn-block home-resume-btn" id="resumeHome">↗ Kaldığın yerden devam et</button>':'')+'<button class="btn btn-secondary btn-block home-new-btn" id="newHome">＋ Yeni çalışma başlat</button></div></div> <div class="learning-launch-art" aria-hidden="true">   <svg viewBox="0 0 190 172" role="img">    <defs><linearGradient id="learnShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#70e5d0"/><stop offset="1" stop-color="#319fc1"/></linearGradient><linearGradient id="learnPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7ffff"/><stop offset="1" stop-color="#dceef0"/></linearGradient></defs>    <circle cx="105" cy="83" r="69" fill="#6ce3d2" opacity=".07"/><circle cx="105" cy="83" r="55" fill="none" stroke="#7de4d5" stroke-dasharray="3 7" opacity=".3"/>    <g transform="translate(39 20) rotate(-7 53 65)"><rect x="7" y="5" width="102" height="133" rx="13" fill="#071827" stroke="#5fc9c6" stroke-width="2"/><rect x="16" y="14" width="84" height="115" rx="8" fill="url(#learnPaper)"/><rect x="42" y="9" width="32" height="5" rx="2.5" fill="#7ed9d0"/>     <rect x="27" y="29" width="61" height="8" rx="3" fill="#b8d7dc"/><path d="m28 53 5 5 9-11m9 7h33M28 77l5 5 9-11m9 7h33M28 101l5 5 9-11m9 7h25" fill="none" stroke="#258f91" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>    </g>    <g transform="translate(108 86)"><circle cx="28" cy="28" r="29" fill="#102f43" stroke="#65d8ca" stroke-width="2"/><path d="M28 7 45 14v13c0 13-8 22-17 27-9-5-17-14-17-27V14z" fill="url(#learnShield)"/><path d="m19 28 6 6 13-14" fill="none" stroke="#0e3442" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>    <path d="m14 47 20-7-8 9 16 4-2 4-17-3-6 8-3-1 3-10-6-2z" fill="#9ce9df" opacity=".8"/>    <circle cx="157" cy="25" r="4" fill="#7be1d2"/><circle cx="24" cy="132" r="3" fill="#7be1d2" opacity=".7"/>   </svg>   <span class="learning-art-caption">HG-722 <i>•</i> ÖĞREN VE GELİŞ</span>  </div>  <span class="learning-card-corner" aria-hidden="true">✦</span></section><section class="panel exam-info-card" role="note" aria-label="Önemli bilgilendirme"><span class="exam-info-glow" aria-hidden="true"></span><div class="exam-info-copy"><div class="exam-info-kicker">BİLGİLENDİRME</div><p>Sorular; eğitim sürecinde işlenen konular ve daha önce sınava giren kişilerin hatırlayarak paylaştığı sorular esas alınarak hazırlanmıştır.</p><strong class="exam-info-warning">Gerçek sınavda farklı sorularla karşılaşabilirsiniz.</strong></div></section><section class="panel how-to-card" aria-label="Nasıl ilerleyeceksin?"><div class="how-to-kicker">ÇALIŞMA REHBERİ</div><h3>Nasıl ilerleyeceksin?</h3><p class="how-to-description">Soruları çöz, her yanıtın ardından açıklamaları incele. Daha sonra gözatmak istediğiniz sorular için <span class="how-to-action-word">“Soruyu işaretle”</span> butonuna tıklayabilirsiniz.</p><p class="how-to-reminder"><span class="how-to-reminder-mark" aria-hidden="true">✓</span><strong>Zorlandığın sorular otomatik olarak tekrar kartlarına eklenir.</strong></p><button class="btn btn-secondary btn-block" id="homeTopics">Konulara göz at</button></section>';
  $('#newHome').onclick=()=>chooseQuestionCount();
  $('#homeTopics').onclick=()=>go('training');
- $('#homeNotes').onclick=()=>go('notes');
  if(hasResume)$('#resumeHome').onclick=()=>{
   const session=resumeSession;
   if(state.timer)clearInterval(state.timer);
@@ -665,7 +518,7 @@ function result(){
  if(themeBtn)themeBtn.addEventListener('click',()=>{const light=!document.body.classList.contains('light');applyTheme(light);try{localStorage.setItem('hg-theme',light?'light':'dark')}catch{}});
 
 // Restore the current application section from the URL after refresh; hash routing works on GitHub Pages.
-const validPages=['home','stats','training','practice','result','review','marked','notes','admin'];
+const validPages=['home','stats','training','practice','result','review','marked','admin'];
 const initialRoute=location.hash.replace(/^#/,'');
 const initialPage=initialRoute.split('/')[0];
 if(validPages.includes(initialPage))state.page=initialPage;
