@@ -1303,5 +1303,34 @@ window.QUESTION_BANK = [
     ],
     "answer": "E",
     "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
+    "id": 46,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "10 Ağustos 2006 tarihinde İngiltere'de ortaya çıkarılan terör planının sivil havacılık güvenliği açısından en önemli sonucu aşağıdakilerden hangisi olmuştur?",
+    "options": [
+      {
+        "key": "A",
+        "text": "X-ray cihazlarının kullanımının kaldırılması"
+      },
+      {
+        "key": "B",
+        "text": "Yolcuların el bagajında taşınan sıvılara yönelik kısıtlamaların getirilmesi"
+      },
+      {
+        "key": "C",
+        "text": "Kabin bagajlarının tamamen yasaklanması"
+      },
+      {
+        "key": "D",
+        "text": "Patlayıcı tespit köpeklerinin zorunlu hale getirilmesi"
+      },
+      {
+        "key": "E",
+        "text": "Duty Free satışlarının durdurulması"
+      }
+    ],
+    "answer": "B",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
   }
 ];
