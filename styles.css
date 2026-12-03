@@ -1307,6 +1307,328 @@ body.light .progress-overview-card .progress-stats-grid .stat-success strong{col
 body.light .how-to-card{background:linear-gradient(135deg,#17384b 0%,#1b5360 100%);border-color:#65b6b055;box-shadow:0 8px 22px #17334a18}
 @media(max-width:520px){.how-to-card{padding:18px 16px}.how-to-card h3{font-size:16px}.how-to-description{font-size:12.5px}.how-to-reminder{font-size:12px;padding:9px 10px}.how-to-card #homeTopics{max-width:none}}
 
+/* Sınav Notları — kaynak bilgilendirme kartı */
+.exam-notes-source{display:flex;align-items:flex-start;gap:14px;position:relative;overflow:hidden;padding:19px 18px;margin:17px 0 16px;border:1px solid #d9b66b55;border-radius:19px;background:linear-gradient(125deg,#2c3440 0%,#202d3b 58%,#243b43 100%);box-shadow:0 12px 30px #02071230}
+.exam-notes-source:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#f3cf83,#d9a94e)}
+.exam-notes-source-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #f2cc7a66;border-radius:11px;background:#f2cc7a18;color:#f5d28e;font:800 18px Manrope}
+.exam-notes-source-content{min-width:0}
+.exam-notes-source-kicker{display:block;color:#f0ca7d;font-size:10px;font-weight:800;letter-spacing:1.5px;margin:1px 0 7px}
+.exam-notes-source h2{font:800 15px Manrope;color:#f7f3e9;margin:0 0 8px}
+.exam-notes-source p{font:500 12px/1.7 'DM Sans',sans-serif;color:#d8e0e8;margin:0}
+.exam-notes-empty{text-align:center;padding:27px 18px}
+.exam-notes-empty-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:15px;background:#54d6bd14;color:var(--accent);font-size:25px}
+.exam-notes-empty h2{font:800 16px Manrope;margin:0 0 7px}
+.exam-notes-empty p{font-size:12px;line-height:1.6;margin:0}
+body.light .exam-notes-source{background:linear-gradient(125deg,#fffaf0,#f7f4ec 58%,#eef7f5);border-color:#d9b66b88;box-shadow:0 10px 25px #28384a12}
+body.light .exam-notes-source h2{color:#243246}
+body.light .exam-notes-source p{color:#536276}
+@media(max-width:420px){.exam-notes-source{gap:11px;padding:16px 14px}.exam-notes-source-icon{flex-basis:31px;width:31px;height:31px}}
+
+
+/* Compact, semantic icons for homepage progress metrics */
+.progress-overview-card .progress-stats-grid .stat .progress-stat-icon{display:grid;place-items:center;width:30px;height:30px;margin:0 0 7px;border:1px solid rgba(91,190,190,.22);border-radius:10px;background:rgba(69,190,177,.09);color:#65cfc1}
+.progress-overview-card .progress-stats-grid .stat .progress-stat-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.progress-overview-card .progress-stats-grid .stat-success .progress-stat-icon{color:#78e0cf;border-color:#63d8c44a;background:rgba(56,189,165,.13)}
+body.light .progress-overview-card .progress-stats-grid .stat .progress-stat-icon{color:#168e83;border-color:rgba(22,142,131,.2);background:rgba(22,142,131,.07)}
+
+
+/* Featured Sınav Notları shortcut in study tools */
+.bottom-nav.open .nav-item-featured{position:relative;display:grid;grid-template-columns:30px 1fr auto;align-items:center;justify-content:initial;gap:10px;min-height:48px;padding:5px 12px;text-align:left;color:#f1d99a;background:linear-gradient(100deg,rgba(202,157,70,.18),rgba(202,157,70,.055));border:1px solid rgba(218,178,98,.34);box-shadow:inset 3px 0 0 #d5ad61,0 4px 14px rgba(0,0,0,.08)}
+.bottom-nav.open .nav-item-featured span{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(213,173,97,.16);font-size:19px;color:#e6c77f}
+.bottom-nav.open .nav-item-featured small{font-size:11px;font-weight:800;letter-spacing:.15px;color:inherit}
+.bottom-nav.open .nav-item-featured i{font-style:normal;font-size:8px;font-weight:900;letter-spacing:.8px;padding:4px 6px;border-radius:20px;color:#17202a;background:#e2c27b}
+.bottom-nav.open .nav-item-featured.active{background:linear-gradient(100deg,rgba(202,157,70,.28),rgba(202,157,70,.1));border-color:rgba(218,178,98,.62);color:#ffe5a6}
+body.light .bottom-nav.open .nav-item-featured{color:#78551c;background:linear-gradient(100deg,rgba(202,157,70,.16),rgba(202,157,70,.045));border-color:rgba(169,125,45,.32)}
+body.light .bottom-nav.open .nav-item-featured span{color:#98702b;background:rgba(202,157,70,.14)}
+body.light .bottom-nav.open .nav-item-featured i{color:#fff;background:#98702b}
+
+
+/* Homepage hero adopts the Learning Center launch-card design */
+.home-learning-launch-card{display:block;position:relative;min-height:270px;margin:0 0 16px;padding:22px 18px 82px;cursor:default}
+.home-learning-launch-card .learning-launch-copy{position:static}
+.home-learning-launch-card .learning-mode-label,.home-learning-launch-card .learning-launch-copy h2,.home-learning-launch-card .learning-launch-copy p{position:relative;z-index:2;max-width:64%}
+.home-learning-launch-card .learning-launch-copy h2{margin-top:14px}
+.home-learning-launch-card .learning-launch-copy p{max-width:62%}
+.home-learning-launch-card .home-action-stack{position:absolute;z-index:3;left:18px;right:18px;bottom:17px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;margin:0;gap:10px}
+.home-learning-launch-card .home-action-stack .btn{box-sizing:border-box;min-width:0;width:100%;min-height:48px;padding:9px 7px;white-space:nowrap;text-align:center;justify-content:center;line-height:1.15;font-size:clamp(10px,2.8vw,12px);font-weight:850;letter-spacing:-.2px}
+.home-learning-launch-card .learning-launch-art{position:absolute;z-index:1;right:8px;top:16px;width:39%;max-width:185px;align-self:auto;pointer-events:none}
+@media(max-width:390px){.home-learning-launch-card{min-height:280px;padding:18px 14px 78px}.home-learning-launch-card .learning-launch-copy h2{font-size:27px}.home-learning-launch-card .learning-launch-copy p{font-size:10px;max-width:62%}.home-learning-launch-card .learning-launch-art{right:4px;top:24px;width:36%}.home-learning-launch-card .home-action-stack{left:14px;right:14px;bottom:14px;gap:7px}.home-learning-launch-card .home-action-stack .btn{min-height:46px;padding:8px 4px;font-size:clamp(9px,2.7vw,11px);letter-spacing:-.25px}}
+
+
+/* Complete light-theme card system: consistent surfaces and readable contrast */
+body.light :is(.stat,.panel,.home-tip,.resume-panel,.daily-panel,.badges-panel,.profile-card,.repeat-panel,.topic-map-card,.training-banner,.launch-card,.mode-card,.journey-card,.pending-intro,.pending-home-card,.pending-exam-card,.pending-guidance,.exam-setup-modern,.exam-duration-modern,.exam-setup-note-modern,.question-workspace,.session-progress-card,.review-deck,.review-overview>div,.marked-question-card,.marked-deck,.map-summary>div,.report-mini-grid>div,.exam-access-progress,.exam-finish-prompt,.simple-performance-card,.simple-positive-note,.exam-config-grid,.exam-command-card,.exam-center-card,.exam-info-card,.progress-overview-card,.how-to-card,.exam-notes-source,.daily-challenge-panel,.stage-progress-box,.stage-success-note,.admin-notice,.admin-table,.ag-modal,.timeout-modal){
+  color:#203247;
+  border-color:#d8e2e9;
+  box-shadow:0 8px 22px rgba(29,54,75,.055);
+}
+body.light :is(.stat,.panel,.review-deck,.review-overview>div,.marked-question-card,.marked-deck,.map-summary>div,.report-mini-grid>div,.simple-performance-card,.daily-challenge-panel,.journey-card,.pending-exam-card,.pending-guidance,.exam-setup-modern,.exam-duration-modern,.exam-setup-note-modern,.stage-progress-box,.stage-success-note,.admin-notice){
+  background:#fff;
+}
+body.light :is(.home-tip,.resume-panel,.daily-panel,.badges-panel,.profile-card,.repeat-panel,.topic-map-card,.training-banner,.launch-card,.mode-card,.pending-intro,.pending-home-card,.exam-access-progress,.exam-finish-prompt,.simple-positive-note){
+  background:linear-gradient(145deg,#fff,#f5f8fa);
+}
+body.light :is(.home-welcome,.hero,.aviation-hero,.learning-launch-card,.command-hero,.welcome-flightdeck,.welcome-flightdeck-minimal,.home-hero,.exam-info-card,.exam-center-card,.exam-command-card,.exam-setup-hero,.marked-hero,.how-to-card){
+  background:linear-gradient(135deg,#f8fcfd 0%,#eaf3f6 58%,#e4f0f2 100%);
+  border-color:#cbdde4;
+  box-shadow:0 12px 28px rgba(29,65,85,.09);
+}
+body.light :is(.home-welcome h1,.hero h1,.aviation-hero h1,.learning-launch-copy h2,.command-hero h1,.welcome-flightdeck h1,.home-hero h1,.exam-info-heading,.exam-center-copy h3,.exam-command-copy h3,.exam-setup-hero h1,.marked-hero h1,.how-to-card h3){
+  color:#173247;
+}
+body.light :is(.home-welcome p,.hero p,.aviation-hero p,.learning-launch-copy p,.command-hero p,.welcome-flightdeck-copy p,.home-hero p,.exam-info-copy p,.exam-center-copy p,.exam-command-copy p,.how-to-description){
+  color:#526a7c;
+}
+body.light :is(.home-welcome h1 em,.hero h1 em,.aviation-hero h1 em,.learning-launch-copy h2 em,.command-hero h1 em,.welcome-flightdeck h1 em,.home-hero h1 em){
+  color:#148f89;
+}
+body.light :is(.how-to-kicker,.exam-info-kicker,.exam-center-kicker,.exam-command-kicker,.learning-mode-label,.welcome-eyebrow,.hero-kicker){
+  color:#267f83;
+}
+body.light :is(.how-to-reminder,.exam-info-warning,.notice,.pending-guidance,.daily-panel .daily-explain){
+  background:#edf8f4;
+  border-color:#c5e5d8;
+  color:#285e55;
+}
+body.light :is(.how-to-reminder strong,.notice b,.pending-guidance b){color:#24594f}
+body.light :is(.how-to-reminder-mark){background:#d8f0e5;color:#28785e}
+body.light :is(.exam-notes-source){background:linear-gradient(125deg,#fffaf0,#f7f4ec 58%,#eef7f5);border-color:#e3d2a9}
+body.light :is(.exam-notes-source h2){color:#26394c}
+body.light :is(.exam-notes-source p){color:#596b7d}
+body.light :is(.review-card-front,.review-card-back){
+  background:linear-gradient(145deg,#f8fcfd,#eaf3f5 70%,#e4f0f2);
+  color:#20384b;
+  border-color:#c8dce2;
+}
+body.light .review-card-front:after{border-color:#5caea52b;box-shadow:0 0 0 24px #5caea50a,0 0 0 48px #5caea508}
+body.light :is(.review-face-kicker,.review-answer-text){color:#167f79}
+body.light .review-tap-hint{color:#61788a}
+body.light .review-note{background:#edf5f5;border-color:#c9e0dc}
+body.light .review-note b{color:#98702b}
+body.light .review-note span{color:#435b6d}
+body.light .review-no-note{color:#647b8c}
+body.light :is(.marked-option){background:#f5f8fa;border-color:#d8e2e9;color:#344b5e}
+body.light .marked-option>b{background:#e8eff3;color:#526a7c}
+body.light .marked-option.is-correct{background:#e6f7ef;border-color:#9bd8bd;color:#17644f}
+body.light .marked-option.is-correct>b{background:#d0efdf;color:#17644f}
+body.light :is(.marked-correct-answer,.marked-explanation,.review-answer){
+  background:#f3f8f8;
+  border-color:#d6e5e5;
+  color:#344b5e;
+}
+body.light :is(.question-card,.question-workspace .question-card){
+  background:linear-gradient(145deg,#fff,#f4f8fa);
+  border-color:#d7e3e9;
+  color:#203247;
+}
+body.light :is(.question-card .question,.question-workspace .question-card .question){color:#203247}
+body.light :is(.choice,.question-workspace .choice){
+  background:#fff;
+  border-color:#d8e2e9;
+  color:#263b50;
+}
+body.light :is(.choice.selected,.question-workspace .choice.selected){background:#e9f7f5;border-color:#62bdb3}
+body.light :is(.choice.correct,.question-workspace .choice.correct){background:#e4f7ee;border-color:#70c6a3;color:#17634d}
+body.light :is(.choice.wrong,.question-workspace .choice.wrong){background:#fff0f1;border-color:#e7a6ad;color:#9c3947}
+body.light :is(.choice .letter,.question-workspace .choice .letter){background:#edf2f5;color:#526779}
+body.light :is(.explanation,.question-workspace .explanation){background:#fff8e9;border-color:#ead7a8;color:#6e5629}
+body.light :is(.explanation b,.question-workspace .explanation>b){color:#986d1f}
+body.light :is(.result-ring,.daily-track,.level-track,.progress,.q-progress,.learning-progress-track,.session-progress-track,.stage-progress-track){background-color:#e3ebef}
+body.light :is(.admin-tab,.admin-role,.active-tag,.question-count-option,.exam-select-option,.exam-select-trigger,.field,.admin-create-form input,.admin-create-form select,.admin-user-actions select){
+  background:#fff;
+  border-color:#d5e0e7;
+  color:#263b50;
+}
+body.light :is(.question-count-option strong,.question-count-option span,.question-count-option small){color:#40596c}
+body.light :is(.topic-state,.report-status,.blank-answer,.daily-target-box,.daily-score,.exam-duration-modern,.exam-setup-note-modern){color:#40596c}
+body.light :is(.review-empty,.marked-empty,.exam-notes-empty){color:#526a7c}
+body.light :is(.review-empty h2,.marked-empty h2,.exam-notes-empty h2){color:#20384b}
+body.light :is(.timeout-overlay,.ag-modal-overlay){background:rgba(20,39,55,.42)}
+body.light :is(.timeout-modal,.ag-modal){background:#fff;color:#203247;border-color:#d6e1e8}
+body.light .timeout-modal p,body.light .ag-modal p{color:#5c7082}
+
+
+/* Sınav Notları — soru/cevap listesi */
+.exam-notes-toolbar{display:grid;grid-template-columns:1fr auto;gap:7px 12px;align-items:center;margin:17px 0 10px;padding:13px 14px;border:1px solid var(--line,#34465a);border-radius:14px;background:var(--panel,#111f30)}
+.exam-notes-toolbar label{grid-column:1/-1;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.35px}
+.exam-notes-toolbar select{width:100%;min-width:0;min-height:42px;padding:8px 34px 8px 11px;border:1px solid var(--line,#34465a);border-radius:10px;background:var(--panel2,#18283b);color:var(--text);font:600 12px sans-serif}
+.exam-notes-saved-toggle{min-height:42px;padding:8px 12px;border:1px solid #c8a65c66;border-radius:10px;background:#c8a65c12;color:#e6c77f;font-size:11px;font-weight:800;white-space:nowrap}
+.exam-notes-saved-toggle.active{background:#c8a65c25;border-color:#d9b66b;color:#f4d58d}
+.exam-notes-count{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 2px;color:var(--muted);font-size:11px}
+.exam-notes-count b{color:var(--text);font-size:12px}
+.exam-notes-list{display:grid;gap:11px}
+.exam-note-card{padding:15px 15px 14px;border:1px solid var(--line,#34465a);border-radius:15px;background:var(--panel,#111f30);box-shadow:0 7px 20px #02071212}
+.exam-note-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.exam-note-topic{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #59bcae38;border-radius:20px;background:#59bcae12;color:#79d8ca;font-size:10px;font-weight:800}
+.exam-note-bookmark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #c8a65c55;border-radius:10px;background:#c8a65c0d;color:#d8b66c;font-size:21px;line-height:1}
+.exam-note-bookmark.saved{background:#d5ad6122;color:#f3ce7e;border-color:#d5ad61a0}
+.exam-note-question{display:flex;align-items:flex-start;gap:10px}
+.exam-note-number{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border-radius:9px;background:#4bc5b21a;color:#78d9cb;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+.exam-note-question h2{margin:2px 0 12px;color:var(--text);font-size:14px;line-height:1.55;font-weight:800}
+.exam-note-answer{margin-left:39px;padding:11px 12px;border-left:3px solid #4dbb9a;border-radius:0 9px 9px 0;background:#4dbb9a0d}
+.exam-note-answer b{display:block;margin-bottom:4px;font-size:10px;font-weight:900;letter-spacing:.45px}
+.exam-note-answer .answer-label{color:#62d0a4}
+.exam-note-answer .note-label{color:#65c6df}
+.exam-note-answer p{margin:0;color:var(--text);font-size:12px;line-height:1.7}
+body.light .exam-notes-toolbar,body.light .exam-note-card{background:#fff;border-color:#d8e2e9;box-shadow:0 7px 20px rgba(29,54,75,.05)}
+body.light .exam-notes-toolbar select{background:#f7fafb;border-color:#d5e0e7;color:#263b50}
+body.light .exam-notes-saved-toggle{color:#78551c;background:#fbf5e8;border-color:#e5d3a8}
+body.light .exam-notes-saved-toggle.active{background:#f4e8ca;color:#704d16}
+body.light .exam-note-topic{color:#187b72;background:#e9f7f4;border-color:#b8e2d9}
+body.light .exam-note-bookmark{color:#98702b;background:#fbf5e8;border-color:#e7d6ae}
+body.light .exam-note-bookmark.saved{color:#805c1b;background:#f4e8ca}
+body.light .exam-note-number{color:#147e77;background:#e6f5f2}
+body.light .exam-note-question h2,body.light .exam-note-answer p{color:#263b50}
+body.light .exam-note-answer{background:#f0f8f5;border-left-color:#36a77e}
+body.light .exam-note-answer .answer-label{color:#21845d}
+body.light .exam-note-answer .note-label{color:#176e91}
+@media(max-width:390px){.exam-notes-toolbar{grid-template-columns:minmax(0,1fr) auto;padding:11px 10px;gap:7px}.exam-notes-saved-toggle{padding:8px 9px;font-size:10px}.exam-note-card{padding:13px 12px}.exam-note-question h2{font-size:13px}.exam-note-answer{margin-left:0}.exam-note-answer p{font-size:11.5px}}
+
+/* Sınav Notları — tek soru görünümü ve ileri/geri gezinme */
+.exam-notes-progress{margin:19px 0 13px;padding:0 2px}
+.exam-notes-progress-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.8px}
+.exam-notes-progress-meta b{color:var(--text);font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.exam-notes-progress-track{height:6px;overflow:hidden;border-radius:99px;background:#8796a522}
+.exam-notes-progress-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#36b6a5,#d8b66c);transition:width .25s ease}
+.exam-note-single{min-height:235px;padding:20px 18px;display:flex;flex-direction:column;justify-content:flex-start}
+.exam-note-index{color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.65px}
+.exam-note-single .exam-note-question{margin:15px 0 18px}
+.exam-note-single .exam-note-question h2{font-size:16px;line-height:1.65;margin:0}
+.exam-note-single .exam-note-answer{margin:0;padding:15px 14px}
+.exam-note-single .exam-note-answer p{font-size:13px;line-height:1.8}
+.exam-notes-navigation{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}
+.exam-notes-navigation button{min-height:48px;border-radius:12px;font-size:12px;font-weight:800}
+.exam-notes-navigation button:disabled{opacity:.38;cursor:not-allowed}
+.exam-notes-endnote{margin:12px 0 4px;text-align:center;color:var(--muted);font-size:10px;line-height:1.5}
+body.light .exam-notes-progress-meta b{color:#263b50}
+body.light .exam-notes-progress-track{background:#dfe8ec}
+body.light .exam-note-index{color:#728394}
+@media(max-width:390px){.exam-note-single{padding:16px 14px;min-height:215px}.exam-note-single .exam-note-question h2{font-size:15px}.exam-note-single .exam-note-answer{padding:13px 12px}.exam-notes-navigation{gap:9px}}
+
+/* Soru kökündeki olumsuzluk ve belirleyici son ifadeler */
+.exam-note-question .exam-question-emphasis{display:inline;color:#f0bd62;font-weight:950;text-decoration:underline;text-decoration-color:#d8a94d;text-decoration-thickness:2px;text-underline-offset:3px}
+body.light .exam-note-question .exam-question-emphasis{color:#a45b08;text-decoration-color:#c98a2d}
+
+
+/* Sınav notları: sınav garantisi uyarısı — her iki tema */
+.exam-notes-guarantee{display:inline;color:#72e5d0;font-weight:900;text-decoration:underline;text-decoration-color:#72e5d0;text-decoration-thickness:2px;text-underline-offset:3px}
+body.light .exam-notes-guarantee{color:#087f73;text-decoration-color:#087f73}
+
+/* Hamburger menu open/close motion */
+.menu-toggle{transition:transform .32s cubic-bezier(.22,1,.36,1),background .28s ease,color .28s ease}
+.menu-toggle.is-open{transform:rotate(45deg);background:var(--accent-soft,#65d5d11a);color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.bottom-nav,.menu-toggle{transition:none!important}}
+
+
+/* Hamburger menu: compact content-sized panel */
+.bottom-nav.open{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  width:min(276px,calc(100vw - 36px))!important;
+  height:fit-content!important;
+  min-height:0!important;
+  max-height:min(72vh,620px)!important;
+  padding:8px 9px 9px!important;
+  gap:3px!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+}
+.bottom-nav.open .nav-group{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  gap:1px!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+}
+.bottom-nav.open .nav-group+.nav-group{padding-top:5px!important}
+.bottom-nav.open .nav-group-label{padding:3px 11px 2px!important;line-height:1.25}
+.bottom-nav.open .nav-item{flex:0 0 auto!important;min-height:38px!important;padding:0 11px!important}
+.bottom-nav.open .nav-item-featured{min-height:43px!important;padding:4px 10px!important}
+@media(max-width:560px){
+  .bottom-nav.open{
+    left:auto!important;
+    right:14px!important;
+    bottom:calc(74px + env(safe-area-inset-bottom))!important;
+    width:min(276px,calc(100vw - 36px))!important;
+    padding:8px 9px 9px!important;
+    max-height:min(72vh,620px)!important;
+  }
+}
+
+.admin-password-wrap{position:relative;display:flex;align-items:center}.admin-password-wrap input{padding-right:54px!important}.admin-password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}.admin-password-toggle:hover{background:var(--panel);color:var(--accent)}.admin-password-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+
+/* Calm hamburger menu interaction: no rotation, minimal movement */
+.menu-toggle{transform:none!important;transition:background-color .18s ease,color .18s ease,border-color .18s ease!important}
+.menu-toggle.is-open{transform:none!important;background:rgba(101,213,209,.09)!important;color:var(--accent)!important}
+.bottom-nav{transform:translateY(-4px) scale(.995)!important;transition:opacity .2s ease,transform .2s ease,visibility .2s ease!important}
+.bottom-nav.open{transform:translateY(0) scale(1)!important}
+@media(prefers-reduced-motion:reduce){.bottom-nav,.menu-toggle{transition:none!important}}
+
+
+/* Soru çözme ilerleme kartı ve hızlı işlemler */
+.session-progress-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(124px,38%);align-items:stretch;gap:9px;margin:4px 0 15px}
+.session-progress-layout .session-progress-card{min-width:0;height:100%;box-sizing:border-box;margin:0;padding:13px 12px 12px;display:flex;flex-direction:column;justify-content:center}
+.session-progress-layout .session-progress-top{gap:5px}
+.session-progress-layout .session-progress-top>div{min-width:0}
+.session-progress-layout .session-kicker{font-size:7px;letter-spacing:.8px}
+.session-progress-layout .session-progress-top>div>b{font-size:13px}
+.session-progress-layout .session-progress-top>strong{gap:3px;font-size:14px}
+.session-progress-layout .session-progress-top>strong>span{font-size:20px}
+.session-progress-layout .session-progress-track{margin:10px 0 7px}
+.session-progress-actions{display:grid;grid-template-rows:1fr 1fr;gap:8px;min-width:0}
+.session-action-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;width:100%;padding:8px 7px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);font:800 clamp(9px,2.55vw,11px) Manrope,sans-serif;white-space:nowrap;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.session-action-btn:active{transform:scale(.98)}
+.session-action-icon{flex:0 0 auto;font-size:14px;line-height:1;color:var(--accent)}
+.session-action-btn.mark{border-color:#d7b35a55;background:#d7b35a0d;color:var(--text)}
+.session-action-btn.mark .session-action-icon{color:#e1bd69}
+.session-action-btn.mark.is-marked{border-color:#d7b35a;background:#d7b35a20}
+.session-action-btn.report{border-color:#c66c7655;background:#c66c760d;color:var(--text)}
+.session-action-btn.report .session-action-icon{color:#e69aa2}
+body.light .session-action-btn{background:#fff;color:#263b50;border-color:#d5e0e7}
+body.light .session-action-btn.mark{background:#fbf5e8;border-color:#e5d3a8}
+body.light .session-action-btn.report{background:#fff2f2;border-color:#efc9cc}
+.report-form{display:grid;gap:9px;text-align:left}
+.report-form label{font-size:11px;font-weight:800;color:var(--text)}
+.report-form .field{width:100%;box-sizing:border-box;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:500 13px Manrope,sans-serif}
+.report-form textarea{resize:vertical;line-height:1.55}
+.report-form-error{min-height:15px;color:#f08080;font-size:11px}
+@media(max-width:370px){
+ .session-progress-layout{grid-template-columns:minmax(0,1fr) minmax(126px,43%);gap:7px}
+ .session-progress-layout .session-progress-card{padding:11px 9px}
+ .session-action-btn{gap:4px;padding:7px 5px;font-size:9px}
+}
+
+
+/* İşaretlenen soru kartı: cevap yüzü tüm şıkları ve notu gösterecek kadar uzasın */
+.marked-deck .review-flashcard{height:auto;min-height:0;overflow:visible}
+.marked-deck .review-card-inner{height:auto;min-height:0;grid-template-rows:auto}
+.marked-deck .review-card-face{min-height:0;height:auto;overflow:visible}
+.marked-deck .review-card-front{min-height:340px}
+.marked-deck .review-card-back{min-height:340px}
+.marked-deck .marked-options{max-height:none;overflow:visible;padding-right:0}
+@media(max-width:520px){
+ .marked-deck .review-flashcard,.marked-deck .review-card-inner{min-height:0}
+ .marked-deck .review-card-face{min-height:0}
+ .marked-deck .review-card-front,.marked-deck .review-card-back{min-height:340px}
+}
+
+
+/* Marka alanı: hafif büyütme ve zarif parlama geçişi */
+.brand{gap:13px}
+.brand-mark{width:44px;height:44px;flex:0 0 44px;font-size:19px;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 0 0 1px #65d5d122,0 7px 22px #45d5d744;animation:brandGlow 3.8s ease-in-out infinite}
+.brand-mark:after{content:"";position:absolute;inset:-35% auto -35% -65%;width:42%;background:linear-gradient(90deg,transparent,#ffffffa8,transparent);transform:skewX(-22deg);animation:brandShine 4.8s ease-in-out infinite;pointer-events:none}
+.brand b{font-size:16px;letter-spacing:2.1px}
+.brand small{font-size:11px;letter-spacing:1.15px;margin-top:4px}
+@keyframes brandShine{0%,58%{left:-65%;opacity:0}66%{opacity:.8}82%,100%{left:135%;opacity:0}}
+@keyframes brandGlow{0%,100%{box-shadow:0 0 0 1px #65d5d122,0 7px 22px #45d5d733}50%{box-shadow:0 0 0 2px #65d5d155,0 7px 27px #45d5d766}}
+@media(prefers-reduced-motion:reduce){.brand-mark,.brand-mark:after{animation:none!important}}
+@media(max-width:380px){.brand{gap:10px}.brand-mark{width:42px;height:42px;flex-basis:42px}.brand b{font-size:15px}.brand small{font-size:10px;letter-spacing:.8px}}
+
+
 /* İşaretlenenler sayfası bilgilendirme kartı */
 .marked-info-card{display:flex;align-items:flex-start;gap:11px;margin:0 0 16px;padding:13px 15px;border:1px solid #4aa8d833;border-radius:15px;background:linear-gradient(135deg,#122a3e,#101f31);box-shadow:0 8px 22px #02091430}
 .marked-info-icon{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid #65d5d155;border-radius:9px;background:#65d5d114;color:#65d5d1;font:800 13px Manrope}
@@ -1354,6 +1676,26 @@ body.light .stats-progress-track{background:#e0e9ed}
 @media(prefers-reduced-motion:reduce){.stats-progress-track i{transition:none!important}}
 
 
+/* Sınav notları kartı — soru havuzu vitriniyle aynı görsel dil */
+.home-notes-promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,.72fr);align-items:center;gap:8px;min-height:174px;padding:17px 18px;border-color:#65d8d044;border-radius:20px;background:radial-gradient(ellipse at 82% 48%,#1c6470 0%,transparent 43%),linear-gradient(128deg,#102b40 0%,#12394b 55%,#102c40 100%);box-shadow:0 14px 30px #020b1740,inset 0 1px #b3fff31a}
+.home-notes-promo-copy{grid-column:1;grid-row:1;text-align:left}
+.home-notes-promo-kicker{color:#8ce9db;letter-spacing:1px}
+.home-notes-promo-copy p{max-width:245px;color:#c1d7df;font-size:11px;line-height:1.65}
+.home-notes-promo-art{position:relative;grid-column:2;grid-row:1;display:grid;place-items:center;min-width:0;min-height:138px}
+.home-notes-promo-art svg{display:block;width:100%;max-width:160px;height:auto;overflow:visible;filter:drop-shadow(0 10px 15px #04152155);animation:learningFloat 5s ease-in-out infinite}
+.home-notes-art-caption{position:absolute;right:-2px;bottom:0;color:#a3c9cf;font:800 6.5px Manrope;letter-spacing:.8px;white-space:nowrap}
+.home-notes-art-caption i{color:#71e0d1;font-style:normal}
+.home-notes-promo-shine{right:-42px;top:-66px;width:190px;height:190px;background:radial-gradient(circle,#63d6c528 0%,#63d6c500 70%)}
+.home-notes-promo-button{min-height:38px;padding:0 15px;border:1px solid #78dfff99;border-radius:11px;background:linear-gradient(105deg,#287fc5 0%,#258fbd 48%,#28b7aa 100%);color:#f5ffff;box-shadow:0 7px 18px #087da944,inset 0 1px #ffffff35;letter-spacing:.65px}
+.home-notes-promo-button:hover{filter:brightness(1.13);border-color:#a1f2ed;box-shadow:0 9px 22px #087da955}
+body.light .home-notes-promo{background:radial-gradient(ellipse at 82% 48%,#1b6871 0%,transparent 43%),linear-gradient(128deg,#15364a,#17485a 58%,#12374b);border-color:#64cfc54d;box-shadow:0 14px 30px #163a4b20}
+body.light .home-notes-promo-kicker{color:#8ce9db}
+body.light .home-notes-promo-copy p{color:#d0e2e8}
+body.light .home-notes-art-caption{color:#b9dce0}
+@media(max-width:390px){.home-notes-promo{grid-template-columns:minmax(0,1fr) 105px;min-height:165px;gap:3px;padding:15px 12px}.home-notes-promo-art{min-height:125px}.home-notes-promo-art svg{width:118px}.home-notes-art-caption{font-size:5.7px;right:-4px}.home-notes-promo-copy p{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){.home-notes-promo-art svg{animation:none!important}}
+
+
 /* Soru havuzunu keşfet kartı: butonların üstündeki boşluğu azalt */
 .home-action-stack{margin-top:10px}
 
@@ -1362,6 +1704,17 @@ body.light .stats-progress-track{background:#e0e9ed}
 .home-hero{padding:20px 21px 16px}
 .home-hero h1{margin:13px 0 8px}
 .home-hero p{margin-bottom:14px}
+
+
+/* Sınav notları bilgilendirme kartında metin kontrastını güçlendir */
+.exam-notes-source{background:#172b3a;border-color:#496477;box-shadow:0 8px 22px #02071224}
+.exam-notes-source h2{color:#fff!important}
+.exam-notes-source p{color:#f0f4f8!important}
+.exam-notes-source-kicker{color:#ffda91}
+body.light .exam-notes-source{background:#f4f7fa;border-color:#cbd7e1;box-shadow:0 8px 20px #28384a0d}
+body.light .exam-notes-source h2{color:#1d3042!important}
+body.light .exam-notes-source p{color:#354b60!important}
+body.light .exam-notes-source-kicker{color:#87601d}
 
 
 /* Ana sayfa sınav uyarısı: ölçülü koyu kırmızı vurgu */
@@ -1381,6 +1734,10 @@ body.light .how-to-reminder-mark{background:#e8c3c3;color:#762f38}
 .how-to-reminder-mark{background:#72d9c433;color:#eafffa}
 body.light .exam-info-warning,body.light .how-to-reminder{background:linear-gradient(105deg,#246d70,#247f78);border-color:#72d9c477;color:#f2fffc}
 body.light .how-to-reminder-mark{background:#72d9c433;color:#eafffa}
+
+
+/* Sınav Notları butonu: kompakt, içerik genişliğinde */
+.home-notes-promo-button{display:inline-flex;width:auto;min-width:0;min-height:38px;padding:0 14px;font-size:10px;letter-spacing:.55px;border-radius:10px}
 
 
 /* Ana sayfa sınav uyarısı */
