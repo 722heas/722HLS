@@ -599,8 +599,8 @@ function openQuestionReport(q){
   try{
    const response=await fetch(SUPABASE_URL+'/rest/v1/question_reports',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({question_id:String(q.id),question_text:String(q.question||'').slice(0,4000),reason,details}),cache:'no-store'});
    if(!response.ok){let data={};try{data=await response.json()}catch{}throw new Error(data.message||data.error||'Bildirim kaydedilemedi. HTTP '+response.status)}
-   modal.innerHTML='<div class="ag-modal-icon">✓</div><h3>Bildirimin alındı</h3><p>Teşekkürler. Bildirimin yönetim paneline iletildi ve incelenmek üzere kaydedildi.</p><button class="btn btn-primary btn-block" id="closeQuestionReport">Tamam</button>';
-   modal.querySelector('#closeQuestionReport').onclick=()=>modal.remove();
+   const dialog=modal.querySelector('.ag-modal');dialog.innerHTML='<div class="ag-modal-icon">✓</div><h3>Bildirimin alındı</h3><p>Teşekkürler. Bildirimin yönetim paneline iletildi ve incelenmek üzere kaydedildi.</p><button class="btn btn-primary btn-block" id="closeQuestionReport">Tamam</button>';
+   dialog.querySelector('#closeQuestionReport').onclick=()=>modal.remove();
   }catch(err){error.textContent=err.message||'Bağlantı kurulamadı. Tekrar deneyebilirsin.';submit.disabled=false;submit.textContent='Bildirimi gönder'}
  };
 }
