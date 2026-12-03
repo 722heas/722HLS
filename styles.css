@@ -1928,3 +1928,18 @@ body:not(.light) .question-navigator-legend i.empty{background:#343b45;border-co
 .question-navigator-legend i.empty{background:#E7EBEF;border-color:#CDD5DD}
 body:not(.light) .question-nav-number.empty{background:#3B4652;border-color:#596675;color:#E5EBF1}
 body:not(.light) .question-navigator-legend i.empty{background:#3B4652;border-color:#596675}
+
+/* Refined question status palette and aligned legend swatches */
+.question-nav-number.correct{background:#C8E8D5;border-color:#83C6A0;color:#174D31}
+.question-nav-number.incorrect{background:#F2CDCD;border-color:#D99A9A;color:#762B33}
+.question-navigator-legend i.correct{background:#C8E8D5;border-color:#83C6A0}
+.question-navigator-legend i.incorrect{background:#F2CDCD;border-color:#D99A9A}
+.question-nav-number.empty{background:#D8F1F0;border-color:#9BCFCB;color:#245B5A}
+.question-navigator-legend i.empty{background:#D8F1F0;border-color:#9BCFCB}
+.question-navigator-legend i{box-sizing:border-box;display:inline-block;width:10px!important;height:10px!important;min-width:10px!important;min-height:10px!important;max-width:10px!important;max-height:10px!important;flex:0 0 10px!important;aspect-ratio:1/1;border-radius:3px}
+body:not(.light) .question-nav-number.correct{background:#244C3B;border-color:#477E61;color:#E0F4E7}
+body:not(.light) .question-nav-number.incorrect{background:#592F35;border-color:#92515A;color:#FFE6E7}
+body:not(.light) .question-nav-number.empty{background:#244B50;border-color:#39777B;color:#DDF7F5}
+body:not(.light) .question-navigator-legend i.correct{background:#244C3B;border-color:#477E61}
+body:not(.light) .question-navigator-legend i.incorrect{background:#592F35;border-color:#92515A}
+body:not(.light) .question-navigator-legend i.empty{background:#244B50;border-color:#39777B}
