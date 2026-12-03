@@ -1419,5 +1419,34 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
+    "id": 50,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Havacılık güvenliğinde güvenlik tarayıcılarının yaygın olarak kullanılmasına doğrudan etki eden olaylardan biri aşağıdakilerden hangisidir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Ömer Faruk Abdülmüttalip'in 25 Aralık 2009 tarihinde gerçekleştirmeye çalıştığı saldırı"
+      },
+      {
+        "key": "B",
+        "text": "Pandemi sürecinde temassız tarama ihtiyacının ortaya çıkması"
+      },
+      {
+        "key": "C",
+        "text": "1970'li yıllarda davranışsal profilleme yöntemlerinin geliştirilmesi"
+      },
+      {
+        "key": "D",
+        "text": "New Orleans Uluslararası Havalimanı'nda manyetometri uygulamasının başlaması"
+      },
+      {
+        "key": "E",
+        "text": "ECAC tarafından ortak değerlendirme sürecinin oluşturulması"
+      }
+    ],
+    "answer": "A",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
   }
 ];
