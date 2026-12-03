@@ -1641,27 +1641,6 @@ body.light .marked-info-card b{color:#327d80}
 body.light .marked-info-card p{color:#5d7181}
 
 
-/* Anasayfa: Sınav Notları yönlendirme kartı */
-.home-notes-promo{position:relative;isolation:isolate;display:flex;align-items:center;gap:15px;overflow:hidden;margin:13px 0 16px;padding:17px 16px;border:1px solid #55c7b34a;border-radius:17px;background:linear-gradient(125deg,#142f40 0%,#12283a 58%,#173b43 100%);box-shadow:0 9px 24px #02091430}
-.home-notes-promo-mark{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 45px;width:45px;height:45px;border:1px solid #72dfca55;border-radius:14px;background:#65d5d11a;color:#83e1d1;box-shadow:inset 0 0 18px #65d5d10c}
-.home-notes-promo-mark svg{width:23px;height:23px}
-.home-notes-promo-copy{position:relative;z-index:1;min-width:0;flex:1}
-.home-notes-promo-kicker{display:block;margin:0 0 5px;color:#8bd8ca;font-size:9px;font-weight:900;letter-spacing:1.15px}
-.home-notes-promo-copy p{margin:0 0 12px;color:#d2e0e7;font-size:11.5px;line-height:1.6;font-weight:550}
-.home-notes-promo-button{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:36px;padding:0 14px;border:1px solid #72d9c477;border-radius:10px;background:linear-gradient(105deg,#246d70,#247f78);color:#f2fffc;font:850 10px Manrope,sans-serif;letter-spacing:.55px;box-shadow:0 5px 13px #061a2540;cursor:pointer;transition:transform .18s ease,filter .18s ease,border-color .18s ease}
-.home-notes-promo-button span{font-size:15px;line-height:1;transition:transform .18s ease}
-.home-notes-promo-button:hover{filter:brightness(1.12);border-color:#91ead7}
-.home-notes-promo-button:hover span{transform:translateX(3px)}
-.home-notes-promo-button:active{transform:scale(.98)}
-.home-notes-promo-shine{position:absolute;z-index:0;right:-38px;top:-62px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#63d6c51c 0%,#63d6c500 70%);pointer-events:none}
-body.light .home-notes-promo{background:linear-gradient(125deg,#f7fcfb 0%,#edf7f6 58%,#e8f5f2 100%);border-color:#c8e3dd;box-shadow:0 8px 21px rgba(29,54,75,.065)}
-body.light .home-notes-promo-kicker{color:#347f78}
-body.light .home-notes-promo-copy p{color:#536b78}
-body.light .home-notes-promo-mark{background:#e2f3ef;border-color:#b9dfd6;color:#238b7c}
-@media(max-width:390px){.home-notes-promo{gap:11px;padding:14px 12px}.home-notes-promo-mark{flex-basis:40px;width:40px;height:40px}.home-notes-promo-copy p{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.home-notes-promo-button,.home-notes-promo-button span{transition:none!important}}
-
-
 /* İstatistikler sayfası — genel ilerleme ve cevap performansı */
 .stats-intro{margin:-3px 0 16px;font-size:12px;line-height:1.6}
 .stats-overview-card,.stats-detail-card{margin:0 0 14px;padding:17px 15px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,var(--panel),var(--panel2));box-shadow:0 8px 22px #02091420}
@@ -1717,22 +1696,6 @@ body.light .home-notes-art-caption{color:#b9dce0}
 @media(prefers-reduced-motion:reduce){.home-notes-promo-art svg{animation:none!important}}
 
 
-/* Sınav Notları kaynak bilgilendirme — site kartlarıyla uyumlu */
-.exam-notes-source{position:relative;isolation:isolate;display:block;overflow:hidden;margin:17px 0 16px;padding:17px 18px;border:1px solid #65d8d044;border-radius:18px;background:radial-gradient(ellipse at 88% 35%,#1c6470 0%,transparent 43%),linear-gradient(128deg,#102b40 0%,#12394b 58%,#102c40 100%);box-shadow:0 10px 26px #020b1733,inset 0 1px #b3fff31a}
-.exam-notes-source:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-100px;top:-125px;border:1px solid #83e8d62c;border-radius:50%;box-shadow:0 0 0 20px #83e8d609,0 0 0 42px #83e8d606;pointer-events:none}
-.exam-notes-source-content{position:relative;z-index:1;min-width:0}
-.exam-notes-source-kicker{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:#8ce9db;font:850 9px Manrope,sans-serif;letter-spacing:1.1px}
-.exam-notes-source-kicker i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#79e5d5;box-shadow:0 0 10px #79e5d5}
-.exam-notes-source p{margin:0;color:#c9dce3;font:500 11.5px/1.7 'Plus Jakarta Sans',sans-serif}
-.exam-notes-source .exam-notes-guarantee{color:#8fe6d8;font-weight:800}
-.exam-notes-source-glow{position:absolute;z-index:0;right:-36px;bottom:-78px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#63d6c51c 0%,#63d6c500 70%);pointer-events:none}
-body.light .exam-notes-source{background:radial-gradient(ellipse at 88% 35%,#1b6871 0%,transparent 43%),linear-gradient(128deg,#15364a,#17485a 58%,#12374b);border-color:#64cfc54d;box-shadow:0 10px 25px #163a4b18}
-body.light .exam-notes-source-kicker{color:#8ce9db}
-body.light .exam-notes-source p{color:#d0e2e8}
-body.light .exam-notes-source .exam-notes-guarantee{color:#9aeee0}
-@media(max-width:420px){.exam-notes-source{padding:15px 14px}.exam-notes-source p{font-size:11px}}
-
-
 /* Soru havuzunu keşfet kartı: butonların üstündeki boşluğu azalt */
 .home-action-stack{margin-top:10px}
 
@@ -1766,10 +1729,6 @@ body.light .how-to-reminder{background:#f3dddd;border-color:#d7a5a5;color:#762f3
 body.light .how-to-reminder-mark{background:#e8c3c3;color:#762f38}
 
 
-/* Sınav Notları butonunu Yeni çalışma başlat ile aynı ölçüye getir */
-.home-notes-promo-button{display:flex;width:100%;min-height:45px;padding:14px 17px;font-size:13px;letter-spacing:normal;border-radius:14px}
-
-
 /* Bordo uyarıları Sınav Notları butonunun turkuaz renklerine uyarla */
 .exam-info-warning,.how-to-reminder{background:linear-gradient(105deg,#246d70,#247f78);border:1px solid #72d9c477;color:#f2fffc}
 .how-to-reminder-mark{background:#72d9c433;color:#eafffa}
@@ -1777,22 +1736,10 @@ body.light .exam-info-warning,body.light .how-to-reminder{background:linear-grad
 body.light .how-to-reminder-mark{background:#72d9c433;color:#eafffa}
 
 
-/* Sınav Notları bilgilendirme kartı: diğer panellerle uyumlu, yüksek okunurluk */
-.exam-notes-source{background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 22px #00000012;border-radius:16px}
-.exam-notes-source:before{display:none}
-.exam-notes-source-icon{background:var(--accent-soft,#54d6bd14);border-color:var(--line);color:var(--accent)}
-.exam-notes-source-kicker{color:var(--accent);letter-spacing:1.1px}
-.exam-notes-source h2{color:var(--text)!important;font-size:15px}
-.exam-notes-source p{color:var(--text)!important;font-size:13px;line-height:1.75}
-body.light .exam-notes-source{background:var(--panel);border-color:var(--line);box-shadow:0 8px 22px #28384a0d}
-body.light .exam-notes-source h2,body.light .exam-notes-source p{color:var(--text)!important}
-body.light .exam-notes-source-kicker{color:var(--accent)}
-
-
 /* Sınav Notları butonu: kompakt, içerik genişliğinde */
 .home-notes-promo-button{display:inline-flex;width:auto;min-width:0;min-height:38px;padding:0 14px;font-size:10px;letter-spacing:.55px;border-radius:10px}
 
 
-/* Sınav notları garanti uyarısı: amber vurgu, iki temada yüksek kontrast */
-.exam-notes-source .exam-notes-guarantee{color:#F6C66B!important;font-weight:800}
-body.light .exam-notes-source .exam-notes-guarantee{color:#946000!important}
+/* Ana sayfa sınav uyarısı */
+.exam-info-warning{background:#542b32;border:1px solid #8d4b53;color:#ffe1e1}
+body.light .exam-info-warning{background:#f3dddd;border-color:#d7a5a5;color:#762f38}
