@@ -1775,3 +1775,15 @@ body.light .how-to-reminder-mark{background:#e8c3c3;color:#762f38}
 .how-to-reminder-mark{background:#72d9c433;color:#eafffa}
 body.light .exam-info-warning,body.light .how-to-reminder{background:linear-gradient(105deg,#246d70,#247f78);border-color:#72d9c477;color:#f2fffc}
 body.light .how-to-reminder-mark{background:#72d9c433;color:#eafffa}
+
+
+/* Sınav Notları bilgilendirme kartı: diğer panellerle uyumlu, yüksek okunurluk */
+.exam-notes-source{background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 22px #00000012;border-radius:16px}
+.exam-notes-source:before{display:none}
+.exam-notes-source-icon{background:var(--accent-soft,#54d6bd14);border-color:var(--line);color:var(--accent)}
+.exam-notes-source-kicker{color:var(--accent);letter-spacing:1.1px}
+.exam-notes-source h2{color:var(--text)!important;font-size:15px}
+.exam-notes-source p{color:var(--text)!important;font-size:13px;line-height:1.75}
+body.light .exam-notes-source{background:var(--panel);border-color:var(--line);box-shadow:0 8px 22px #28384a0d}
+body.light .exam-notes-source h2,body.light .exam-notes-source p{color:var(--text)!important}
+body.light .exam-notes-source-kicker{color:var(--accent)}
