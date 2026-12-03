@@ -236,7 +236,7 @@ function adminPanel(){
  }
  const exportButtons=app.querySelectorAll('[data-export]');
  exportButtons.forEach(btn=>btn.addEventListener('click',()=>{
-  const type=btn.dataset.export,exportBank=type.startsWith('bank'),isPdf=type.endsWith('pdf'),title=exportBank?'Soru Havuzu':'Sınav Notları Havuzu',records=exportBank?bank:examNotesData,date=new Date().toISOString().slice(0,10);
+  const type=btn.dataset.export,exportBank=type.startsWith('bank'),isPdf=type.endsWith('pdf'),title='Soru Havuzu',records=exportBank?bank:examNotesData,date=new Date().toISOString().slice(0,10);
   if(!isPdf){const blob=new Blob([JSON.stringify({title,exportDate:date,questions:records},null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(exportBank?'Soru-Havuzu':'Sinav-Notlari-Havuzu')+'.json';a.click();URL.revokeObjectURL(url);return}
   const eh=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const rows=records.map((q,i)=>exportBank?'<article class="q"><h2>'+(i+1)+'. '+eh(q.question)+'</h2><ol type="A">'+(q.options||[]).map(o=>'<li>'+eh(o.text)+'</li>').join('')+'</ol><p><b>Doğru cevap:</b> '+eh(q.answer)+'</p>'+(q.explanation?'<p><b>Açıklama:</b> '+eh(q.explanation)+'</p>':'')+'</article>':'<article class="q"><h2>'+(i+1)+'. '+eh(q.question)+'</h2><p class="topic">'+eh(q.kind)+'</p><p><b>Cevap:</b> '+eh(q.answer)+'</p></article>').join('');
