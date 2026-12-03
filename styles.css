@@ -1943,3 +1943,15 @@ body:not(.light) .question-nav-number.empty{background:#244B50;border-color:#397
 body:not(.light) .question-navigator-legend i.correct{background:#244C3B;border-color:#477E61}
 body:not(.light) .question-navigator-legend i.incorrect{background:#592F35;border-color:#92515A}
 body:not(.light) .question-navigator-legend i.empty{background:#244B50;border-color:#39777B}
+
+/* Clearer, brighter answer states and consistent legend markers */
+.question-nav-number.correct{background:#AEE8BC!important;border:1px solid #5BC77A!important;color:#124D2A!important}
+.question-nav-number.incorrect{background:#F4B8B8!important;border:1px solid #E47A7A!important;color:#781F27!important}
+.question-navigator-legend span{display:inline-flex!important;align-items:center!important;gap:6px!important}
+.question-navigator-legend span i{box-sizing:border-box!important;display:inline-block!important;width:10px!important;min-width:10px!important;max-width:10px!important;height:10px!important;min-height:10px!important;max-height:10px!important;flex:0 0 10px!important;aspect-ratio:1/1!important;padding:0!important;margin:0!important;border-radius:3px!important}
+.question-navigator-legend i.correct{background:#AEE8BC!important;border:1px solid #5BC77A!important}
+.question-navigator-legend i.incorrect{background:#F4B8B8!important;border:1px solid #E47A7A!important}
+body:not(.light) .question-nav-number.correct{background:#327C50!important;border-color:#69D58A!important;color:#F0FFF4!important}
+body:not(.light) .question-nav-number.incorrect{background:#963E48!important;border-color:#F08A91!important;color:#FFF3F3!important}
+body:not(.light) .question-navigator-legend i.correct{background:#327C50!important;border-color:#69D58A!important}
+body:not(.light) .question-navigator-legend i.incorrect{background:#963E48!important;border-color:#F08A91!important}
