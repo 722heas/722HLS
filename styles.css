@@ -1791,3 +1791,8 @@ body.light .exam-notes-source-kicker{color:var(--accent)}
 
 /* Sınav Notları butonu: kompakt, içerik genişliğinde */
 .home-notes-promo-button{display:inline-flex;width:auto;min-width:0;min-height:38px;padding:0 14px;font-size:10px;letter-spacing:.55px;border-radius:10px}
+
+
+/* Sınav notları garanti uyarısı: amber vurgu, iki temada yüksek kontrast */
+.exam-notes-source .exam-notes-guarantee{color:#F6C66B!important;font-weight:800}
+body.light .exam-notes-source .exam-notes-guarantee{color:#946000!important}
