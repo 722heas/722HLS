@@ -1815,3 +1815,24 @@ body.light .exam-info-warning{background:#f3dddd;border-color:#d7a5a5;color:#762
 @media(max-width:370px){.practical-category{padding:11px;min-height:148px}.practical-entry{gap:7px;padding:9px 8px}.practical-entry-number{flex-basis:34px;min-height:34px}.practical-tag{font-size:7px;padding:4px}}
 body.light .practical-hero{background:linear-gradient(125deg,#15394d,#17545b);border-color:#65cfc555}
 body.light .practical-entry{background:#fff;border-color:#dce5e9;box-shadow:0 4px 12px #263b5008}
+
+/* Pratik Bilgiler - güvenlik alarm seviyeleri */
+.practical-category-wide{grid-column:1/-1;min-height:126px}
+.practical-category-wide>strong{font-size:21px}
+.practical-alarm-list{display:grid;gap:11px;margin:4px 0 14px}
+.practical-alarm-card{padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--panel);box-shadow:0 5px 16px #0209140b}
+.practical-alarm-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.practical-alarm-name{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.35px}
+.practical-alarm-dot{width:12px;height:12px;flex:0 0 12px;border-radius:50%;background:var(--alarm-color);box-shadow:0 0 0 4px color-mix(in srgb,var(--alarm-color) 15%,transparent)}
+.practical-alarm-top>strong{color:var(--text);font-size:22px;font-weight:900;letter-spacing:-.5px}
+.practical-alarm-card p{margin:8px 0 11px;color:var(--text);font-size:11px;line-height:1.55}
+.practical-alarm-track{height:7px;overflow:hidden;border-radius:20px;background:var(--panel2)}
+.practical-alarm-track span{display:block;height:100%;border-radius:20px}
+.alarm-white{--alarm-color:#AEB7C2}.alarm-yellow{--alarm-color:#E9C928}.alarm-orange{--alarm-color:#E9872D}.alarm-red{--alarm-color:#D9434B}
+.alarm-white .practical-alarm-name{color:var(--text)}
+.alarm-yellow .practical-alarm-name{color:#B18C00}
+.alarm-orange .practical-alarm-name{color:#C56B1B}
+.alarm-red .practical-alarm-name{color:#D9434B}
+.practical-source-note{margin:12px 2px;color:var(--muted);font-size:9px;line-height:1.5}
+body.light .practical-alarm-card{background:#fff;border-color:#dce5e9}
+@media(min-width:560px){.practical-alarm-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
