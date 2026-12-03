@@ -1388,7 +1388,7 @@ window.QUESTION_BANK = [
         "text": "Tespit, patlayıcının şekline ve konumuna bağlıdır"
       }
     ],
-    "answer": "E",
+    "answer": "C",
     "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
   },
   {
