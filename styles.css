@@ -1570,7 +1570,7 @@ body.light .exam-notes-guarantee{color:#89520b;text-decoration-color:#c58a2b}
 
 
 /* Soru çözme ilerleme kartı ve hızlı işlemler */
-.session-progress-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,42%);align-items:stretch;gap:9px;margin:4px 0 15px}
+.session-progress-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(124px,38%);align-items:stretch;gap:9px;margin:4px 0 15px}
 .session-progress-layout .session-progress-card{min-width:0;height:100%;box-sizing:border-box;margin:0;padding:13px 12px 12px;display:flex;flex-direction:column;justify-content:center}
 .session-progress-layout .session-progress-top{gap:5px}
 .session-progress-layout .session-progress-top>div{min-width:0}
