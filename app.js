@@ -201,7 +201,7 @@ function examNotesPage(){
   <p>Bu sorular, daha önce sınava katılan kişilerin sınav sonrasında hatırlayarak paylaştığı bilgilerden derlenmiştir. <strong class="exam-notes-guarantee">Soruların gerçek sınavda aynen sorulacağı garanti edilmemektedir.</strong></p></div>
  </section>
  <div class="exam-notes-progress"><div class="exam-notes-progress-meta"><span>NOTLAR</span><b>${index+1} / ${total}</b></div><div class="exam-notes-progress-track"><span style="width:${progress}%"></span></div></div>
- <article class="exam-note-card exam-note-single"><div class="exam-note-card-top"><span class="exam-note-topic">${esc(n.topic)}</span><span class="exam-note-index">SORU ${String(n.id).padStart(2,'0')}</span></div>
+ <article class="exam-note-card exam-note-single"><div class="exam-note-card-top"><span class="exam-note-index">SORU ${String(n.id).padStart(2,'0')}</span></div>
  <div class="exam-note-question"><h2>${formatExamQuestion(n.question)}</h2></div>
  <div class="exam-note-answer"><b class="${n.kind==='Cevap'?'answer-label':'note-label'}">${n.kind}:</b><p>${esc(n.answer)}</p></div></article>
  <nav class="exam-notes-navigation" aria-label="Notlar arasında gezinme"><button type="button" id="examNotePrev" class="btn btn-secondary" ${index===0?'disabled':''}>← Önceki</button><button type="button" id="examNoteNext" class="btn btn-primary" ${index===total-1?'disabled':''}>Sonraki →</button></nav>
@@ -252,14 +252,10 @@ function adminPanel(){
  const isBank=adminContentTab==='bank',data=isBank?bank:examNotesData;
  const label=isBank?'Soru Havuzu':'Sınav Notları',count=data.length;
  const safe=esc;
- let savedAdminCategories={bank:[],notes:[]};try{const raw=JSON.parse(localStorage.getItem('hg-admin-categories')||'{}');if(raw&&typeof raw==='object')savedAdminCategories={bank:Array.isArray(raw.bank)?raw.bank:[],notes:Array.isArray(raw.notes)?raw.notes:[]}}catch{}
  const categoryKey=isBank?'bank':'notes';
- const categoriesForData=[...new Set([...data.map(x=>isBank?x.category:x.topic),...(isBank?bank.map(x=>x.category):examNotesData.map(x=>x.topic)),...savedAdminCategories[categoryKey]].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
- const categorySelect=(field,current)=>'<div class="adm-category-control"><select class="adm-field" name="'+field+'" required><option value="">Kategori seç</option>'+categoriesForData.map(c=>'<option value="'+safe(c)+'" '+(current===c?'selected':'')+'>'+safe(c)+'</option>').join('')+'</select><button type="button" class="btn btn-secondary adm-add-category" data-add-category="'+field+'">+ Yeni kategori</button></div>';
- const filtered=data.filter(item=>{
-  const hay=isBank?[item.question,item.category,...(item.options||[]).map(o=>o.text)].join(' '):[item.question,item.topic,item.answer,item.kind].join(' ');
-  const group=isBank?item.category:item.topic;
-  return hay.toLocaleLowerCase('tr').includes(adminContentSearch.toLocaleLowerCase('tr'))&&(!adminContentFilter||group===adminContentFilter);
+  const filtered=data.filter(item=>{
+  const hay=[item.question,item.answer,item.explanation,item.kind,...(item.options||[]).map(o=>o.text)].filter(Boolean).join(' ');
+  return hay.toLocaleLowerCase('tr').includes(adminContentSearch.toLocaleLowerCase('tr'));
  });
  const adminPageSize=10,adminPageCount=Math.max(1,Math.ceil(filtered.length/adminPageSize));adminContentPage=Math.min(Math.max(1,adminContentPage),adminPageCount);const visibleItems=filtered.slice((adminContentPage-1)*adminPageSize,adminContentPage*adminPageSize);
  if(!data.some(x=>String(x.id)===String(adminSelectedId)))adminSelectedId=data[0]?.id??null;
@@ -304,31 +300,20 @@ function adminPanel(){
    const item=selected;
    if(!item){adminContentView='list';adminPanel();return}
    if(isBank){
-    editor='<form id="adminContentForm" class="adm-editor"><label>Soru metni<textarea class="adm-field" name="question" rows="4" required>'+safe(item.question)+'</textarea></label><label>Kategori'+categorySelect('category',item.category||'')+'</label><div><div class="eyebrow" style="margin-bottom:9px">CEVAP ŞIKLARI</div><div class="adm-options">'+item.options.map(o=>'<label class="adm-option-label"><span>'+safe(o.key)+'</span><input class="adm-field" name="option_'+safe(o.key)+'" value="'+safe(o.text)+'" required></label>').join('')+'</div></div><div class="adm-editor-grid"><label>Doğru cevap<select class="adm-field" name="answer">'+item.options.map(o=>'<option value="'+safe(o.key)+'" '+(o.key===item.answer?'selected':'')+'>'+safe(o.key)+' şıkkı</option>').join('')+'</select></label></div><label>Açıklama / bilgi notu<textarea class="adm-field" name="explanation" rows="4">'+safe(item.explanation||'')+'</textarea></label><div class="adm-editor-actions"><button class="btn btn-primary" type="submit">Değişiklikleri kaydet</button><button class="btn btn-secondary" type="button" id="adminCancelEdit">Vazgeç</button></div></form>';
+    editor='<form id="adminContentForm" class="adm-editor"><label>Soru metni<textarea class="adm-field" name="question" rows="4" required>'+safe(item.question)+'</textarea></label><div><div class="eyebrow" style="margin-bottom:9px">CEVAP ŞIKLARI</div><div class="adm-options">'+item.options.map(o=>'<label class="adm-option-label"><span>'+safe(o.key)+'</span><input class="adm-field" name="option_'+safe(o.key)+'" value="'+safe(o.text)+'" required></label>').join('')+'</div></div><div class="adm-editor-grid"><label>Doğru cevap<select class="adm-field" name="answer">'+item.options.map(o=>'<option value="'+safe(o.key)+'" '+(o.key===item.answer?'selected':'')+'>'+safe(o.key)+' şıkkı</option>').join('')+'</select></label></div><label>Açıklama / bilgi notu<textarea class="adm-field" name="explanation" rows="4">'+safe(item.explanation||'')+'</textarea></label><div class="adm-editor-actions"><button class="btn btn-primary" type="submit">Değişiklikleri kaydet</button><button class="btn btn-secondary" type="button" id="adminCancelEdit">Vazgeç</button></div></form>';
    }else{
-    editor='<form id="adminContentForm" class="adm-editor"><label>Konu başlığı'+categorySelect('topic',item.topic||'')+'</label><label>Soru / hatırlatma<textarea class="adm-field" name="question" rows="4" required>'+safe(item.question)+'</textarea></label><div class="adm-editor-grid"><label>Kayıt türü<select class="adm-field" name="kind"><option value="Not" '+(item.kind==='Not'?'selected':'')+'>Not</option><option value="Cevap" '+(item.kind==='Cevap'?'selected':'')+'>Cevap</option></select></label></div><label>Cevap / açıklama<textarea class="adm-field" name="answer" rows="6" required>'+safe(item.answer)+'</textarea></label><div class="adm-editor-actions"><button class="btn btn-primary" type="submit">Değişiklikleri kaydet</button><button class="btn btn-secondary" type="button" id="adminCancelEdit">Vazgeç</button></div></form>';
+    editor='<form id="adminContentForm" class="adm-editor"><label>Soru / hatırlatma<textarea class="adm-field" name="question" rows="4" required>'+safe(item.question)+'</textarea></label><div class="adm-editor-grid"><label>Kayıt türü<select class="adm-field" name="kind"><option value="Not" '+(item.kind==='Not'?'selected':'')+'>Not</option><option value="Cevap" '+(item.kind==='Cevap'?'selected':'')+'>Cevap</option></select></label></div><label>Cevap / açıklama<textarea class="adm-field" name="answer" rows="6" required>'+safe(item.answer)+'</textarea></label><div class="adm-editor-actions"><button class="btn btn-primary" type="submit">Değişiklikleri kaydet</button><button class="btn btn-secondary" type="button" id="adminCancelEdit">Vazgeç</button></div></form>';
    }
   }
   const listHtml=visibleItems.map(item=>{
    const isSelected=selected&&String(selected.id)===String(item.id);
-   const meta=isBank?(item.category||'Kategori belirtilmemiş'):(item.topic||'Konu belirtilmemiş');
-   const type=!isBank?'<span class="adm-pill '+(item.kind==='Cevap'?'answer':'')+'">'+safe(item.kind||'Not')+'</span>':'';
-   return '<article class="adm-item"><div class="adm-item-top"><span class="adm-item-meta">KAYIT #'+safe(item.id)+' · '+safe(meta)+'</span>'+type+'</div><h3>'+safe(item.question)+'</h3><div class="adm-item-actions"><button type="button" class="adm-action-btn edit" data-edit-id="'+safe(item.id)+'" title="Kaydı düzenle" aria-label="Kaydı düzenle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>Düzenle</span></button><button type="button" class="adm-action-btn delete" data-delete-id="'+safe(item.id)+'" title="Kaydı sil" aria-label="Kaydı sil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>Sil</span></button></div></article>';
+      const type=!isBank?'<span class="adm-pill '+(item.kind==='Cevap'?'answer':'')+'">'+safe(item.kind||'Not')+'</span>':'';
+   return '<article class="adm-item"><div class="adm-item-top"><span class="adm-item-meta">KAYIT #'+safe(item.id)+'</span>'+type+'</div><h3>'+safe(item.question)+'</h3><div class="adm-item-actions"><button type="button" class="adm-action-btn edit" data-edit-id="'+safe(item.id)+'" title="Kaydı düzenle" aria-label="Kaydı düzenle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>Düzenle</span></button><button type="button" class="adm-action-btn delete" data-delete-id="'+safe(item.id)+'" title="Kaydı sil" aria-label="Kaydı sil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>Sil</span></button></div></article>';
   }).join('')||'<div class="adm-empty">Aramanla eşleşen kayıt bulunamadı.</div>';
   app.innerHTML=styles+'<div class="adm-wrap">'+top+
    (adminContentView==='edit'?'<section class="panel"><div class="adm-list-head"><div><div class="eyebrow">KAYIT DÜZENLEME</div><h2 style="margin:4px 0 0">Kayıt #'+safe(selected?.id??'')+'</h2></div><button type="button" class="btn btn-secondary" id="adminCancelEdit">← Listeye dön</button></div><div style="height:15px"></div>'+editor+'</section>':
-   '<section class="panel adm-wrap" style="gap:13px"><div class="adm-list-head"><div><h2 class="adm-section-title">'+label+'</h2><span class="muted small">'+count+' kayıt bulunuyor</span></div><button type="button" class="btn btn-primary" id="adminAddContent">+ Yeni '+(isBank?'soru':'not')+'</button></div><div class="adm-filters"><input class="adm-field" id="adminContentSearch" type="search" placeholder="'+(isBank?'Soru veya şık ara...':'Not veya cevap ara...')+'" value="'+safe(adminContentSearch)+'"><select class="adm-field" id="adminContentFilter"><option value="">Tüm '+(isBank?'kategoriler':'konular')+'</option>'+categoriesForData.map(c=>'<option value="'+safe(c)+'" '+(adminContentFilter===c?'selected':'')+'>'+safe(c)+'</option>').join('')+'</select></div><div class="adm-item-meta">'+filtered.length+' kayıt · '+(filtered.length?((adminContentPage-1)*adminPageSize+1):0)+'–'+Math.min(adminContentPage*adminPageSize,filtered.length)+' arası gösteriliyor</div><div class="adm-items">'+listHtml+'</div>'+(adminPageCount>1?'<nav class="adm-pagination" aria-label="Liste sayfaları"><button type="button" class="btn btn-secondary" data-admin-page="'+(adminContentPage-1)+'" '+(adminContentPage===1?'disabled':'')+'>← Önceki</button><span>'+adminContentPage+' / '+adminPageCount+'</span><button type="button" class="btn btn-secondary" data-admin-page="'+(adminContentPage+1)+'" '+(adminContentPage===adminPageCount?'disabled':'')+'>Sonraki →</button></nav>':'')+'</section>')+
+   '<section class="panel adm-wrap" style="gap:13px"><div class="adm-list-head"><div><h2 class="adm-section-title">'+label+'</h2><span class="muted small">'+count+' kayıt bulunuyor</span></div><button type="button" class="btn btn-primary" id="adminAddContent">+ Yeni '+(isBank?'soru':'not')+'</button></div><div class="adm-filters" style="grid-template-columns:1fr"><input class="adm-field" id="adminContentSearch" type="search" placeholder="'+(isBank?'Soru veya şık ara...':'Not veya cevap ara...')+'" value="'+safe(adminContentSearch)+'"></div><div class="adm-item-meta">'+filtered.length+' kayıt · '+(filtered.length?((adminContentPage-1)*adminPageSize+1):0)+'–'+Math.min(adminContentPage*adminPageSize,filtered.length)+' arası gösteriliyor</div><div class="adm-items">'+listHtml+'</div>'+(adminPageCount>1?'<nav class="adm-pagination" aria-label="Liste sayfaları"><button type="button" class="btn btn-secondary" data-admin-page="'+(adminContentPage-1)+'" '+(adminContentPage===1?'disabled':'')+'>← Önceki</button><span>'+adminContentPage+' / '+adminPageCount+'</span><button type="button" class="btn btn-secondary" data-admin-page="'+(adminContentPage+1)+'" '+(adminContentPage===adminPageCount?'disabled':'')+'>Sonraki →</button></nav>':'')+'</section>')+
    '</div>';
-  app.querySelectorAll('[data-add-category]').forEach(btn=>btn.onclick=()=>{
-   const field=btn.dataset.addCategory,select=app.querySelector('#adminContentForm [name="'+field+'"]');
-   const name=prompt('Yeni kategori adını yaz:');if(name===null)return;
-   const value=name.trim();if(!value){alert('Kategori adı boş olamaz.');return}
-   const existing=Array.from(select.options).find(o=>o.value.toLocaleLowerCase('tr')===value.toLocaleLowerCase('tr'));
-   if(existing){select.value=existing.value;return}
-   let saved={bank:[],notes:[]};try{const raw=JSON.parse(localStorage.getItem('hg-admin-categories')||'{}');if(raw&&typeof raw==='object')saved={bank:Array.isArray(raw.bank)?raw.bank:[],notes:Array.isArray(raw.notes)?raw.notes:[]}}catch{}
-   const key=isBank?'bank':'notes';saved[key]=[...new Set([...saved[key],value])];localStorage.setItem('hg-admin-categories',JSON.stringify(saved));
-   const option=document.createElement('option');option.value=value;option.textContent=value;select.appendChild(option);select.value=value;
-  });
   const cancel=()=>adminNavigate(adminContentTab,'list',null);
   app.querySelectorAll('#adminCancelEdit').forEach(btn=>btn.onclick=cancel);
   const addButton=$('#adminAddContent');
@@ -345,7 +330,7 @@ function adminPanel(){
    try{await saveContentOverrides();adminPendingUndo={tab:categoryKey,item:JSON.parse(JSON.stringify(item)),index:at};adminHistoryLog('delete',categoryKey,item);adminPanel();showAdminUndoToast()}catch(e){target.splice(at,0,item);adminSelectedId=prev;adminPanel();alert('GitHub kaydı başarısız; silme geri alındı. '+e.message)}
   });
   const search=$('#adminContentSearch');if(search)search.oninput=()=>{adminContentSearch=search.value;adminContentPage=1;const pos=search.selectionStart;adminPanel();const next=$('#adminContentSearch');if(next){next.focus();next.setSelectionRange(pos,pos)}};
-  const filter=$('#adminContentFilter');if(filter)filter.onchange=()=>{adminContentFilter=filter.value;adminContentPage=1;adminPanel()};
+  
   app.querySelectorAll('[data-admin-page]').forEach(btn=>btn.onclick=()=>{adminContentPage=Number(btn.dataset.adminPage)||1;adminPanel()});
   const form=$('#adminContentForm');if(form)form.onsubmit=async e=>{
    e.preventDefault();const fd=new FormData(form),item=data.find(x=>String(x.id)===String(adminSelectedId));if(!item)return;const before=JSON.parse(JSON.stringify(item));
@@ -354,9 +339,9 @@ function adminPanel(){
    if(isBank){
     const options=item.options.map(o=>({...o,text:String(fd.get('option_'+o.key)||'').trim()}));
     if(options.some(o=>!o.text)){alert('Tüm cevap şıkları doldurulmalıdır.');return}
-    item.question=String(fd.get('question')||'').trim();item.category=String(fd.get('category')||'').trim();item.options=options;item.answer=String(fd.get('answer')||'A');item.explanation=String(fd.get('explanation')||'').trim();
-   }else{item.topic=String(fd.get('topic')||'').trim();item.question=String(fd.get('question')||'').trim();item.kind=String(fd.get('kind')||'Not');item.answer=String(fd.get('answer')||'').trim()}
-   if(!item.question||!(isBank?item.category:item.topic)||!(isBank?item.options.every(o=>o.text):item.answer)){alert('Lütfen zorunlu alanları doldur.');return}
+    item.question=String(fd.get('question')||'').trim();item.options=options;item.answer=String(fd.get('answer')||'A');item.explanation=String(fd.get('explanation')||'').trim();
+   }else{item.question=String(fd.get('question')||'').trim();item.kind=String(fd.get('kind')||'Not');item.answer=String(fd.get('answer')||'').trim()}
+   if(!item.question||!(isBank?item.options.every(o=>o.text):item.answer)){alert('Lütfen zorunlu alanları doldur.');return}
    try{await saveContentOverrides();adminHistoryLog(adminNewRecord?'add':'edit',categoryKey,item);adminNewRecord=false;alert('Değişiklikler GitHub’a kaydedildi ve tüm kullanıcılara yayınlandı.');adminNavigate(adminContentTab,'list',null)}catch(error){Object.keys(item).forEach(k=>delete item[k]);Object.assign(item,before);alert('GitHub kaydı başarısız; değişiklik geri alındı. '+error.message)}
   };
  }
@@ -365,7 +350,7 @@ function adminPanel(){
   const type=btn.dataset.export,exportBank=type.startsWith('bank'),isPdf=type.endsWith('pdf'),title=exportBank?'Soru Havuzu':'Sınav Notları Havuzu',records=exportBank?bank:examNotesData,date=new Date().toISOString().slice(0,10);
   if(!isPdf){const blob=new Blob([JSON.stringify({title,exportDate:date,questions:records},null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(exportBank?'Soru-Havuzu':'Sinav-Notlari-Havuzu')+'.json';a.click();URL.revokeObjectURL(url);return}
   const eh=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const rows=records.map((q,i)=>exportBank?'<article class="q"><h2>'+(i+1)+'. '+eh(q.question)+'</h2><p class="topic">'+eh(q.category||'')+'</p><ol type="A">'+(q.options||[]).map(o=>'<li>'+eh(o.text)+'</li>').join('')+'</ol><p><b>Doğru cevap:</b> '+eh(q.answer)+'</p>'+(q.explanation?'<p><b>Açıklama:</b> '+eh(q.explanation)+'</p>':'')+'</article>':'<article class="q"><h2>'+(i+1)+'. '+eh(q.question)+'</h2><p class="topic">'+eh(q.topic)+' · '+eh(q.kind)+'</p><p><b>Cevap:</b> '+eh(q.answer)+'</p></article>').join('');
+  const rows=records.map((q,i)=>exportBank?'<article class="q"><h2>'+(i+1)+'. '+eh(q.question)+'</h2><ol type="A">'+(q.options||[]).map(o=>'<li>'+eh(o.text)+'</li>').join('')+'</ol><p><b>Doğru cevap:</b> '+eh(q.answer)+'</p>'+(q.explanation?'<p><b>Açıklama:</b> '+eh(q.explanation)+'</p>':'')+'</article>':'<article class="q"><h2>'+(i+1)+'. '+eh(q.question)+'</h2><p class="topic">'+eh(q.kind)+'</p>'<p><b>Cevap:</b> '+eh(q.answer)+'</p></article>').join('');
   const w=window.open('','_blank');if(!w){alert('PDF hazırlamak için açılır pencereye izin ver.');return}
   w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>@page{size:A4;margin:18mm}body{font-family:Arial,sans-serif;color:#172033;line-height:1.5;font-size:11pt}.q{break-inside:avoid;border-bottom:1px solid #dbe2ea;padding-bottom:14px;margin-bottom:16px}h2{font-size:13pt}.topic{color:#64748b;font-size:9pt}.actions{position:sticky;top:0;background:#fff;padding:12px 0}@media print{.actions{display:none}}</style></head><body><div class="actions"><button onclick="window.print()">PDF olarak kaydet / Yazdır</button></div><h1>'+title+'</h1><p>Toplam '+records.length+' kayıt · '+date+'</p>'+rows+'</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),400);
  }));
@@ -384,8 +369,8 @@ function adminPanel(){
    let parsed;try{parsed=JSON.parse(await file.text())}catch{alert('Dosya okunamadı. Geçerli bir JSON yedek dosyası seç.');return}
    if(!parsed||parsed.format!=='HGSS-CONTENT-BACKUP'||parsed.version!==1||!Array.isArray(parsed.bank)||!Array.isArray(parsed.notes)){alert('Yedek biçimi tanınmadı. Yalnızca HGSS tam yedek dosyaları kullanılabilir.');return}
    const validIdList=items=>items.every(x=>x&&((typeof x.id==='string'&&x.id.trim())||(typeof x.id==='number'&&Number.isFinite(x.id))))&&new Set(items.map(x=>String(x.id))).size===items.length;
-   const validBank=parsed.bank.length>0&&validIdList(parsed.bank)&&parsed.bank.every(q=>q&&typeof q.question==='string'&&q.question.trim()&&typeof q.category==='string'&&q.category.trim()&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=10&&q.options.every(o=>o&&typeof o.key==='string'&&o.key.trim()&&typeof o.text==='string'&&o.text.trim())&&new Set(q.options.map(o=>o.key)).size===q.options.length&&q.options.some(o=>o.key===q.answer));
-   const validNotes=parsed.notes.length>0&&validIdList(parsed.notes)&&parsed.notes.every(n=>n&&typeof n.topic==='string'&&n.topic.trim()&&typeof n.question==='string'&&n.question.trim()&&typeof n.answer==='string'&&n.answer.trim());
+   const validBank=parsed.bank.length>0&&validIdList(parsed.bank)&&parsed.bank.every(q=>q&&typeof q.question==='string'&&q.question.trim()&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=10&&q.options.every(o=>o&&typeof o.key==='string'&&o.key.trim()&&typeof o.text==='string'&&o.text.trim())&&new Set(q.options.map(o=>o.key)).size===q.options.length&&q.options.some(o=>o.key===q.answer));
+   const validNotes=parsed.notes.length>0&&validIdList(parsed.notes)&&parsed.notes.every(n=>n&&typeof n.question==='string'&&n.question.trim()&&typeof n.answer==='string'&&n.answer.trim());
    if(!validBank||!validNotes){alert('Yedek dosyasındaki veriler doğrulanamadı. Mevcut içerik korunmuştur; dosyada eksik veya hatalı kayıt olabilir.');return}
    if(!confirm('Yedek doğrulandı.\n\nSoru: '+parsed.bank.length+'\nSınav notu: '+parsed.notes.length+'\n\nMevcut iki havuz bu yedekteki verilerle değiştirilecek ve GitHub’a kaydedilecek. Devam edilsin mi?'))return;
    const oldBank=JSON.parse(JSON.stringify(bank)),oldNotes=JSON.parse(JSON.stringify(examNotesData));
@@ -463,7 +448,7 @@ function review(){
  <section class="review-deck">
   <div class="review-deck-top"><span class="review-total-label">TOPLAM KART</span><strong>${cards.length} <small>KART</small></strong></div>
   <div class="review-progress-track"><i style="width:${number/cards.length*100}%"></i></div>
-  <div class="review-counter"><span>${esc(card.category||'GENEL SORU')}</span><b>${number} <i>/</i> ${cards.length}</b></div>
+  <div class="review-counter"><span>TEKRAR SORUSU</span><b>${number} <i>/</i> ${cards.length}</b></div>
   <div class="review-status-row"><span class="review-status-pill ${card.lastReviewed?'is-reviewed':'is-pending'}" id="reviewCardStatus">${card.lastReviewed?'✓ Daha önce incelendi':'○ Henüz incelenmedi'}</span><span class="review-status-count" id="reviewStatusCount">${reviewedCount} / ${cards.length} incelendi</span></div>
   <button type="button" class="review-flashcard ${state.reviewFlipped?'is-flipped':''}" id="reviewFlipCard" aria-label="${state.reviewFlipped?'Soruyu görmek için':'Cevabı görmek için'} karta dokun">
    <span class="review-card-inner">
@@ -509,7 +494,7 @@ function markedQuestionsPage(){
  ${q?`<section class="review-deck marked-deck">
   <div class="review-deck-top"><span class="review-total-label">İŞARETLİ SORU</span><strong>${items.length} <small>SORU</small></strong></div>
   <div class="review-progress-track"><i style="width:${n/items.length*100}%"></i></div>
-  <div class="review-counter"><span>${esc(categoryName(q.category))}</span><b>${n} <i>/</i> ${items.length}</b></div>
+  <div class="review-counter"><span>İŞARETLİ SORU</span><b>${n} <i>/</i> ${items.length}</b></div>
   <button type="button" class="review-flashcard ${state.markedFlipped?'is-flipped':''}" id="markedFlipCard" aria-label="${state.markedFlipped?'Soruyu görmek için':'Seçenekleri görmek için'} karta dokun">
    <span class="review-card-inner">
     <span class="review-card-face review-card-front">
@@ -545,7 +530,7 @@ function training(){
  const q=current(),n=state.index+1,total=state.list.length,chosen=state.selected,pct=Math.round(n/total*100);
  const shuffledOptions=displayOptions(q),markedCount=Object.keys(state.markedPool).filter(id=>state.markedPool[id]).length;
  app.innerHTML=`<section class="session-progress-card"><div class="session-progress-top"><div><span class="session-kicker">HG-722 / SORU ÇÖZME OTURUMU</span><b>Soru çözme</b></div><strong><span>${String(n).padStart(2,'0')}</span><i>/</i>${String(total).padStart(2,'0')}</strong></div><div class="session-progress-track" role="progressbar" aria-label="Soru ilerlemesi" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${n}"><i style="width:${pct}%"></i></div><div class="session-progress-foot"><span>Çözüm ilerlemesi</span><b>%${pct}</b></div></section>
- <section class="question-workspace"><div class="question-workspace-head"><div class="question-category"><span class="category-indicator"></span>${esc(categoryName(q.category))}</div><button class="question-bookmark ${state.markedPool[q.id]?'is-marked':''}" id="markQuestion" aria-pressed="${!!state.markedPool[q.id]}"><span>${state.markedPool[q.id]?'★':'☆'}</span><span>${state.markedPool[q.id]?'İşareti kaldır':'Soruyu işaretle'}</span></button></div>
+ <section class="question-workspace"><div class="question-workspace-head"><div></div><button class="question-bookmark ${state.markedPool[q.id]?'is-marked':''}" id="markQuestion" aria-pressed="${!!state.markedPool[q.id]}"><span>${state.markedPool[q.id]?'★':'☆'}</span><span>${state.markedPool[q.id]?'İşareti kaldır':'Soruyu işaretle'}</span></button></div>
  <div class="question-card"><span class="question-quote question-quote-open">“</span><div class="question-card-label">SORU ${String(n).padStart(2,'0')}</div><h2 class="question">${highlightQuestion(q.question)}</h2><span class="question-quote question-quote-close">”</span></div>
  <div class="choice-section-head"><b>Doğru olduğunu düşündüğün seçeneği işaretle</b><span>4 seçenek</span></div>
  <div class="choice-grid">${shuffledOptions.map(o=>{let cls='';if(state.checked){if(o.key===q.answer)cls='correct';else if(o.key===chosen)cls='wrong'}else if(o.key===chosen)cls='selected';return `<button type="button" class="choice ${cls}" data-choice="${o.key}" ${state.checked?'disabled':''} aria-pressed="${o.key===chosen}" ${state.checked?'aria-disabled="true"':''}><span class="letter">${o.label}</span><span class="choice-copy">${esc(o.text)}</span><span class="choice-state" aria-hidden="true">${state.checked&&o.key===q.answer?'✓':o.key===chosen?'●':''}</span></button>`}).join('')}</div>
