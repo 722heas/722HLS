@@ -527,7 +527,7 @@ function markedQuestionsPage(){
  if(state.markedIndex===undefined)state.markedIndex=0;
  state.markedIndex=Math.min(Math.max(0,state.markedIndex),Math.max(0,items.length-1));
  const n=state.markedIndex+1,q=items[state.markedIndex];
- app.innerHTML=`<p class="muted">Kaydettiğin soruları tek tek incele. Kartı çevirerek seçenekleri ve bilgi notunu gör.</p>
+ app.innerHTML=`<section class="marked-info-card" role="note" aria-label="Bilgilendirme"><span class="marked-info-icon" aria-hidden="true">i</span><div><b>BİLGİLENDİRME</b><p>Kaydettiğin soruları tek tek incele. Kartı çevirerek seçenekleri ve bilgi notunu gör.</p></div></section>
  ${q?`<section class="review-deck marked-deck">
   <div class="review-deck-top"><span class="review-total-label">İŞARETLİ SORU</span><strong>${items.length} <small>SORU</small></strong></div>
   <div class="review-progress-track"><i style="width:${n/items.length*100}%"></i></div>
