@@ -265,7 +265,7 @@ body.light .review-flashcard{background:linear-gradient(145deg,#fff,#eaf6f5)}
 /* Compact navigation: one-row header controls + single-column menu */
 .topbar-actions{display:flex;align-items:center;gap:9px}
 .menu-toggle{font-size:19px;font-weight:700;cursor:pointer}
-.bottom-nav{position:fixed;top:calc(64px + env(safe-area-inset-top));bottom:auto;left:auto;right:max(14px,calc((100vw - 760px)/2 + 14px));transform:translateY(-8px) scale(.985);transform-origin:top right;width:min(290px,calc(100vw - 28px));height:auto;max-height:calc(100dvh - 88px);overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:10px;visibility:hidden;opacity:0;pointer-events:none;background:#0b1a2bf7;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 55px #02091499;backdrop-filter:blur(22px);z-index:30;transition:opacity .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s ease}
+.bottom-nav{position:fixed;top:calc(64px + env(safe-area-inset-top));bottom:auto;left:auto;right:max(14px,calc((100vw - 760px)/2 + 14px));transform:translateY(-10px) scale(.985);transform-origin:top right;width:min(290px,calc(100vw - 28px));height:auto;max-height:calc(100dvh - 88px);overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:10px;visibility:hidden;opacity:0;pointer-events:none;background:#0b1a2bf7;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 55px #02091499;backdrop-filter:blur(22px);z-index:30;transition:opacity .3s ease,transform .38s cubic-bezier(.22,1,.36,1),visibility .3s ease}
 .bottom-nav.open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
 .bottom-nav .nav-item{min-height:48px;display:flex;flex-direction:row;justify-content:flex-start;gap:13px;padding:0 14px;text-align:left}
 .bottom-nav .nav-item span{width:24px;flex:0 0 24px;font-size:20px;text-align:center}
@@ -1514,8 +1514,8 @@ body.light .exam-note-question .exam-question-emphasis{color:#a45b08;text-decora
 body.light .exam-notes-guarantee{color:#89520b;text-decoration-color:#c58a2b}
 
 /* Hamburger menu open/close motion */
-.menu-toggle{transition:transform .24s cubic-bezier(.2,.8,.2,1),background .2s ease,color .2s ease}
-.menu-toggle.is-open{transform:rotate(90deg);background:var(--accent-soft,#65d5d11a);color:var(--accent)}
+.menu-toggle{transition:transform .32s cubic-bezier(.22,1,.36,1),background .28s ease,color .28s ease}
+.menu-toggle.is-open{transform:rotate(45deg);background:var(--accent-soft,#65d5d11a);color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.bottom-nav,.menu-toggle{transition:none!important}}
 
 
