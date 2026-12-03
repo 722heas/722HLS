@@ -1752,3 +1752,8 @@ body.light .exam-notes-source{background:#f4f7fa;border-color:#cbd7e1;box-shadow
 body.light .exam-notes-source h2{color:#1d3042!important}
 body.light .exam-notes-source p{color:#354b60!important}
 body.light .exam-notes-source-kicker{color:#87601d}
+
+
+/* Ana sayfa sınav uyarısı: ölçülü koyu kırmızı vurgu */
+.exam-info-warning{background:#542b32;border:1px solid #8d4b53;color:#ffe1e1}
+body.light .exam-info-warning{background:#f3dddd;border-color:#d7a5a5;color:#762f38}
