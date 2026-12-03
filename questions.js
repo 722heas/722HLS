@@ -1189,35 +1189,6 @@ window.QUESTION_BANK = [
     "explanation": "Konvansiyonel x-ray cihazı kullanılması durumunda bagajlar üst üste konmamalı ve her bir bagajın arasında en az 50 cm mesafe olmalıdır."
   },
   {
-    "id": 42,
-    "category": "Havacılık Güvenliğinde Tarama Uygulamaları",
-    "question": "Teröristler, sabotaj yapmak isteyen kişiler ve hırsızlar tesislere kendilerini ne olarak göstererek girdikleri tespit edilmiştir?",
-    "options": [
-      {
-        "key": "A",
-        "text": "Tamirci, postacı"
-      },
-      {
-        "key": "B",
-        "text": "Pilot, hostes"
-      },
-      {
-        "key": "C",
-        "text": "Doktor, hemşire"
-      },
-      {
-        "key": "D",
-        "text": "Avukat, hakim"
-      },
-      {
-        "key": "E",
-        "text": "Öğretmen, öğrenci"
-      }
-    ],
-    "answer": "A",
-    "explanation": "Teröristler, sabotaj yapmak isteyen kişiler ve hırsızlar tesislere kendilerini tamirci, postacı gibi göstererek girmektedir."
-  },
-  {
     "id": 43,
     "category": "Havacılık Güvenliği Kontrol Noktası Yönetimi (U 01 E HG 510)",
     "question": "Sivil havacılık faaliyetlerinin doğası gereği taşıdığı yüksek güvenlik riski nedeniyle havalimanlarında oluşturulan kontrol noktalarının temel amacı aşağıdakilerden hangisidir?",
