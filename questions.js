@@ -1332,5 +1332,34 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
+    "id": 47,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Sıvı patlayıcı tespit sistemlerinin teknik özellikleri ve operasyonel kullanımına dair aşağıdaki bilgilerden hangisi hatalıdır?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Standart bir LEDS cihazı, hacim kapasitesi gözetmeksizin 50 ml ile 5000 ml arasındaki tüm kapları analiz edebilir"
+      },
+      {
+        "key": "B",
+        "text": "Analiz edilecek sıvı kabının alt kısmı hazne tabanına değmeli ve şişe kapağı daima hazne dışında bırakılmalıdır"
+      },
+      {
+        "key": "C",
+        "text": "Cihaza bırakılacak sıvı nesnesinin ıslak veya nemli olmamasına dikkat edilmeli, analiz sırasında cihaz sarsılmamalıdır"
+      },
+      {
+        "key": "D",
+        "text": "LEDS cihazları, konvansiyonel bir x-ray cihazı sonrasında tamamlayıcı bir tarama metodu olarak kullanılabilir"
+      },
+      {
+        "key": "E",
+        "text": "Bazı LEDS modellerinde analiz işlemi, maddenin radyo frekans bandında iyonlaştırıcı olmayan elektromanyetik alana maruz bırakılmasıyla gerçekleştirilir"
+      }
+    ],
+    "answer": "A",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
   }
 ];
