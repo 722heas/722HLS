@@ -1361,5 +1361,34 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
+    "id": 48,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Patlayıcı Tespit Köpeklerinin (EDD) patlayıcı materyali tespit etme yöntemiyle ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": [
+      {
+        "key": "A",
+        "text": "EDD sadece bagaj taramasında kullanılabilir"
+      },
+      {
+        "key": "B",
+        "text": "Tespit, patlayıcının yalnızca metal içermesi durumunda mümkündür"
+      },
+      {
+        "key": "C",
+        "text": "Tespit, patlayıcı materyalin şekli, pozisyonu ve yönünden bağımsızdır"
+      },
+      {
+        "key": "D",
+        "text": "EDD patlayıcıyı tespit ettiğinde aktif ve sesli alarm verir"
+      },
+      {
+        "key": "E",
+        "text": "Tespit, patlayıcının şekline ve konumuna bağlıdır"
+      }
+    ],
+    "answer": "D",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
   }
 ];
