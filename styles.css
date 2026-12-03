@@ -1601,3 +1601,17 @@ body.light .session-action-btn.report{background:#fff2f2;border-color:#efc9cc}
  .session-progress-layout .session-progress-card{padding:11px 9px}
  .session-action-btn{gap:4px;padding:7px 5px;font-size:9px}
 }
+
+
+/* İşaretlenen soru kartı: cevap yüzü tüm şıkları ve notu gösterecek kadar uzasın */
+.marked-deck .review-flashcard{height:auto;min-height:0;overflow:visible}
+.marked-deck .review-card-inner{height:auto;min-height:0;grid-template-rows:auto}
+.marked-deck .review-card-face{min-height:0;height:auto;overflow:visible}
+.marked-deck .review-card-front{min-height:340px}
+.marked-deck .review-card-back{min-height:340px}
+.marked-deck .marked-options{max-height:none;overflow:visible;padding-right:0}
+@media(max-width:520px){
+ .marked-deck .review-flashcard,.marked-deck .review-card-inner{min-height:0}
+ .marked-deck .review-card-face{min-height:0}
+ .marked-deck .review-card-front,.marked-deck .review-card-back{min-height:340px}
+}
