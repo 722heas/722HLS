@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 58,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Hava kargosu ile \"eşlik edilmeyen bagajlar\" arasındaki ilişki ve tanımlama hakkında aşağıdakilerden hangisi doğrudur?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kargo, posta ve yolcu bagajı tamamen aynı kurallar ve etiketleme sistemine tabidir"
+      },
+      {
+        "key": "B",
+        "text": "Yolcunun yanında taşıdığı her türlü bagaj kargo olarak kabul edilir."
+      },
+      {
+        "key": "C",
+        "text": "Kargoların güvenliği sadece hava aracına yüklendiği andan itibaren başlar"
+      },
+      {
+        "key": "D",
+        "text": "Eşlik edilmeyen ve konşimento düzenlenerek taşınan bagajlar kargo olarak tanımlanır"
+      },
+      {
+        "key": "E",
+        "text": "Havayolu işletmesi, kargonun güvenliğini kontrol etmeden her koşulda kabul etmek zorundadır"
+      }
+    ],
+    "answer": "D",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 57,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Vücudunda kalp pili ve defibrilatör gibi tıbbi cihazlar taşıyan kişilere uygulanacak güvenlik prosedürü aşağıdakilerden hangisidir?",
