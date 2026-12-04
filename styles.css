@@ -2053,3 +2053,21 @@ body:not(.light) .question-navigator-legend i.incorrect{background:#963E48!impor
 .practical-detail-v2 .practical-entry-number.practical-law-number{display:flex;flex:0 0 96px;width:96px;min-height:46px;height:auto;align-items:center;justify-content:center;padding:7px 8px;box-sizing:border-box;text-align:center;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.25;font-size:9px;font-weight:850;letter-spacing:.05px}
 .practical-detail-v2 .practical-entry-copy{min-width:0;overflow-wrap:anywhere}
 @media(max-width:390px){.practical-detail-v2 .practical-entry-number.practical-law-number{flex-basis:82px;width:82px;min-height:44px;padding:6px;font-size:8px}}
+
+/* Pratik Bilgiler bilgilendirme kartı — açık temada kontrast */
+body.light .practical-home-v3 .practical-note-premium,
+body.light-theme .practical-home-v3 .practical-note-premium,
+[data-theme="light"] .practical-home-v3 .practical-note-premium,
+html.light .practical-home-v3 .practical-note-premium{background:#F1F7F8;border-color:#D5E4E7}
+body.light .practical-home-v3 .practical-note-premium>b,
+body.light-theme .practical-home-v3 .practical-note-premium>b,
+[data-theme="light"] .practical-home-v3 .practical-note-premium b,
+html.light .practical-home-v3 .practical-note-premium b{color:#173E50}
+body.light .practical-home-v3 .practical-note-premium p,
+body.light-theme .practical-home-v3 .practical-note-premium p,
+[data-theme="light"] .practical-home-v3 .practical-note-premium p,
+html.light .practical-home-v3 .practical-note-premium p{color:#526B78}
+body.light .practical-home-v3 .practical-note-premium>span,
+body.light-theme .practical-home-v3 .practical-note-premium>span,
+[data-theme="light"] .practical-home-v3 .practical-note-premium>span,
+html.light .practical-home-v3 .practical-note-premium>span{background:#D9EEEB;color:#167B78}
