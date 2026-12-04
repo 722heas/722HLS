@@ -418,7 +418,7 @@ function adminPanel(){
   if(addButton)addButton.onclick=()=>{
    const target=isBank?bank:examNotesData,id=target.reduce((max,item)=>Math.max(max,Number(item.id)||0),0)+1;
    const item=isBank?{id,category:bank[0]?.category||'Havacılık Güvenliğinde Tarama Uygulamaları',question:'',options:['A','B','C','D','E'].map(key=>({key,text:''})),answer:'A',explanation:''}:{id,topic:'',question:'',kind:'Not',answer:''};
-   target.push(item);adminNewRecord=true;adminContentSearch='';adminNavigate(adminContentTab,'edit',id);
+   if(isBank)target.unshift(item);else target.push(item);adminNewRecord=true;adminContentSearch='';adminContentPage=1;adminNavigate(adminContentTab,'edit',id);
    const first=$('#adminContentForm [name="question"]');if(first)first.focus();
   };
   app.querySelectorAll('[data-edit-id]').forEach(btn=>btn.onclick=()=>adminNavigate(adminContentTab,'edit',btn.dataset.editId));
