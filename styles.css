@@ -2995,3 +2995,213 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
   .panel { padding: 19px; }
   .page-title { font-size: 27px; }
 }
+
+
+/* =========================================================
+   HG 722 — gerçek masaüstü arayüzü / 1. sürüm
+   Mobil düzen korunur; yalnızca geniş ekran ve yatay tablet.
+   ========================================================= */
+@media (min-width: 900px) and (orientation: landscape) {
+  :root { --desktop-sidebar: 252px; }
+  body { background: var(--bg); }
+  .app-shell { min-height: 100vh; }
+  .topbar {
+    position: sticky; top: 0; z-index: 35;
+    height: 76px; margin-left: var(--desktop-sidebar);
+    padding: 0 clamp(28px, 3.2vw, 56px);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { gap: 14px; }
+  .brand-mark {
+    width: 46px; height: 46px; border-radius: 14px;
+    box-shadow: 0 7px 18px #10283a20, inset 0 1px 0 #ffffff55;
+  }
+  .brand b { font-size: 16px; letter-spacing: -.2px; }
+  .brand small { font-size: 10px; letter-spacing: .75px; }
+  .topbar-actions { gap: 12px; }
+  .icon-btn { width: 42px; height: 42px; border-radius: 13px; }
+  .bottom-nav, .bottom-nav.open {
+    width: var(--desktop-sidebar); padding: 25px 16px 28px;
+    gap: 19px; background: var(--panel);
+    border-right: 1px solid var(--line);
+    box-shadow: 10px 0 35px #10283a0a;
+  }
+  .bottom-nav::before {
+    content: "HG 722  /  NAVİGASYON";
+    display: block; padding: 0 12px 12px;
+    color: var(--muted); font: 900 9px Manrope,sans-serif;
+    letter-spacing: 1.55px;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-group { gap: 5px; }
+  .nav-group + .nav-group { padding-top: 17px; }
+  .nav-group-label { padding: 5px 12px 9px; font-size: 9px; letter-spacing: 1.35px; }
+  .nav-item, .bottom-nav.open .nav-item {
+    min-height: 47px; padding: 10px 12px; gap: 13px;
+    border-radius: 12px;
+  }
+  .nav-item span { width: 23px; flex-basis: 23px; font-size: 19px; }
+  .nav-item small { font-size: 12px; font-weight: 750; }
+  .nav-item.active, .bottom-nav.open .nav-item.active {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .main {
+    width: min(calc(100% - var(--desktop-sidebar)), 1660px);
+    max-width: 1660px; margin: 0 auto 0 var(--desktop-sidebar);
+    padding: 38px clamp(30px, 4vw, 72px) 64px;
+  }
+  .app-footer-v2 {
+    margin-left: var(--desktop-sidebar);
+    padding: 24px clamp(30px, 4vw, 72px) 30px;
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 65%, transparent);
+  }
+
+  /* Anasayfa: geniş karşılama + iki sütunlu içerik */
+  #app:has(.home-learning-launch-card) {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: 22px; row-gap: 20px; align-content: start;
+  }
+  #app:has(.home-learning-launch-card) > .home-learning-launch-card {
+    grid-column: 1 / -1; min-height: 320px;
+    margin: 0; padding: 36px 42px 100px;
+    border-radius: 26px; box-shadow: 0 18px 44px #10283a12;
+  }
+  #app:has(.home-learning-launch-card) > .home-learning-launch-card .learning-launch-copy h2 {
+    max-width: 650px; font-size: clamp(42px,4vw,58px); line-height: 1.03;
+  }
+  #app:has(.home-learning-launch-card) > .home-learning-launch-card .learning-launch-copy p {
+    max-width: 560px; font-size: 15px; line-height: 1.75;
+  }
+  #app:has(.home-learning-launch-card) > .home-learning-launch-card .learning-launch-art {
+    width: 30%; max-width: 285px; right: 8%; top: 25px;
+  }
+  #app:has(.home-learning-launch-card) > .home-learning-launch-card .home-action-stack {
+    left: 42px; bottom: 28px; width: min(570px,58%);
+    display: flex; flex-direction: row; gap: 12px;
+  }
+  #app:has(.home-learning-launch-card) .home-action-stack .btn {
+    min-height: 48px; padding-inline: 22px; font-size: 12px;
+  }
+  #app:has(.home-learning-launch-card) > .home-lessons-launch-card,
+  #app:has(.home-learning-launch-card) > .home-practical-launch-card {
+    display: grid; grid-template-columns: minmax(0,1fr) 150px;
+    width: auto; min-height: 218px; margin: 0; padding: 25px 25px;
+    border-radius: 21px; gap: 12px;
+    box-shadow: 0 8px 25px #10283a0a;
+  }
+  #app:has(.home-learning-launch-card) > .home-lessons-launch-card .learning-launch-copy h2,
+  #app:has(.home-learning-launch-card) > .home-practical-launch-card .learning-launch-copy h2 {
+    font-size: clamp(25px,2.1vw,32px);
+  }
+  #app:has(.home-learning-launch-card) > .home-lessons-launch-card .learning-launch-copy p,
+  #app:has(.home-learning-launch-card) > .home-practical-launch-card .learning-launch-copy p {
+    max-width: 330px; font-size: 12px; line-height: 1.65;
+  }
+  #app:has(.home-learning-launch-card) > .home-lessons-launch-card .learning-launch-art,
+  #app:has(.home-learning-launch-card) > .home-practical-launch-card .learning-launch-art {
+    width: 145px; max-width: 145px; position: relative; right: auto; top: auto;
+    align-self: center;
+  }
+  #app:has(.home-learning-launch-card) > .exam-info-card,
+  #app:has(.home-learning-launch-card) > .how-to-card {
+    min-height: 170px; margin: 0; padding: 25px 28px;
+    border-radius: 19px; align-self: stretch;
+  }
+  #app:has(.home-learning-launch-card) > .exam-info-card p,
+  #app:has(.home-learning-launch-card) > .how-to-card .how-to-description {
+    font-size: 13px; line-height: 1.75;
+  }
+
+  /* İstatistikler: geniş metrik şeridi ve iki analitik panel */
+  #app:has(.stats-overview-card) {
+    display: grid; grid-template-columns: minmax(0,1.35fr) minmax(300px,.85fr);
+    gap: 22px; align-content: start;
+  }
+  #app:has(.stats-overview-card) > .eyebrow,
+  #app:has(.stats-overview-card) > .page-title,
+  #app:has(.stats-overview-card) > .stats-intro,
+  #app:has(.stats-overview-card) > .stats-overview-card { grid-column: 1 / -1; }
+  #app:has(.stats-overview-card) > .page-title { font-size: 34px; }
+  #app:has(.stats-overview-card) > .stats-overview-card {
+    margin: 0; padding: 28px; border-radius: 22px;
+  }
+  #app:has(.stats-overview-card) .stats-overview-grid {
+    grid-template-columns: repeat(6,minmax(0,1fr)); gap: 12px;
+  }
+  #app:has(.stats-overview-card) .stats-grid .stat {
+    min-height: 118px; padding: 17px 14px; border-radius: 15px;
+  }
+  #app:has(.stats-overview-card) .stats-grid .stat strong { font-size: 29px; }
+  #app:has(.stats-overview-card) > .stats-detail-card,
+  #app:has(.stats-overview-card) > .pool-rate-note {
+    margin: 0; padding: 25px 27px; border-radius: 20px;
+  }
+  #app:has(.stats-overview-card) > .stats-detail-card { grid-column: 1; }
+  #app:has(.stats-overview-card) > .pool-rate-note { grid-column: 2; }
+
+  /* Soru çözme: soru alanı + sağ çalışma paneli */
+  #app:has(.question-workspace) > .session-progress-layout,
+  #app:has(.question-workspace) > .session-progress-card { max-width: none; }
+  #app:has(.question-workspace) > .session-progress-layout { margin: 0 0 20px; }
+  #app:has(.question-workspace) .session-progress-card { border-radius: 19px; }
+  #app:has(.question-workspace) > .question-workspace {
+    display: grid; grid-template-columns: minmax(0,1fr) 290px;
+    gap: 14px 22px; max-width: none; margin: 0;
+    align-items: start;
+  }
+  #app:has(.question-workspace) .question-card {
+    grid-column: 1; padding: 32px 36px; border-radius: 21px;
+    min-height: 190px;
+  }
+  #app:has(.question-workspace) .question-card .question {
+    max-width: 1000px; font-size: clamp(23px,2vw,29px); line-height: 1.55;
+  }
+  #app:has(.question-workspace) .choice-grid {
+    grid-column: 1; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px;
+  }
+  #app:has(.question-workspace) .choice { min-height: 72px; padding: 18px 20px; font-size: 14px; }
+  #app:has(.question-workspace) .answer-feedback,
+  #app:has(.question-workspace) .explanation,
+  #app:has(.question-workspace) .question-mark-meta,
+  #app:has(.question-workspace) .q-actions { grid-column: 1; }
+  #app:has(.question-workspace) .question-navigator {
+    grid-column: 2; grid-row: 1 / span 8; position: sticky; top: 96px;
+    margin: 0; padding: 22px; border-radius: 20px;
+  }
+  #app:has(.question-workspace) .question-navigator-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; }
+  #app:has(.question-workspace) .question-nav-number { min-height: 39px; }
+  #app:has(.question-workspace) .q-actions .btn { min-height: 48px; }
+  #app:has(.question-workspace) > .exit-session-button { max-width: 250px; margin-top: 16px; }
+
+  /* İçerik ve yönetim sayfaları: masaüstü genişliği */
+  #app:has(.lessons-page), #app:has(.practical-page), #app:has(.admin-page) {
+    max-width: 1500px; margin-left: auto; margin-right: auto;
+  }
+  #app > .page-title { letter-spacing: -.7px; }
+}
+
+@media (min-width: 1200px) and (orientation: landscape) {
+  :root { --desktop-sidebar: 270px; }
+  #app:has(.home-learning-launch-card) > .home-learning-launch-card { min-height: 350px; }
+  #app:has(.home-learning-launch-card) > .home-lessons-launch-card,
+  #app:has(.home-learning-launch-card) > .home-practical-launch-card { min-height: 235px; }
+  #app:has(.question-workspace) > .question-workspace { grid-template-columns: minmax(0,1fr) 320px; }
+  #app:has(.question-workspace) .question-navigator-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+}
+
+/* Açık temada masaüstü panellerin ayrışmasını güçlendir */
+@media (min-width: 900px) and (orientation: landscape) {
+  body.light .home-learning-launch-card,
+  body.light .home-lessons-launch-card,
+  body.light .home-practical-launch-card,
+  body.light .stats-overview-card,
+  body.light .stats-detail-card,
+  body.light .question-card,
+  body.light .question-navigator {
+    border-color: #dce5ed;
+    box-shadow: 0 10px 30px #17344d0c;
+  }
+}
