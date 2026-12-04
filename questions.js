@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 57,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Vücudunda kalp pili ve defibrilatör gibi tıbbi cihazlar taşıyan kişilere uygulanacak güvenlik prosedürü aşağıdakilerden hangisidir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sadece bagajları aranır, üst araması yapılmaz."
+      },
+      {
+        "key": "B",
+        "text": "KTMD ve el dedktörü kullanılmadan sadece elle aramaya tabi tutulurlar."
+      },
+      {
+        "key": "C",
+        "text": "Doğrudan X-Ray cihazından geçirilir."
+      },
+      {
+        "key": "D",
+        "text": "Bu kişiler hiçbir şekilde güvenlik kontrolüne tabi tutulmazlar."
+      },
+      {
+        "key": "E",
+        "text": "Güvenlik tarayıcısına girmeleri zorunludur."
+      }
+    ],
+    "answer": "B",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 56,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Havalimanı güvenlik kontrol noktalarında uygulanan muafiyetler ve belirli yolcu gruplarına yönelik kısıtlamalar hakkında aşağıdakilerden hangisi yanlıştır?",
