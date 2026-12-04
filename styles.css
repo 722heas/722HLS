@@ -2711,3 +2711,27 @@ body:not(.light) .session-score-status{color:#f2c16b;background:#d99b251c;border
 .question-card-label-current .question-card-label-total{margin-left:auto;color:var(--muted);font:800 9px Manrope,sans-serif;letter-spacing:.45px}
 body:not(.light) .question-card-label-current>strong{color:#f2c16b;background:#d99b251c;border-color:#d5a34d44}
 @media(max-width:390px){.question-card-label-current{gap:6px}.question-card-label-current>strong{font-size:15px;padding:6px 8px}.question-card-label-current .question-card-label-total{font-size:8px}}
+
+
+/* Kompakt yatay performans kartı: soru ilerlemesi solda, puan göstergesi sağda */
+.session-progress-layout{display:block;margin:4px 0 15px}
+.session-progress-card{width:100%;box-sizing:border-box;padding:13px 14px;gap:0}
+.session-compact-layout{display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:center;gap:14px;min-height:118px}
+.session-solved-panel{display:grid;gap:8px;min-width:0;align-content:center}
+.session-progress-heading{font:900 9px Manrope,sans-serif;letter-spacing:1px;color:var(--muted)}
+.session-solved-summary{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0}
+.session-solved-summary>div>strong{font:900 clamp(19px,5vw,24px)/1 Manrope,sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+.session-solved-summary>b{font:900 12px Manrope,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.session-progress-card .session-progress-track{height:8px;margin:0;overflow:hidden;border-radius:99px}
+.session-progress-card .session-progress-track>i{height:100%;display:block;border-radius:inherit}
+.session-progress-caption{font:700 10px Manrope,sans-serif;color:var(--muted)}
+.session-score-column{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0}
+.session-score-gauge{display:grid;place-items:center;flex:none;width:88px;height:88px;border-radius:50%;background:conic-gradient(from -90deg,#d99b25 var(--score-angle),var(--line) var(--score-angle));box-shadow:0 4px 13px #172b4018}
+.session-score-gauge>div{display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--panel)}
+.session-score-gauge>div>strong{font:900 25px/.95 Manrope,sans-serif;letter-spacing:-.8px;color:var(--text);font-variant-numeric:tabular-nums}
+.session-score-gauge>div>span{margin-top:3px;font:900 9px/1 Manrope,sans-serif;letter-spacing:1px;color:var(--muted)}
+.session-score-rate{font:700 9px Manrope,sans-serif;color:var(--muted);white-space:nowrap}
+.session-score-status{width:max-content;max-width:100%;box-sizing:border-box;margin:1px 0 0;padding:4px 6px;border:1px solid #d5a34d55;border-radius:6px;background:#d99b2518;color:#b77916;font:900 8px/1.2 Manrope,sans-serif;letter-spacing:.35px;text-align:center;white-space:normal}
+body:not(.light) .session-score-status{color:#f2c16b;background:#d99b251c;border-color:#d5a34d44}
+.session-progress-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0}
+@media(max-width:380px){.session-progress-card{padding:11px 10px}.session-compact-layout{grid-template-columns:minmax(0,1fr) 104px;gap:9px;min-height:108px}.session-score-gauge{width:80px;height:80px}.session-score-gauge>div{width:66px;height:66px}.session-score-gauge>div>strong{font-size:23px}.session-score-rate{font-size:8px}.session-score-status{font-size:7px;padding:4px 5px}}
