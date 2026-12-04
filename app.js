@@ -680,7 +680,7 @@ function result(){
  }
  function applyTheme(light){document.body.classList.toggle('light',light);if(themeBtn){themeBtn.innerHTML=light?moonIcon:sunIcon;themeBtn.setAttribute('aria-label',light?'Koyu temaya geç':'Açık temaya geç');themeBtn.title=light?'Koyu tema':'Açık tema'}}
  let savedTheme=null;try{savedTheme=localStorage.getItem('hg-theme')}catch{}
- applyTheme(savedTheme==='light');
+ applyTheme(savedTheme!=='dark');
  if(themeBtn)themeBtn.addEventListener('click',()=>{const light=!document.body.classList.contains('light');applyTheme(light);try{localStorage.setItem('hg-theme',light?'light':'dark')}catch{}});
 
 // Restore the current application section from the URL after refresh; hash routing works on GitHub Pages.
