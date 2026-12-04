@@ -1579,7 +1579,7 @@ body.light .exam-notes-guarantee{color:#087f73;text-decoration-color:#087f73}
 .session-progress-layout .session-progress-top>strong{gap:3px;font-size:14px}
 .session-progress-layout .session-progress-top>strong>span{font-size:20px}
 .session-progress-layout .session-progress-track{margin:10px 0 7px}
-.session-progress-actions{display:grid;grid-template-rows:1fr 1fr;gap:8px;min-width:0}
+.session-progress-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:8px;min-width:0;margin-top:2px}
 .session-action-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;width:100%;padding:8px 7px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);font:800 clamp(9px,2.55vw,11px) Manrope,sans-serif;white-space:nowrap;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
 .session-action-btn:active{transform:scale(.98)}
 .session-action-icon{flex:0 0 auto;font-size:14px;line-height:1;color:var(--accent)}
