@@ -102,7 +102,7 @@ const practicalLaws=[
 ['SHT-Eğitim','Sivil Havacılık Güvenliği Eğitim ve Sertifikasyon Talimatı'],
 ['SHT-18','Tehlikeli Maddelerin Havayoluyla Taşınması Hakkında Talimat'],
 ['SHT-17.1','Tüm Havalimanları Giriş Kartı ve Havaalanı Güvenliği Talimatı'],
-['SHT-17.5','Havacılık Güvenliği Sınav Talimatı'],
+['SHT-17.5','Tarayıcı Personel Sertifikalandırma Sınav Talimatı'],
 ['SHT-17.6','Hava Kargo ve Posta Güvenliği Talimatı'],
 ['SHT-17.3','Havacılık İşletmeleri Güvenlik Yönetim Sistemi (SeMS) Talimatı'],
 ['Ek-1 (MSHGKKP)','Millî Sivil Havacılık Güvenliği Kalite Kontrol Programı'],
