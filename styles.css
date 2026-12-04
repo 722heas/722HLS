@@ -2336,3 +2336,42 @@ body.light .home-lessons-launch-card .home-lessons-link:hover{
 /* Ders Notları: bilgilendirme kartı ile soru alanı arasında nefes payı */
 .lessons-hero{margin-bottom:20px}
 @media(max-width:430px){.lessons-hero{margin-bottom:17px}}
+
+
+/* Pratik Bilgiler bilgilendirme kartı — açık tema metin kontrastı */
+body.light .practical-home-v3 .practical-hero-premium,
+body.light-theme .practical-home-v3 .practical-hero-premium,
+[data-theme="light"] .practical-home-v3 .practical-hero-premium,
+html.light .practical-home-v3 .practical-hero-premium{
+  background:radial-gradient(ellipse at 88% 18%,#d3eee8 0,transparent 42%),linear-gradient(128deg,#edf5f8 0%,#e1f0ef 58%,#e8f4f2 100%);
+  border-color:#c8e0df;
+  box-shadow:0 12px 28px rgba(28,65,76,.09)
+}
+body.light .practical-home-v3 .practical-hero-label,
+body.light-theme .practical-home-v3 .practical-hero-label,
+[data-theme="light"] .practical-home-v3 .practical-hero-label,
+html.light .practical-home-v3 .practical-hero-label{
+  color:#24666a;background:#d8eeea;border-color:#a9d4ce
+}
+body.light .practical-home-v3 .practical-hero-shield,
+body.light-theme .practical-home-v3 .practical-hero-shield,
+[data-theme="light"] .practical-home-v3 .practical-hero-shield,
+html.light .practical-home-v3 .practical-hero-shield{color:#287e78}
+body.light .practical-home-v3 .practical-hero-premium h1,
+body.light-theme .practical-home-v3 .practical-hero-premium h1,
+[data-theme="light"] .practical-home-v3 .practical-hero-premium h1,
+html.light .practical-home-v3 .practical-hero-premium h1{color:#173b4d}
+body.light .practical-home-v3 .practical-hero-premium>p,
+body.light-theme .practical-home-v3 .practical-hero-premium>p,
+[data-theme="light"] .practical-home-v3 .practical-hero-premium>p,
+html.light .practical-home-v3 .practical-hero-premium>p{color:#4c6875}
+body.light .practical-home-v3 .practical-hero-foot,
+body.light-theme .practical-home-v3 .practical-hero-foot,
+[data-theme="light"] .practical-home-v3 .practical-hero-foot,
+html.light .practical-home-v3 .practical-hero-foot{color:#39777a}
+body.light .practical-home-v3 .practical-hero-premium:after,
+body.light-theme .practical-home-v3 .practical-hero-premium:after,
+[data-theme="light"] .practical-home-v3 .practical-hero-premium:after,
+html.light .practical-home-v3 .practical-hero-premium:after{
+  border-color:#438d8730;box-shadow:0 0 0 22px #438d870b,0 0 0 48px #438d8708
+}
