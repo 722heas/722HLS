@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 55,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Yolcu tarama yöntemlerinin birden fazla aşamadan oluşmasının temel nedeni aşağıdakilerden hangisidir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Yolcu konforunu azaltmak"
+      },
+      {
+        "key": "B",
+        "text": "Tarama süresini uzatmak"
+      },
+      {
+        "key": "C",
+        "text": "Cihaz maliyetini yükseltmek"
+      },
+      {
+        "key": "D",
+        "text": "Personel sayısını artırmak"
+      },
+      {
+        "key": "E",
+        "text": "Farklı tehdit türlerinin tek bir yöntemle tespit edilememesi"
+      }
+    ],
+    "answer": "E",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 54,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Güvenlik tarayıcılarının \"anomali tarayıcıları\" olarak adlandırılmasının temel nedeni aşağıdakilerden hangisidir?",
