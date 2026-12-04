@@ -2562,3 +2562,12 @@ body.light .lessons-jump-pagination button.is-active{border-color:#c98212;backgr
 .visitor-bar{height:7px;overflow:hidden;border-radius:99px;background:var(--surface-2,rgba(128,145,165,.15))}
 .visitor-bar i{display:block;height:100%;min-width:2px;border-radius:inherit;background:linear-gradient(90deg,#168f88,#56c6ad);transition:width .25s ease}
 @media(max-width:430px){.visitor-metrics{gap:9px}.visitor-metric{padding:12px}.visitor-metric .adm-count{font-size:25px}.visitor-day-top{align-items:flex-start;flex-direction:column;gap:3px}.visitor-day-top span{text-align:left}}
+
+/* Pratik Bilgiler — havacılık güvenliği kısaltmaları giriş kartı */
+.practical-home-v3 .visual-abbreviations .practical-visual-art{background:linear-gradient(135deg,#e9f0fa,#d5e4f4)}
+.practical-home-v3 .visual-abbreviations .practical-visual-art:before{border-color:#527da966;box-shadow:0 0 0 14px #527da910,0 0 0 29px #527da90a}
+.practical-home-v3 .visual-abbreviations .art-scan{right:48px;top:20px;width:64px;height:64px;border:2px solid #4775a4;border-radius:17px;background:#f7fbff;color:#376b9c;font-size:43px;font-weight:800}
+.practical-home-v3 .visual-abbreviations .art-device{right:91px;top:61px;color:#2c7890;font-size:45px;transform:rotate(-8deg)}
+.practical-home-v3 .visual-abbreviations .art-code{right:20px;bottom:12px;padding:5px 8px;border:1px solid #6b91b4;border-radius:7px;background:#f8fbff;color:#315f8d;font-size:13px;font-weight:900;letter-spacing:2px}
+@media(max-width:390px){.practical-home-v3 .visual-abbreviations .art-scan{right:16px;top:25px;width:48px;height:48px;font-size:32px}.practical-home-v3 .visual-abbreviations .art-device{right:49px;top:65px;font-size:34px}.practical-home-v3 .visual-abbreviations .art-code{right:3px;bottom:12px;font-size:10px}}
+[data-theme="dark"] .practical-home-v3 .visual-abbreviations .practical-visual-art{filter:saturate(.85) brightness(.78)}
