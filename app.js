@@ -146,7 +146,6 @@ function lessonsPage(){
  '<div class="lessons-study-controls"><button type="button" class="lessons-prev" id="lessonsPrev">← <span>Önceki</span></button><span class="lessons-control-hint" id="lessonsControlHint"></span><button type="button" class="lessons-next" id="lessonsNext"><span>Sonraki</span> →</button></div>',
  '<div class="lessons-jump-head"><b>Soru numaraları</b><span>Doğrudan geçiş yap</span></div><div class="lessons-jump-grid" id="lessonsJumpGrid"></div></section>',
  '<p class="lessons-source-note"><b>Kaynak notu:</b> '+esc(source.note)+'</p><section class="lessons-note"><span>i</span><p><b>Kaynak doğruluğu</b> Sorular ve cevaplar gönderdiğin PDF esas alınarak aktarılmıştır. PDF’de eksik bırakılan 16. soru kökü ayrıca tamamlanmamıştır.</p></section></div>'].join('');
- const input=el('lessonsSearch');
  const position=()=>Math.max(0,matches.indexOf(index));
  function render(){const q=source.questions[index],pos=position(),open=has(revealed,index);visited=Array.from(new Set([...visited,index]));persist();
   el('lessonsCounter').textContent='SORU '+String(index+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');el('lessonsProgressText').textContent=(pos+1)+' / '+matches.length;el('lessonsProgressBar').style.width=(matches.length?Math.round((pos+1)/matches.length*100):0)+'%';
@@ -156,7 +155,7 @@ function lessonsPage(){
   el('lessonsJumpGrid').innerHTML=source.questions.map((_,i)=>'<button type="button" class="lessons-jump'+(i===index?' is-current':'')+(has(marked,i)?' is-marked':'')+(has(visited,i)?' is-visited':'')+'" data-lesson-index="'+i+'">'+String(i+1).padStart(2,'0')+'</button>').join('');
  }
  function move(dir){const target=matches[position()+dir];if(target===undefined)return;index=target;render()}
- input.addEventListener('input',()=>{const term=input.value.trim().toLocaleLowerCase('tr-TR');matches=source.questions.map((q,i)=>i).filter(i=>!term||(''+(i+1)+' '+source.questions[i][0]+' '+source.questions[i][1]).toLocaleLowerCase('tr-TR').includes(term));if(matches.length){if(!matches.includes(index))index=matches[0];render();el('lessonsReveal').disabled=false;el('lessonsBookmark').disabled=false}else{el('lessonsCounter').textContent='EŞLEŞME YOK';el('lessonsQuestionText').textContent='Aramanla eşleşen soru bulunamadı.';el('lessonsAnswerText').textContent='';el('lessonsAnswerBox').classList.remove('is-visible');el('lessonsProgressText').textContent='0 / 0';el('lessonsProgressBar').style.width='0%';el('lessonsReveal').disabled=true;el('lessonsBookmark').disabled=true;el('lessonsPrev').disabled=true;el('lessonsNext').disabled=true;el('lessonsJumpGrid').innerHTML=''}});
+
  el('lessonsPrev').addEventListener('click',()=>move(-1));el('lessonsNext').addEventListener('click',()=>move(1));
  el('lessonsReveal').addEventListener('click',()=>{revealed=has(revealed,index)?revealed.filter(i=>i!==index):[...revealed,index];render()});
  el('lessonsBookmark').addEventListener('click',()=>{marked=has(marked,index)?marked.filter(i=>i!==index):[...marked,index];render()});
