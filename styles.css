@@ -2389,3 +2389,7 @@ html.light .practical-home-v3 .practical-hero-premium:after{
   display:block;flex:1 1 0;width:0;min-width:0;max-width:none;
   box-sizing:border-box;padding:10px 0;font-size:12px;line-height:1.4
 }
+
+
+/* MSHGP ekleri ve mevzuat araması: filtrelenen kartları görünürlük durumuna göre gizle */
+.practical-detail-v2 .practical-entry[hidden]{display:none!important}
