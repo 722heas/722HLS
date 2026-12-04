@@ -2589,3 +2589,23 @@ body.light .lessons-jump-pagination button.is-active{border-color:#c98212;backgr
 .practical-detail-v2 .practical-abbr-row>span{min-width:0;color:#26384b;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
 @media(max-width:390px){.practical-detail-v2 .practical-abbr-group{padding:10px}.practical-detail-v2 .practical-abbr-row{grid-template-columns:minmax(78px,32%) minmax(0,1fr);gap:8px;padding:9px}.practical-detail-v2 .practical-abbr-row>b{font-size:12px}.practical-detail-v2 .practical-abbr-row>span{font-size:11px}}
 [data-theme="dark"] .practical-detail-v2 .practical-abbr-row{background:#f7f9fc;color:#26384b}
+
+
+/* Anasayfa Pratik Bilgiler kartı — Ders Notları kartıyla eş tasarım dili */
+.home-practical-launch-card{margin-top:13px}
+.home-practical-launch-card .learning-mode-label i{background:#69b8ec;box-shadow:0 0 0 4px #69b8ec20}
+.home-practical-launch-card .home-practical-link{
+ display:inline-flex;align-items:center;justify-content:center;min-height:42px;
+ margin-top:14px;padding:10px 16px;border:1px solid #4b9bd0;border-radius:12px;
+ background:linear-gradient(110deg,#287db5 0%,#369bd0 55%,#55afd9 100%);
+ color:#fff;font:900 11px Manrope,sans-serif;letter-spacing:.12px;
+ box-shadow:0 6px 17px #287db540,inset 0 1px #ffffff55;
+ transition:transform .2s ease,box-shadow .2s ease;
+}
+.home-practical-launch-card:hover .home-practical-link{transform:translateY(-2px);box-shadow:0 10px 22px #287db550,inset 0 1px #ffffff70}
+.home-practical-launch-card:active .home-practical-link{transform:translateY(1px) scale(.985)}
+.home-practical-launch-card .learning-launch-art svg{filter:drop-shadow(0 8px 12px #285a5a20)}
+body.light .home-practical-launch-card .home-practical-link{border-color:#216f9f;background:linear-gradient(110deg,#216f9f 0%,#2d89bd 55%,#439dc9 100%);color:#fff}
+body.light .home-practical-launch-card .learning-mode-label i{background:#278fc7;box-shadow:0 0 0 4px #278fc720}
+[data-theme="dark"] .home-practical-launch-card .learning-launch-art svg{filter:brightness(.9) saturate(.9)}
+@media(prefers-reduced-motion:reduce){.home-practical-launch-card .home-practical-link{transition:none}}
