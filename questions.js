@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 56,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Havalimanı güvenlik kontrol noktalarında uygulanan muafiyetler ve belirli yolcu gruplarına yönelik kısıtlamalar hakkında aşağıdakilerden hangisi yanlıştır?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Görevleri gereği kimlikleri gizli kalması gereken devlet güvenlik personeli, sadece o havaalanında görevli olmaları kaydıyla taramadan ve giriş kartı uygulamasından muaf tutulabilir."
+      },
+      {
+        "key": "B",
+        "text": "Boyu 100 cm'nin altında olan çocuklar ve hamileler, güvenlik tarayıcı cihazında (vücut tarayıcısı) kontrol edilemeyecek kişiler kategorisinde yer alır."
+      },
+      {
+        "key": "C",
+        "text": "Vücudunda kalp pili veya defibrilatör taşıyan kişiler, durumlarını ispatlayacak belgeyi ibraz etmeleri kaydıyla kapı ve el dedektörü kullanılmadan elle aranır."
+      },
+      {
+        "key": "D",
+        "text": "Hareket yeteneği kısıtlı yolcuların kullandığı tekerlekli sandalye veya koltuk değneği gibi ekipmanlar, kabin bagajı statüsünde taranmalıdır."
+      },
+      {
+        "key": "E",
+        "text": "Güvenlik tarayıcısından geçmeyi reddeden yolcular, herhangi bir ek kontrole tabi tutulmadan doğrudan uçağa biniş hakkına sahiptir"
+      }
+    ],
+    "answer": "E",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 55,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Yolcu tarama yöntemlerinin birden fazla aşamadan oluşmasının temel nedeni aşağıdakilerden hangisidir?",
