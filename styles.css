@@ -2735,3 +2735,19 @@ body:not(.light) .question-card-label-current>strong{color:#f2c16b;background:#d
 body:not(.light) .session-score-status{color:#f2c16b;background:#d99b251c;border-color:#d5a34d44}
 .session-progress-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0}
 @media(max-width:380px){.session-progress-card{padding:11px 10px}.session-compact-layout{grid-template-columns:minmax(0,1fr) 104px;gap:9px;min-height:108px}.session-score-gauge{width:80px;height:80px}.session-score-gauge>div{width:66px;height:66px}.session-score-gauge>div>strong{font-size:23px}.session-score-rate{font-size:8px}.session-score-status{font-size:7px;padding:4px 5px}}
+
+
+/* Başarı ve soru ilerlemesi kartı - güncel görünüm */
+.session-solved-panel{gap:9px}
+.session-progress-underbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.session-progress-underbar .session-progress-heading{font:900 10px Manrope,sans-serif;letter-spacing:.8px;color:var(--muted)}
+.session-progress-underbar>strong{font:900 16px Manrope,sans-serif;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.session-answer-counts{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font:800 clamp(9px,2.5vw,11px)/1.25 Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.session-wrong-count{color:#df4545}
+.session-correct-count{color:#15945d}
+.session-score-gauge.is-fail{background:conic-gradient(from -90deg,#e04444 var(--score-angle),var(--line) var(--score-angle))}
+.session-score-gauge.is-success{background:conic-gradient(from -90deg,#19a567 var(--score-angle),var(--line) var(--score-angle))}
+.session-score-status.is-fail{color:#dc3e3e;background:#e0444418;border-color:#e0444455}
+.session-score-status.is-success{color:#15945d;background:#19a56718;border-color:#19a56755}
+body:not(.light) .session-score-status.is-fail{color:#ff7777;background:#e0444422;border-color:#e0444466}
+body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a56722;border-color:#19a56766}
