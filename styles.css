@@ -2548,3 +2548,17 @@ body.light .how-to-reminder strong{color:#684719}
 .lessons-jump-pagination button:disabled{opacity:.35;cursor:not-allowed}
 body.light .lessons-jump-pagination button.is-active{border-color:#c98212;background:linear-gradient(120deg,#e6a02b,#f0ad32);color:#263746}
 @media(max-width:430px){.lessons-jump-grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.lessons-jump{font-size:8px;border-radius:7px}.lessons-jump-pagination{gap:5px}.lessons-jump-pagination button{min-width:30px;height:30px}}
+
+
+/* Admin paneli — ziyaretçi istatistikleri */
+.visitor-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.visitor-metric{cursor:default;gap:7px}
+.visitor-metric .adm-count{font-size:30px;line-height:1.1;color:var(--text)}
+.visitor-days{display:grid;gap:12px;margin-top:5px}
+.visitor-day{display:grid;gap:7px}
+.visitor-day-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px}
+.visitor-day-top b{color:var(--text);text-transform:capitalize}
+.visitor-day-top span{color:var(--muted);text-align:right}
+.visitor-bar{height:7px;overflow:hidden;border-radius:99px;background:var(--surface-2,rgba(128,145,165,.15))}
+.visitor-bar i{display:block;height:100%;min-width:2px;border-radius:inherit;background:linear-gradient(90deg,#168f88,#56c6ad);transition:width .25s ease}
+@media(max-width:430px){.visitor-metrics{gap:9px}.visitor-metric{padding:12px}.visitor-metric .adm-count{font-size:25px}.visitor-day-top{align-items:flex-start;flex-direction:column;gap:3px}.visitor-day-top span{text-align:left}}
