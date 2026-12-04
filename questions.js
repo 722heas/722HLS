@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 59,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Hava kargo ve postaların uçağa kabulü ile güvenlik tahditli alanlardaki (GTA) korunma süreçleri dikkate alındığında, aşağıdakilerden hangisi doğru bir ifadedir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tarayıcı personel, gönderide yasaklı madde olduğundan şüphelenirse, operasyonel hızı korumak adına gönderiyi reddetmek yerine bir sonraki istasyonda taranması için onay verebilir."
+      },
+      {
+        "key": "B",
+        "text": "Kargo taşımacılığı, maliyet açısından karayolu ve deniz yoluna göre birim ağırlık başına en ekonomik taşımacılık türüdür."
+      },
+      {
+        "key": "C",
+        "text": "Kargonun güvenliği, sadece hava taşıyıcısı tarafından teslim alındıktan sonra başlar; kargo şirketi tesisleri ile uçak arasındaki nakliye süreci güvenlik kapsamı dışındadır."
+      },
+      {
+        "key": "D",
+        "text": "Havayolu işletmesi, yetkili acente veya bilinen gönderici tarafından güvenlik kontrollerinin yapıldığını teyit etse dahi, her kargoyu kendi tesislerinde mutlaka yeniden taramak zorundadır."
+      },
+      {
+        "key": "E",
+        "text": "Güvenlik tahditli alanların kritik bölümlerinde bulunan kargo ve postalar, konumları itibarıyla yetkisiz müdahaleye karşı korunmuş olarak kabul edilir."
+      }
+    ],
+    "answer": "E",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 58,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Hava kargosu ile \"eşlik edilmeyen bagajlar\" arasındaki ilişki ve tanımlama hakkında aşağıdakilerden hangisi doğrudur?",
