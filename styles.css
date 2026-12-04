@@ -2535,3 +2535,16 @@ body.light .how-to-action-word{
 }
 body.light .exam-info-warning strong,
 body.light .how-to-reminder strong{color:#684719}
+
+
+/* Ders Notları: 25 soruluk, üç satırlı numara sayfalaması */
+.lessons-jump-grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.lessons-jump{font-size:9px;border-radius:8px}
+.lessons-jump-pagination{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:12px}
+.lessons-jump-pagination[hidden]{display:none}
+.lessons-jump-pagination button{display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font:800 11px Manrope;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.lessons-jump-pagination button:active{transform:scale(.95)}
+.lessons-jump-pagination button.is-active{border-color:#d58b18;background:linear-gradient(120deg,#e6a02b,#f0ad32);color:#263746;box-shadow:0 3px 10px #d99a2438}
+.lessons-jump-pagination button:disabled{opacity:.35;cursor:not-allowed}
+body.light .lessons-jump-pagination button.is-active{border-color:#c98212;background:linear-gradient(120deg,#e6a02b,#f0ad32);color:#263746}
+@media(max-width:430px){.lessons-jump-grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.lessons-jump{font-size:8px;border-radius:7px}.lessons-jump-pagination{gap:5px}.lessons-jump-pagination button{min-width:30px;height:30px}}
