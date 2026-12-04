@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 61,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Tedarik kontrol noktalarında kullanılan X-ray ve ETD cihazlarının birlikte kullanılması aşağıdakilerden hangisini sağlar?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Alarm sayısını sıfırlar"
+      },
+      {
+        "key": "B",
+        "text": "Tüm yasaklı maddelerin %100 kesin tespiti"
+      },
+      {
+        "key": "C",
+        "text": "Tarama süresini tamamen ortadan kaldırır"
+      },
+      {
+        "key": "D",
+        "text": "Operatör sayısını azaltır"
+      },
+      {
+        "key": "E",
+        "text": "Farklı türdeki yasaklı maddelerin daha yüksek doğrulukla tespit edilmesini"
+      }
+    ],
+    "answer": "E",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 60,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Kargo ve posta kontrol noktalarında çok katmanlı tarama uygulanmasının temel nedeni aşağıdakilerden hangisidir?",
