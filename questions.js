@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 60,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Kargo ve posta kontrol noktalarında çok katmanlı tarama uygulanmasının temel nedeni aşağıdakilerden hangisidir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tarama süresini kısaltmak"
+      },
+      {
+        "key": "B",
+        "text": "Kayıt tutma zorunluluğunu ortadan kaldırmak"
+      },
+      {
+        "key": "C",
+        "text": "Sadece metal tehditleri tespit etmek"
+      },
+      {
+        "key": "D",
+        "text": "Tek bir cihazın tüm tehditleri tespit edememesi"
+      },
+      {
+        "key": "E",
+        "text": "Personel ihtiyacını azaltmak"
+      }
+    ],
+    "answer": "D",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 59,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Hava kargo ve postaların uçağa kabulü ile güvenlik tahditli alanlardaki (GTA) korunma süreçleri dikkate alındığında, aşağıdakilerden hangisi doğru bir ifadedir?",
