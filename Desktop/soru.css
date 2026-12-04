@@ -45,7 +45,7 @@
 .q-emphasis{color:#bd7c19;font-weight:900;text-decoration:underline;text-decoration-color:#d7a64f66;text-decoration-thickness:2px;text-underline-offset:3px}
 .q-options-card{padding:17px;display:grid;gap:10px}
 .q-options-heading{margin:0 0 2px;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:.14em}
-.q-choice{display:grid;grid-template-columns:35px minmax(0,1fr) 22px;align-items:center;gap:12px;width:100%;min-height:59px;padding:11px 15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);text-align:left;font:600 12px/1.65 inherit;cursor:pointer;transition:border-color .16s,background .16s,transform .16s}
+.q-choice{display:grid;grid-template-columns:35px minmax(0,1fr) 22px;align-items:center;gap:12px;width:100%;min-height:59px;padding:11px 15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);text-align:left;font-family:inherit;font-size:12px;font-weight:600;line-height:1.65;cursor:pointer;transition:border-color .16s,background .16s,transform .16s}
 .q-choice:hover:not(:disabled){border-color:#d2ad68;background:#fbf8f1;transform:translateY(-1px)}
 .q-choice-letter{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:11px;font-weight:900}
 .q-choice-state{color:transparent;text-align:center;font-size:16px;font-weight:900}
@@ -69,7 +69,7 @@
 .q-question-actions .btn{min-width:145px}
 .q-question-actions .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .q-mark-report{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.q-tool-button{min-height:40px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:800 10px inherit;cursor:pointer}
+.q-tool-button{min-height:40px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:10px;font-weight:800;cursor:pointer}
 .q-tool-button.mark{border-color:#d7b35a66;background:#d7b35a12}.q-tool-button.report{border-color:#c66c7655;background:#c66c760d}
 .q-tool-button.is-marked{background:#d7b35a2a;border-color:#d7a64f;color:#9b6b20}
 .q-side-column{position:sticky;top:18px;display:grid;gap:14px;min-width:0}
