@@ -11,14 +11,43 @@
   <div class="desktop-shell">
     <header class="topbar">
       <a class="brand" href="Desktop.html" aria-label="HG 722 ana sayfa">
-        <span class="brand-mark"><span>HG</span><b>722</b></span>
+        <span class="brand-mark" aria-hidden="true">✈</span>
         <span class="brand-copy"><span class="brand-name">HG 722</span><span class="brand-sub">Soru havuzu ve notlar</span></span>
       </a>
       <nav class="main-nav" aria-label="Ana menü">
-        <a class="active" href="Desktop.html">Ana Sayfa</a>
-        <a href="Soruhavuzu.html">Soru Havuzu</a>
-        <a href="Notlar.html">Ders Notları</a>
-        <a href="Pratikbilgiler.html">Pratik Bilgiler</a>
+        <a class="nav-home active" href="Desktop.html">Ana Sayfa</a>
+        <div class="nav-menu">
+          <button class="nav-menu-trigger" type="button" aria-expanded="false" aria-controls="menu-ana-merkez">ANA MERKEZ <span class="nav-chevron">⌄</span></button>
+          <div class="nav-dropdown" id="menu-ana-merkez">
+            <span class="dropdown-kicker">ANA MERKEZ</span>
+            <a href="Desktop.html"><span class="dropdown-icon">⌂</span><span><b>Anasayfa</b><small>Çalışma alanına genel bakış</small></span></a>
+            <a href="Bolum.html?bolum=İstatistikler"><span class="dropdown-icon">▥</span><span><b>İstatistikler</b><small>Çalışma ilerlemeni görüntüle</small></span></a>
+          </div>
+        </div>
+        <div class="nav-menu">
+          <button class="nav-menu-trigger" type="button" aria-expanded="false" aria-controls="menu-soru-cozme">SORU ÇÖZME <span class="nav-chevron">⌄</span></button>
+          <div class="nav-dropdown" id="menu-soru-cozme">
+            <span class="dropdown-kicker">SORU ÇÖZME</span>
+            <a href="Soruhavuzu.html"><span class="dropdown-icon">✈</span><span><b>Soru Çözme Merkezi</b><small>Soru havuzunda çalışmaya başla</small></span></a>
+          </div>
+        </div>
+        <div class="nav-menu">
+          <button class="nav-menu-trigger" type="button" aria-expanded="false" aria-controls="menu-calisma-araclari">ÇALIŞMA ARAÇLARI <span class="nav-chevron">⌄</span></button>
+          <div class="nav-dropdown nav-dropdown-wide" id="menu-calisma-araclari">
+            <span class="dropdown-kicker">ÇALIŞMA ARAÇLARI</span>
+            <a href="Bolum.html?bolum=Tekrar%20Kartları"><span class="dropdown-icon">✧</span><span><b>Tekrar Kartları</b><small>Öğrendiklerini tekrar et</small></span></a>
+            <a href="Bolum.html?bolum=İşaretlenenler"><span class="dropdown-icon">☆</span><span><b>İşaretlenenler</b><small>Daha sonra inceleyeceğin sorular</small></span></a>
+            <a href="Pratikbilgiler.html"><span class="dropdown-icon">✦</span><span><b>Pratik Bilgiler</b><small>Önemli bilgilere hızlı erişim</small></span></a>
+            <a href="Notlar.html"><span class="dropdown-icon">▤</span><span><b>Ders Notları</b><small>Eğitim konularını gözden geçir</small></span></a>
+          </div>
+        </div>
+        <div class="nav-menu">
+          <button class="nav-menu-trigger" type="button" aria-expanded="false" aria-controls="menu-yonetim">YÖNETİM <span class="nav-chevron">⌄</span></button>
+          <div class="nav-dropdown nav-dropdown-right" id="menu-yonetim">
+            <span class="dropdown-kicker">YÖNETİM</span>
+            <a href="Bolum.html?bolum=Yönetim"><span class="dropdown-icon">⚙</span><span><b>Yönetim</b><small>Yönetim alanına geçiş</small></span></a>
+          </div>
+        </div>
       </nav>
       <div class="top-actions">
         <button class="theme-toggle" data-theme-toggle type="button" aria-label="Temayı değiştir"><span class="theme-icon">◐</span><span class="theme-label">Koyu tema</span></button>
