@@ -2669,3 +2669,25 @@ body.light .practical-detail-v2 .practical-abbr-row{background:#fff;border-color
 .result-rating.developing{color:#9a6410;background:#fff2d8;border:1px solid #f0d59b}
 body:not(.light) .result-rating.success{color:#8be8bd;background:#103d32;border-color:#236b54}
 body:not(.light) .result-rating.developing{color:#ffd58a;background:#46351c;border-color:#795a2b}
+
+
+/* Oturum ekranı: anlık başarı puanı ve soru ilerlemesi */
+.session-progress-card{gap:13px}
+.session-score-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:3px 2px 5px}
+.session-score-copy{display:grid;gap:5px;min-width:0}
+.session-score-label{font:900 10px Manrope,sans-serif;letter-spacing:1.15px;color:var(--muted)}
+.session-score-copy>strong{display:flex;align-items:baseline;gap:5px;color:var(--text);font:900 clamp(27px,7vw,35px)/1.05 Manrope,sans-serif;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}
+.session-score-copy>strong small{font-size:12px;letter-spacing:0;color:var(--muted);font-weight:800}
+.session-score-status{width:max-content;margin-top:2px;padding:5px 9px;border:1px solid #d5a34d55;border-radius:7px;background:#d99b2518;color:#b77916;font:900 9px Manrope,sans-serif;letter-spacing:.75px}
+body:not(.light) .session-score-status{color:#f2c16b;background:#d99b251c;border-color:#d5a34d44}
+.session-score-gauge{--score-angle:0deg;display:grid;place-items:center;flex:0 0 76px;width:76px;height:76px;border-radius:50%;background:conic-gradient(from -90deg,#d99b25 var(--score-angle),var(--line) var(--score-angle));box-shadow:0 5px 16px #172b4018}
+.session-score-gauge>div{display:grid;place-content:center;justify-items:center;width:61px;height:61px;border-radius:50%;background:var(--panel)}
+.session-score-gauge strong{color:var(--text);font:900 18px/1 Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.session-score-gauge strong small{font-size:10px;margin-left:1px;color:var(--muted)}
+.session-score-gauge span{margin-top:4px;color:var(--muted);font:900 7px Manrope,sans-serif;letter-spacing:1px}
+.session-progress-card>.session-progress-track{margin-top:1px}
+.session-progress-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-5px}
+.session-progress-foot>span{font:900 9px Manrope,sans-serif;letter-spacing:.85px;color:var(--muted)}
+.session-progress-foot>b{color:var(--text);font:900 14px Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.session-progress-foot>b i{padding:0 3px;color:var(--muted);font-style:normal;font-size:11px}
+@media(max-width:380px){.session-score-gauge{flex-basis:68px;width:68px;height:68px}.session-score-gauge>div{width:55px;height:55px}.session-score-copy>strong{font-size:29px}.session-score-label{font-size:9px}}
