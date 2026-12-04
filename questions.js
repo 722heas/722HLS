@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 54,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Güvenlik tarayıcılarının \"anomali tarayıcıları\" olarak adlandırılmasının temel nedeni aşağıdakilerden hangisidir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kişinin ayrıntılı anatomik görüntüsünü oluşturmaları"
+      },
+      {
+        "key": "B",
+        "text": "Sadece metal nesneleri tespit etmeleri"
+      },
+      {
+        "key": "C",
+        "text": "Tehditleri doğrudan tanımlayıp sınıflandırmaları"
+      },
+      {
+        "key": "D",
+        "text": "Sadece ayakkabı ve kemer gibi aksesuarları algılamaları"
+      },
+      {
+        "key": "E",
+        "text": "Gerçek tehditten ziyade vücuttaki düzensizlikleri tespit edip lokalize etmeleri"
+      }
+    ],
+    "answer": "E",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 1,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Sivil havacılık güvenliğine yönelik ilk tehditler hangi yıllarda ortaya çıkmıştır?",
