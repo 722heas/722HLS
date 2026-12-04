@@ -2187,3 +2187,19 @@ body.light .lessons-question-box{background:#f8fbfc;border-color:#dce8eb}body.li
 @keyframes lessons-answer-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:430px){.lessons-study-card{padding:12px}.lessons-question-box,.lessons-answer-box{padding:13px}.lessons-question-box>p,.lessons-answer-box>p{font-size:13px}.lessons-jump-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.lessons-control-hint{font-size:7px}.lessons-study-controls button{padding:0 8px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.lessons-progress-track span,.lessons-answer-box.is-visible{transition:none;animation:none}}
+
+/* Ders Notları bilgilendirme kartı: okunurluk ve havacılık görseli */
+.lessons-hero-copy p{color:#e0edf2;font-size:12px;line-height:1.75;font-weight:600;text-shadow:0 1px 1px #071b2a55}
+.lessons-kicker{color:#d2e7ed}
+.lessons-hero-foot{color:#c4e1e4}
+.lessons-aviation-scene{position:relative;display:grid;place-items:center;flex:0 0 118px;height:132px}
+.lessons-aviation-radar{position:absolute;width:108px;height:108px;border:1px solid #8ce9db55;border-radius:50%;box-shadow:0 0 0 11px #8ce9db12,0 0 0 23px #8ce9db09}
+.lessons-aviation-shield{position:relative;display:grid;place-items:center;width:66px;height:77px;clip-path:polygon(50% 0,94% 17%,88% 67%,50% 100%,12% 67%,6% 17%);background:linear-gradient(145deg,#b5f2e8,#36b8b0 62%,#167e8c);filter:drop-shadow(0 10px 14px #04152188)}
+.lessons-aviation-shield:before{content:"";position:absolute;inset:5px;clip-path:polygon(50% 0,94% 17%,88% 67%,50% 100%,12% 67%,6% 17%);background:linear-gradient(145deg,#17465a,#102f48)}
+.lessons-aviation-shield span{position:relative;color:#9af0df;font-size:25px;text-shadow:0 0 12px #6ce3d5}
+.lessons-aviation-plane{position:absolute;right:2px;top:18px;color:#e0fffa;font-size:23px;transform:rotate(-13deg);text-shadow:0 3px 9px #001c2b}
+.lessons-aviation-scan{position:absolute;left:8px;bottom:20px;width:32px;height:3px;border-radius:4px;background:#82e9d9;box-shadow:0 0 10px #82e9d9;transform:rotate(-25deg)}
+body.light .lessons-hero-copy p{color:#294b5b;text-shadow:none;font-weight:700}
+body.light .lessons-kicker,body.light .lessons-hero-foot{color:#345c68}
+body.light .lessons-aviation-radar{border-color:#368d8c55;box-shadow:0 0 0 11px #368d8c12,0 0 0 23px #368d8c09}
+@media(max-width:390px){.lessons-aviation-scene{flex-basis:91px;height:116px}.lessons-aviation-radar{width:83px;height:83px}.lessons-aviation-shield{width:57px;height:68px}.lessons-aviation-plane{right:0;top:15px;font-size:19px}.lessons-aviation-scan{left:2px;bottom:15px}}
