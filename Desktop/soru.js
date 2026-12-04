@@ -5,11 +5,12 @@ const KEY='hg722-desktop-question-preview-v1';
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const terms=['kabul edilmemektedir','uygulanmamalıdır','yapılmamalıdır','taşınmamalıdır','bulunmamaktadır','belirtilmemiştir','yer almamaktadır','doğru olmayan','yanlış olan','doğru değildir','yanlış değildir','mevcut değildir','geçerli değildir','uygun değildir','zorunlu değildir','gerekli değildir','mümkün değildir','ifade edilemez','yer almayan','yer almaz','söylenemez','kabul edilmez','verilemez','yapılamaz','bulunmaz','hatalıdır','yanlıştır','taşınmaz','kullanılmaz','uygulanmaz','yapılmaz','edilemez','verilmez','alınmaz','yasaktır','hariçtir','istisnadır','değildir','yanlış','hatalı','olamaz','yoktur','edilmez','almaz','değil'];
 const highlight=value=>{let safe=esc(value);const pattern=terms.sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');return safe.replace(new RegExp('(^|[^\\p{L}\\p{N}_])('+pattern+')(?=$|[^\\p{L}\\p{N}_])','giu'),(all,prefix,term)=>prefix+'<span class="q-emphasis">'+term+'</span>')};
-const fresh=()=>({started:false,list:bank.map(q=>q.id),index:0,answers:{},marked:{},navPage:0,orders:{}});
+function readMarks(){try{return JSON.parse(localStorage.getItem(KEY+'-marks')||'{}')}catch{return {}}}
+const fresh=()=>({started:false,list:bank.map(q=>q.id),index:0,answers:{},marked:readMarks(),navPage:0,orders:{}});
 let state=fresh();
 function read(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&saved.started&&Array.isArray(saved.list)&&saved.list.length&&saved.list.every(id=>bank.some(q=>String(q.id)===String(id))))return {...fresh(),...saved,started:true};}catch{}return fresh()}
 state=read();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY+'-marks',JSON.stringify(state.marked||{}))}catch{}}
 function getQuestion(id){return bank.find(q=>String(q.id)===String(id))}
 function optionsFor(q){const key=String(q.id);if(!state.orders[key]){const arr=q.options.map(o=>o.key);for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}state.orders[key]=arr}return state.orders[key].map((key,i)=>({...q.options.find(o=>o.key===key),label:String.fromCharCode(65+i)}))}
 function metrics(){const total=state.list.length;const answers=state.answers||{};const values=state.list.map(id=>answers[String(id)]).filter(Boolean);const correct=values.filter(a=>a.correct).length;const wrong=values.length-correct;const score=total?Math.round(correct/total*100):0;return {total,answered:values.length,correct,wrong,empty:total-values.length,score}}
@@ -23,7 +24,7 @@ function launch(){
 }
 function practice(){
  if(!bank.length){root.innerHTML='<section class="q-complete"><h2>Sorular yüklenemedi</h2><p>Soru havuzu verileri şu anda alınamıyor. Lütfen sayfayı yenileyin.</p></section>';return}
- const m=metrics(),n=state.index+1,id=state.list[state.index],q=getQuestion(id),answer=state.answers[String(id)]||null,opts=optionsFor(q),pages=Math.ceil(m.total/30),page=Math.min(Math.floor(state.index/30),pages-1),from=page*30,to=Math.min(m.total,from+30);
+ const m=metrics(),n=state.index+1,id=state.list[state.index],q=getQuestion(id),answer=state.answers[String(id)]||null,opts=optionsFor(q),pages=Math.ceil(m.total/30),page=Math.min(Math.max(Number(state.navPage)||0,0),pages-1),from=page*30,to=Math.min(m.total,from+30);
  const status=m.score>=70?'is-success':'is-fail';
  root.innerHTML=`<div class="q-page-heading"><div><div class="q-page-kicker">SORU ÇÖZME ALANI</div><h1>Soru Havuzu</h1><p>Her soruyu yanıtladığında değerlendirme otomatik yapılır.</p></div><span class="q-session-state"><i></i> Çalışma devam ediyor</span></div>
  <div class="q-workspace">
@@ -37,17 +38,17 @@ function practice(){
   </section>
   <aside class="q-side-column">
    <section class="q-side-card"><div class="q-score-head"><h3 class="q-side-title">ANLIK BAŞARI PUANI</h3><span class="q-score-pill">CANLI</span></div><div class="q-score-content"><div class="q-score-gauge ${status}" style="--score-angle:${m.score*3.6}deg" role="img" aria-label="Anlık başarı puanı ${m.score} puan"><div><strong>${m.score}</strong><span>PUAN</span></div></div><div class="q-score-details"><span class="q-score-rate">% ${m.score} başarı oranı</span><b class="q-score-status ${status}">${m.score>=80?'BAŞARILI / ÇOK İYİ':m.score>=70?'BAŞARILI':'GELİŞTİRİLMELİ'}</b><span class="q-score-note">Puan, doğru cevapların toplam soru sayısına oranıyla hesaplanır.</span></div></div></section>
-   <section class="q-side-card"><div class="q-number-head"><h3 class="q-side-title">SORU NUMARALARI</h3><span>${m.answered} / ${m.total} cevaplandı</span></div><div class="q-number-grid">${state.list.slice(from,to).map((item,i)=>{const idx=from+i,a=state.answers[String(item)];return `<button type="button" class="q-number ${a?(a.correct?'correct':'incorrect'):''} ${idx===state.index?'current':''}" data-index="${idx}" aria-label="${idx+1}. soru">${idx+1}</button>`}).join('')}</div><div class="q-number-pages"><button id="q-page-prev" ${page===0?'disabled':''}>‹ Önceki 30</button><span>${from+1}–${to} / ${m.total}</span><button id="q-page-next" ${page>=pages-1?'disabled':''}>Sonraki 30 ›</button></div><div class="q-number-legend"><span><i class="lg-correct"></i>Doğru</span><span><i class="lg-wrong"></i>Yanlış</span><span><i></i>Boş</span></div></section>
+   <section class="q-side-card"><div class="q-number-head"><h3 class="q-side-title">SORU NUMARALARI</h3><span>${m.answered} / ${m.total} cevaplandı</span></div><div class="q-number-grid">${state.list.slice(from,to).map((item,i)=>{const idx=from+i,a=state.answers[String(item)];return `<button type="button" class="q-number ${a?(a.correct?'correct':'incorrect'):'empty'} ${idx===state.index?'current':''}" data-index="${idx}" aria-label="${idx+1}. soru">${idx+1}</button>`}).join('')}</div><div class="q-number-pages"><button id="q-page-prev" ${page===0?'disabled':''}>‹ Önceki 30</button><span>${from+1}–${to} / ${m.total}</span><button id="q-page-next" ${page>=pages-1?'disabled':''}>Sonraki 30 ›</button></div><div class="q-number-legend"><span><i class="lg-correct"></i>Doğru</span><span><i class="lg-wrong"></i>Yanlış</span><span><i></i>Boş</span></div></section>
    <section class="q-side-card"><h3 class="q-side-title">ÇALIŞMA ÖZETİ</h3><div class="q-side-stat"><span>Toplam soru</span><b>${m.total}</b></div><div class="q-side-stat"><span>Cevaplanan</span><b>${m.answered}</b></div><div class="q-side-stat"><span>Boş kalan</span><b>${m.empty}</b></div><div class="q-side-stat"><span>İşaretlenen</span><b>${Object.values(state.marked).filter(Boolean).length}</b></div></section>
   </aside>
  </div>`;
  root.querySelectorAll('[data-choice]').forEach(button=>button.onclick=()=>{if(state.answers[String(id)])return;const choice=button.dataset.choice;state.answers[String(id)]={choice,correct:choice===q.answer};save();practice()});
- document.getElementById('q-prev').onclick=()=>{if(state.index>0){state.index--;save();practice()}};
+ document.getElementById('q-prev').onclick=()=>{if(state.index>0){state.index--;state.navPage=Math.floor(state.index/30);save();practice()}};
  document.getElementById('q-next').onclick=()=>{if(state.index<m.total-1){state.index++;state.navPage=Math.floor(state.index/30);save();practice()}else complete()};
  document.getElementById('q-mark').onclick=()=>{if(state.marked[String(id)])delete state.marked[String(id)];else state.marked[String(id)]=true;save();practice()};
- document.getElementById('q-page-prev').onclick=()=>{if(page>0){state.index=Math.max(0,(page-1)*30);save();practice()}};
- document.getElementById('q-page-next').onclick=()=>{if(page<pages-1){state.index=(page+1)*30;save();practice()}};
- root.querySelectorAll('[data-index]').forEach(button=>button.onclick=()=>{state.index=Number(button.dataset.index);save();practice()});
+ document.getElementById('q-page-prev').onclick=()=>{if(page>0){state.navPage=page-1;save();practice()}};
+ document.getElementById('q-page-next').onclick=()=>{if(page<pages-1){state.navPage=page+1;save();practice()}};
+ root.querySelectorAll('[data-index]').forEach(button=>button.onclick=()=>{state.index=Number(button.dataset.index);state.navPage=Math.floor(state.index/30);save();practice()});
  document.getElementById('q-report').onclick=reportDialog;
 }
 function reportDialog(){
