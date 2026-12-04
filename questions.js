@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 62,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Kontrol noktalarında, operasyon saatleri dışında veya kontrol noktasının kapalı olduğu zaman dilimlerinde, uygulanması gereken yapısal tedbir nedir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cihazların üzerine elektromanyetik koruyucu kılıfların serilmesi"
+      },
+      {
+        "key": "B",
+        "text": "Kilitlenebilir sabit separatörler ile yetkisiz erişimin engellenmesi"
+      },
+      {
+        "key": "C",
+        "text": "Cihazın fişinin çekilerek elektrik akımının kesilmesi"
+      },
+      {
+        "key": "D",
+        "text": "X-ray monitörlerinin teknik servis moduna alınarak kapatılması"
+      },
+      {
+        "key": "E",
+        "text": "Yedek güç kaynaklarının (UPS) manuel olarak devre dışı bırakılması"
+      }
+    ],
+    "answer": "B",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 61,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Tedarik kontrol noktalarında kullanılan X-ray ve ETD cihazlarının birlikte kullanılması aşağıdakilerden hangisini sağlar?",
