@@ -2636,3 +2636,29 @@ body.light .home-practical-launch-card .learning-mode-label i{background:#278fc7
     padding:7px 8px;
   }
 }
+
+
+/* HG 722 · Kısaltmalar için kompakt teknik liste tasarımı */
+.practical-detail-v2 .practical-abbreviation-groups{gap:13px}
+.practical-detail-v2 .practical-abbr-group{padding:12px 13px 13px;border-radius:16px;box-shadow:0 8px 20px #06142618}
+.practical-detail-v2 .practical-abbr-group h2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 1px 10px;font-size:11px;letter-spacing:.55px}
+.practical-detail-v2 .practical-abbr-group h2 small{flex:0 0 auto;padding:5px 7px;border:1px solid #ffffff45;border-radius:7px;background:#ffffff18;color:#fff;font-size:8px;letter-spacing:.7px}
+.practical-detail-v2 .practical-abbr-rows{gap:6px}
+.practical-detail-v2 .practical-abbr-row{width:100%;min-height:0;grid-template-columns:108px minmax(0,1fr);gap:12px;margin:0;padding:8px 10px;border:1px solid #e8edf2;border-radius:9px;background:#fff;box-shadow:0 1px 3px #10243a0a}
+.practical-detail-v2 .practical-abbr-row>b.practical-abbr-code{font-size:11px;line-height:1.25;font-weight:850;letter-spacing:.1px}
+.practical-detail-v2 .practical-abbr-row>span.practical-abbr-description{font-size:11px;line-height:1.35;font-weight:550;color:#26384b}
+.practical-detail-v2 .abbr-blue .practical-abbr-row>b{color:#07529a}
+.practical-detail-v2 .abbr-green .practical-abbr-row>b{color:#176d22}
+.practical-detail-v2 .abbr-orange .practical-abbr-row>b{color:#873a08}
+body.light .practical-detail-v2 .practical-abbr-row{background:#fff;border-color:#e2e9f0}
+@media(max-width:430px){
+ .practical-detail-v2 .practical-abbr-group{padding:11px}
+ .practical-detail-v2 .practical-abbr-group h2{font-size:10px}
+ .practical-detail-v2 .practical-abbr-row{grid-template-columns:94px minmax(0,1fr);gap:9px;padding:7px 9px}
+ .practical-detail-v2 .practical-abbr-row>b.practical-abbr-code{font-size:10px}
+ .practical-detail-v2 .practical-abbr-row>span.practical-abbr-description{font-size:10px}
+}
+@media(max-width:360px){
+ .practical-detail-v2 .practical-abbr-row{grid-template-columns:82px minmax(0,1fr);gap:7px;padding:7px}
+ .practical-detail-v2 .practical-abbr-group h2 small{font-size:7px}
+}
