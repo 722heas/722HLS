@@ -2151,3 +2151,39 @@ body.light .lessons-kicker,body.light .lessons-hero-foot{color:#557985}
 body.light .lessons-hero-tags span{color:#167b78;border-color:#168e8b33;background:#168e8b0d}
 body.light .lessons-art-paper{box-shadow:0 12px 25px #173a4b20}
 @media(max-width:390px){.lessons-hero{padding:18px 14px 0;border-radius:18px}.lessons-hero-main{gap:1px;padding:17px 0 14px}.lessons-hero-art{flex-basis:91px;height:116px}.lessons-art-ring{width:83px;height:83px}.lessons-art-paper{width:57px;height:75px}.lessons-art-book{left:-1px;bottom:12px;font-size:22px}.lessons-hero h1{font-size:28px}.lessons-hero-copy p{font-size:10px}.lessons-hero-tags span{font-size:6px;padding:5px 7px}.lessons-empty-steps{gap:5px}.lessons-empty-steps span{font-size:7px}}
+
+/* Ders Notları — tek soru çalışma arayüzü */
+.lessons-study-card{padding:15px;border:1px solid var(--line);border-radius:19px;background:var(--panel);box-shadow:0 12px 28px #071b2a12}
+.lessons-study-top,.lessons-progress-meta,.lessons-jump-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lessons-study-top>div{display:grid;gap:4px}.lessons-study-kicker{color:var(--accent);font:850 8px Manrope;letter-spacing:1.1px}
+.lessons-study-top>div>b{color:var(--text);font:850 12px Manrope;letter-spacing:.4px}
+.lessons-bookmark{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--muted);font:800 9px Manrope}
+.lessons-bookmark span{font-size:16px;line-height:1;color:#d7a943}.lessons-bookmark.is-marked{border-color:#d9b65b66;background:#d9b65b16;color:var(--text)}
+.lessons-progress-meta{margin:17px 1px 7px;color:var(--muted);font:750 9px Manrope}.lessons-progress-meta b{color:var(--accent);font-variant-numeric:tabular-nums}
+.lessons-progress-track{height:6px;overflow:hidden;border-radius:20px;background:var(--panel2)}.lessons-progress-track span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#1b9d99,#6bd7bd);transition:width .22s ease}
+.lessons-question-box,.lessons-answer-box{margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--panel2)}
+.lessons-box-label{display:flex;align-items:center;gap:8px;color:var(--muted);font:900 8px Manrope;letter-spacing:1px}
+.lessons-box-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);font:900 13px Manrope}
+.lessons-question-box>p,.lessons-answer-box>p{margin:12px 0 1px;color:var(--text);font:650 14px/1.7 'DM Sans',sans-serif;white-space:pre-wrap}
+.lessons-answer-box{display:none;border:1px solid #35a98a66;background:linear-gradient(145deg,#eaf8f1,#e1f4ed)}
+.lessons-answer-box.is-visible{display:block;animation:lessons-answer-in .18s ease-out}.lessons-answer-box .lessons-box-label{color:#167c64}
+.lessons-answer-box .lessons-box-icon{background:#ccefe1;color:#13775f}.lessons-answer-box>p{color:#174b3d;font-weight:700}
+.lessons-reveal-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:43px;margin-top:12px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--accent) 10%,var(--panel));color:var(--accent);font:850 10px Manrope}
+.lessons-reveal-btn:disabled{opacity:.45}.lessons-study-controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:7px;margin-top:15px}
+.lessons-study-controls button{min-height:43px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font:850 10px Manrope}
+.lessons-study-controls .lessons-next{border-color:#177f80;background:linear-gradient(135deg,#167f83,#219e98);color:#fff}
+.lessons-study-controls button:disabled{opacity:.35;cursor:not-allowed}.lessons-study-controls .lessons-prev{text-align:left}.lessons-study-controls .lessons-next{text-align:right}
+.lessons-control-hint{color:var(--muted);font:750 8px Manrope;text-align:center;white-space:nowrap}
+.lessons-jump-head{margin:19px 1px 9px}.lessons-jump-head>b{color:var(--text);font:850 10px Manrope}.lessons-jump-head>span{color:var(--muted);font-size:8px}
+.lessons-jump-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px}
+.lessons-jump{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--muted);font:850 9px Manrope;font-variant-numeric:tabular-nums}
+.lessons-jump.is-visited{border-color:#58bca15c;color:var(--text)}.lessons-jump.is-marked:after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:#d9a83e}
+.lessons-jump.is-current{border-color:#168f8b;background:#d8f1eb;color:#126f6d;box-shadow:0 0 0 2px #168f8b20}
+.lessons-source-note{margin:12px 2px 0;color:var(--muted);font-size:9px;line-height:1.65}.lessons-source-note b{color:var(--text)}
+body:not(.light) .lessons-answer-box{border-color:#3b9e8166;background:linear-gradient(145deg,#123b35,#15342f)}
+body:not(.light) .lessons-answer-box .lessons-box-label{color:#8de0c1}body:not(.light) .lessons-answer-box .lessons-box-icon{background:#20594b;color:#a2f0ce}
+body:not(.light) .lessons-answer-box>p{color:#e0fff1}body:not(.light) .lessons-jump.is-current{background:#174c4c;color:#b8f5e9;border-color:#4dbbb0}
+body.light .lessons-question-box{background:#f8fbfc;border-color:#dce8eb}body.light .lessons-answer-box{background:linear-gradient(145deg,#eaf8f1,#e1f4ed)}
+@keyframes lessons-answer-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:430px){.lessons-study-card{padding:12px}.lessons-question-box,.lessons-answer-box{padding:13px}.lessons-question-box>p,.lessons-answer-box>p{font-size:13px}.lessons-jump-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.lessons-control-hint{font-size:7px}.lessons-study-controls button{padding:0 8px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.lessons-progress-track span,.lessons-answer-box.is-visible{transition:none;animation:none}}
