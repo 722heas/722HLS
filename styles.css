@@ -2912,7 +2912,7 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
 
 /* Tablet landscape: use the desktop website layout on wide tablets.
    Portrait tablets and phones continue using the existing mobile layout. */
-@media (min-width: 900px) and (orientation: landscape) {
+@media (min-width: 900px) {
   html { scroll-padding-top: 92px; }
   body { min-width: 760px; }
   .app-shell {
@@ -3001,7 +3001,7 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
    HG 722 — gerçek masaüstü arayüzü / 1. sürüm
    Mobil düzen korunur; yalnızca geniş ekran ve yatay tablet.
    ========================================================= */
-@media (min-width: 900px) and (orientation: landscape) {
+@media (min-width: 900px) {
   :root { --desktop-sidebar: 252px; }
   body { background: var(--bg); }
   .app-shell { min-height: 100vh; }
@@ -3183,7 +3183,7 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
   #app > .page-title { letter-spacing: -.7px; }
 }
 
-@media (min-width: 1200px) and (orientation: landscape) {
+@media (min-width: 1200px) {
   :root { --desktop-sidebar: 270px; }
   #app:has(.home-learning-launch-card) > .home-learning-launch-card { min-height: 350px; }
   #app:has(.home-learning-launch-card) > .home-lessons-launch-card,
@@ -3193,7 +3193,7 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
 }
 
 /* Açık temada masaüstü panellerin ayrışmasını güçlendir */
-@media (min-width: 900px) and (orientation: landscape) {
+@media (min-width: 900px) {
   body.light .home-learning-launch-card,
   body.light .home-lessons-launch-card,
   body.light .home-practical-launch-card,
