@@ -303,7 +303,9 @@ function adminLessonsPanel(){
  draw();
 }
 
+let visitorStatsRefreshTimer=null;
 async function adminVisitorsPanel(styles,top){
+ if(visitorStatsRefreshTimer)clearInterval(visitorStatsRefreshTimer);
  const safe=esc;
  const formatDay=value=>{try{return new Date(value+'T12:00:00+03:00').toLocaleDateString('tr-TR',{weekday:'short',day:'2-digit',month:'short'})}catch{return value}};
  app.innerHTML=styles+'<div class="adm-wrap">'+top+
@@ -332,7 +334,7 @@ async function adminVisitorsPanel(styles,top){
   }catch(error){content.innerHTML='<div class="adm-empty">İstatistikler yüklenemedi.<br><small>'+safe(error.message||'Bağlantıyı kontrol edip tekrar deneyin.')+'</small></div>'}
   finally{refresh.disabled=false;refresh.textContent='↻ Yenile'}
  };
- refresh.onclick=load;await load();
+ refresh.onclick=load;visitorStatsRefreshTimer=setInterval(()=>{if(state.page==='admin'&&adminContentTab==='visitors')load()},60000);await load();
 }
 
 function adminPanel(){
