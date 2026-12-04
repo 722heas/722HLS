@@ -2571,3 +2571,21 @@ body.light .lessons-jump-pagination button.is-active{border-color:#c98212;backgr
 .practical-home-v3 .visual-abbreviations .art-code{right:20px;bottom:12px;padding:5px 8px;border:1px solid #6b91b4;border-radius:7px;background:#f8fbff;color:#315f8d;font-size:13px;font-weight:900;letter-spacing:2px}
 @media(max-width:390px){.practical-home-v3 .visual-abbreviations .art-scan{right:16px;top:25px;width:48px;height:48px;font-size:32px}.practical-home-v3 .visual-abbreviations .art-device{right:49px;top:65px;font-size:34px}.practical-home-v3 .visual-abbreviations .art-code{right:3px;bottom:12px;font-size:10px}}
 [data-theme="dark"] .practical-home-v3 .visual-abbreviations .practical-visual-art{filter:saturate(.85) brightness(.78)}
+
+/* Kısaltmalar: kaynak görseldeki üç renkli kategori düzeni */
+.practical-detail-v2 .practical-abbreviation-groups{display:grid;gap:16px;margin-top:12px}
+.practical-detail-v2 .practical-abbr-group{overflow:hidden;border-radius:15px;padding:13px;background:var(--panel);border:1px solid var(--line)}
+.practical-detail-v2 .practical-abbr-group h2{margin:0 0 11px;color:#fff;font-size:13px;line-height:1.35;font-weight:850;letter-spacing:.25px}
+.practical-detail-v2 .abbr-blue{background:#07529a;border-color:#07529a}
+.practical-detail-v2 .abbr-green{background:#176d22;border-color:#176d22}
+.practical-detail-v2 .abbr-orange{background:#a74706;border-color:#a74706}
+.practical-detail-v2 .practical-abbr-rows{display:grid;gap:5px}
+.practical-detail-v2 .practical-abbr-row{display:grid;grid-template-columns:minmax(88px,30%) minmax(0,1fr);align-items:center;gap:10px;margin:0;padding:10px 11px;border:0;border-radius:7px;background:#fff;color:#26384b;box-shadow:none}
+.practical-detail-v2 .practical-abbr-row:before,.practical-detail-v2 .practical-abbr-row:after{display:none}
+.practical-detail-v2 .practical-abbr-row>b{font-size:13px;line-height:1.3;font-weight:850;overflow-wrap:anywhere}
+.practical-detail-v2 .abbr-blue .practical-abbr-row>b{color:#07529a}
+.practical-detail-v2 .abbr-green .practical-abbr-row>b{color:#176d22}
+.practical-detail-v2 .abbr-orange .practical-abbr-row>b{color:#873a08}
+.practical-detail-v2 .practical-abbr-row>span{min-width:0;color:#26384b;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:390px){.practical-detail-v2 .practical-abbr-group{padding:10px}.practical-detail-v2 .practical-abbr-row{grid-template-columns:minmax(78px,32%) minmax(0,1fr);gap:8px;padding:9px}.practical-detail-v2 .practical-abbr-row>b{font-size:12px}.practical-detail-v2 .practical-abbr-row>span{font-size:11px}}
+[data-theme="dark"] .practical-detail-v2 .practical-abbr-row{background:#f7f9fc;color:#26384b}
