@@ -2481,3 +2481,57 @@ html.light .practical-home-v3 .practical-hero-premium:after{
 @media(prefers-reduced-motion:reduce){
   .lessons-reveal-btn,.lessons-reveal-btn:before{animation:none;transition:none}
 }
+
+
+/* Anasayfa Bilgilendirme ve Çalışma Rehberi — tema uyumlu amber vurgular */
+/* Koyu tema: sıcak ve parlak amber, açık metin kontrastı */
+.exam-info-card:before,
+.how-to-card:before{background:linear-gradient(180deg,#ffd477 0%,#e69a25 100%)}
+.exam-info-kicker,
+.how-to-kicker{color:#f5c66b}
+.exam-info-warning,
+.how-to-reminder{
+  background:linear-gradient(110deg,#62451f 0%,#76501f 100%);
+  border:1px solid #e6ad4f88;
+  color:#fff0cf;
+}
+.exam-info-warning{box-shadow:inset 3px 0 #f0ad32}
+.how-to-reminder-mark{
+  background:#f0ad3230;
+  color:#ffd477;
+  border:1px solid #f0ad3266;
+}
+.how-to-action-word{
+  color:#ffd477;
+  text-decoration:underline;
+  text-decoration-color:#d99a24;
+  text-decoration-thickness:1.5px;
+  text-underline-offset:3px;
+}
+.exam-info-warning strong,
+.how-to-reminder strong{color:#fff4dc}
+
+/* Açık tema: daha koyu amber yazılar ve yumuşak altın yüzeyler */
+body.light .exam-info-kicker,
+body.light .how-to-kicker{color:#875600}
+body.light .exam-info-card:before,
+body.light .how-to-card:before{background:linear-gradient(180deg,#f4c35d 0%,#d58b18 100%)}
+body.light .exam-info-highlight{color:#805000;text-decoration-color:#d99a24}
+body.light .exam-info-warning,
+body.light .how-to-reminder{
+  background:linear-gradient(110deg,#fff4d9 0%,#ffedc2 100%);
+  border:1px solid #e4bd70;
+  color:#684719;
+}
+body.light .exam-info-warning{box-shadow:inset 3px 0 #d99a24}
+body.light .how-to-reminder-mark{
+  background:#f7dfaa;
+  color:#805000;
+  border:1px solid #e3bd70;
+}
+body.light .how-to-action-word{
+  color:#805000;
+  text-decoration-color:#d99a24;
+}
+body.light .exam-info-warning strong,
+body.light .how-to-reminder strong{color:#684719}
