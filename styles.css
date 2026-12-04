@@ -2691,3 +2691,21 @@ body:not(.light) .session-score-status{color:#f2c16b;background:#d99b251c;border
 .session-progress-foot>b{color:var(--text);font:900 14px Manrope,sans-serif;font-variant-numeric:tabular-nums}
 .session-progress-foot>b i{padding:0 3px;color:var(--muted);font-style:normal;font-size:11px}
 @media(max-width:380px){.session-score-gauge{flex-basis:68px;width:68px;height:68px}.session-score-gauge>div{width:55px;height:55px}.session-score-copy>strong{font-size:29px}.session-score-label{font-size:9px}}
+
+
+/* Çözülen soru özeti: ziyaret edilen konumdan bağımsız gerçek yanıt sayısı */
+.session-solved-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:1px}
+.session-solved-summary>div{display:grid;gap:4px}
+.session-solved-summary>div>span{font:900 9px Manrope,sans-serif;letter-spacing:.9px;color:var(--muted)}
+.session-solved-summary>div>strong{font:900 16px Manrope,sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+.session-solved-summary>div>strong i{font-style:normal;color:var(--muted);padding:0 3px}
+.session-solved-summary>b{font:900 13px Manrope,sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+.session-progress-card>.session-progress-track{margin-top:-5px}
+/* Soru kartında mevcut soru konumunu net ve kolay taranır göster */
+.question-card-label-current{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.question-card-label-current .question-card-label-kicker{font:900 8px Manrope,sans-serif;letter-spacing:1px;color:var(--muted)}
+.question-card-label-current>strong{display:inline-flex;align-items:baseline;gap:2px;padding:6px 10px;border:1px solid #d99b2555;border-radius:9px;background:#d99b2518;color:#b77916;font:900 17px/1 Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.question-card-label-current>strong small{font-size:9px;letter-spacing:.5px}
+.question-card-label-current .question-card-label-total{margin-left:auto;color:var(--muted);font:800 9px Manrope,sans-serif;letter-spacing:.45px}
+body:not(.light) .question-card-label-current>strong{color:#f2c16b;background:#d99b251c;border-color:#d5a34d44}
+@media(max-width:390px){.question-card-label-current{gap:6px}.question-card-label-current>strong{font-size:15px;padding:6px 8px}.question-card-label-current .question-card-label-total{font-size:8px}}
