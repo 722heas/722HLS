@@ -2331,3 +2331,8 @@ body.light .home-lessons-launch-card .home-lessons-link:hover{
   .home-lessons-launch-card .home-lessons-link,
   .home-lessons-launch-card .home-lessons-link:before{animation:none;transition:none}
 }
+
+
+/* Ders Notları: bilgilendirme kartı ile soru alanı arasında nefes payı */
+.lessons-hero{margin-bottom:20px}
+@media(max-width:430px){.lessons-hero{margin-bottom:17px}}
