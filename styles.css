@@ -1570,7 +1570,7 @@ body.light .exam-notes-guarantee{color:#087f73;text-decoration-color:#087f73}
 
 
 /* Soru çözme ilerleme kartı ve hızlı işlemler */
-.session-progress-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(124px,38%);align-items:stretch;gap:9px;margin:4px 0 15px}
+.session-progress-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:8px;margin:4px 0 15px}
 .session-progress-layout .session-progress-card{min-width:0;height:100%;box-sizing:border-box;margin:0;padding:13px 12px 12px;display:flex;flex-direction:column;justify-content:center}
 .session-progress-layout .session-progress-top{gap:5px}
 .session-progress-layout .session-progress-top>div{min-width:0}
@@ -1579,8 +1579,8 @@ body.light .exam-notes-guarantee{color:#087f73;text-decoration-color:#087f73}
 .session-progress-layout .session-progress-top>strong{gap:3px;font-size:14px}
 .session-progress-layout .session-progress-top>strong>span{font-size:20px}
 .session-progress-layout .session-progress-track{margin:10px 0 7px}
-.session-progress-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:8px;min-width:0;margin-top:2px}
-.session-action-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;width:100%;padding:8px 7px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);font:800 clamp(9px,2.55vw,11px) Manrope,sans-serif;white-space:nowrap;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.session-progress-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:8px;min-width:0;margin:0}
+.session-action-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;width:100%;min-height:34px;box-sizing:border-box;padding:6px 6px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font:800 clamp(9px,2.45vw,11px)/1.1 Manrope,sans-serif;white-space:nowrap;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
 .session-action-btn:active{transform:scale(.98)}
 .session-action-icon{flex:0 0 auto;font-size:14px;line-height:1;color:var(--accent)}
 .session-action-btn.mark{border-color:#d7b35a55;background:#d7b35a0d;color:var(--text)}
@@ -1597,9 +1597,11 @@ body.light .session-action-btn.report{background:#fff2f2;border-color:#efc9cc}
 .report-form textarea{resize:vertical;line-height:1.55}
 .report-form-error{min-height:15px;color:#f08080;font-size:11px}
 @media(max-width:370px){
- .session-progress-layout{grid-template-columns:minmax(0,1fr) minmax(126px,43%);gap:7px}
+ .session-progress-layout{grid-template-columns:minmax(0,1fr);gap:7px}
  .session-progress-layout .session-progress-card{padding:11px 9px}
- .session-action-btn{gap:4px;padding:7px 5px;font-size:9px}
+ .session-progress-actions{gap:6px}
+ .session-action-btn{gap:4px;padding:6px 4px;font-size:9px;min-height:32px}
+ .session-action-icon{font-size:12px}
 }
 
 
