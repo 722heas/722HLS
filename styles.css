@@ -2214,3 +2214,50 @@ body.light .lessons-aviation-radar{border-color:#368d8c55;box-shadow:0 0 0 11px 
 .home-lessons-launch-card .learning-launch-art{width:100%;max-width:145px}
 .home-lessons-launch-card .learning-launch-art svg{max-width:145px}
 @media(max-width:390px){.home-lessons-launch-card{min-height:176px;padding:16px 12px;grid-template-columns:minmax(0,1fr) 108px;gap:3px}.home-lessons-launch-card .learning-launch-copy h2{font-size:25px}.home-lessons-launch-card .learning-launch-copy p{font-size:10px}.home-lessons-launch-card .learning-launch-art svg{width:112px}.home-lessons-launch-card .learning-art-caption{font-size:6px}}
+
+
+/* Ders Notları kartı: açık temada aydınlık yüzey ve belirgin CTA. */
+body.light .home-lessons-launch-card{
+  color:#183447;
+  background:radial-gradient(ellipse at 84% 42%,#d9f5ef 0%,transparent 43%),linear-gradient(128deg,#f8fcff 0%,#edf7f8 58%,#e5f3f4 100%);
+  border-color:#8bcfc8;
+  box-shadow:0 12px 28px #17465b18,inset 0 1px #ffffff;
+}
+body.light .home-lessons-launch-card:before{
+  border-color:#429e982b;
+  box-shadow:0 0 0 22px #429e980c,0 0 0 46px #429e9808;
+}
+body.light .home-lessons-launch-card .learning-mode-label{
+  color:#267b78;
+  background:#dff5f0;
+  border-color:#83c9bd;
+}
+body.light .home-lessons-launch-card .learning-mode-label i{
+  background:#279d8e;
+  box-shadow:0 0 8px #279d8e55;
+}
+body.light .home-lessons-launch-card .learning-launch-copy h2{color:#18384b}
+body.light .home-lessons-launch-card .learning-launch-copy h2 em{color:#168c83}
+body.light .home-lessons-launch-card .learning-launch-copy p{color:#526d79}
+body.light .home-lessons-launch-card .home-lessons-link{
+  gap:10px;
+  margin-top:14px;
+  padding:9px 13px 9px 15px;
+  border:1px solid #238f88;
+  border-radius:11px;
+  background:linear-gradient(105deg,#238f88,#37aaa1);
+  color:#fff;
+  font:800 11px Manrope;
+  letter-spacing:.1px;
+  box-shadow:0 5px 13px #238f882b;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+body.light .home-lessons-launch-card .home-lessons-link b{
+  width:20px;height:20px;
+  border-color:#ffffff70;
+  font-size:15px;
+}
+body.light .home-lessons-launch-card .learning-art-caption{color:#527d83}
+body.light .home-lessons-launch-card .learning-card-corner{color:#258f88}
+body.light .home-lessons-launch-card .learning-launch-art svg{filter:drop-shadow(0 8px 12px #285a5a20)}
+body.light .home-lessons-launch-card:active .home-lessons-link{transform:translateY(1px);box-shadow:0 2px 7px #238f8825}
