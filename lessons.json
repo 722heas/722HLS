@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "title": "Sivil Havacılık Güvenliği — Çalışma Soruları ve Cevapları",
+    "subtitle": "Güvenlik Tarama Sistemleri, Bagaj Kontrolü ve Güvenlik Tahditli Alanlar (GTA)",
+    "published": true,
+    "note": "GTA ile ilgili 2 adet soru (KDM.ORG'da ünite sonu sorulardan).",
+    "questions": [
+      [
+        "KTMD'lerde bulunan \"Rastgele Alarm Verme Özelliği'nin\" temel amacı nedir?",
+        "Öngörülemezlik ve caydırıcılık katmak."
+      ],
+      [
+        "Kabin bagajı patlayıcı tespit sistemlerinde temel olarak hangi teknolojiye dayanır?",
+        "Gelişmiş yazılım analizi ve çift enerjili X-ray."
+      ],
+      [
+        "Kapı Tipi Metal Arama Dedektörleri (KTMD) neyi tespit eder?",
+        "Metal nesneleri."
+      ],
+      [
+        "EDD'nin temel görevi nedir?",
+        "Patlayıcı maddelerin kokusunu algılamak."
+      ],
+      [
+        "Uçak altı bagajının güvenlik nedeniyle açılmasında hangisi zorunlu değildir?",
+        "Bagajın açılması esnasında yolcunun hazır bulunması."
+      ],
+      [
+        "El yapımı patlayıcı düzeneğinin tam işlevi için gereken 5 unsur hangisidir?",
+        "El yapımı patlayıcı düzenekler, birden fazla unsurun birlikte çalışmasıyla işlev kazanır. Güvenlik eğitiminde şüpheli düzeneklere dokunulmamalı ve durum derhâl yetkili uzman birimlere bildirilmelidir."
+      ],
+      [
+        "Bir tomografi cihazında kırmızı renkteki bölgede bulunan metal nesnelerin yeşil renkte görülmesi neyi ifade eder?",
+        "Yerleştirilmiş bir fünye, olası bir patlayıcı mekanizması."
+      ],
+      [
+        "Bagaj kontrol süreçleri için hangisi doğrudur?",
+        "Kontrol edilen bagajların en az %10'u açılıp manuel kontrol edilmelidir."
+      ],
+      [
+        "Aşağıdakilerden hangisi yolcu tarama yöntemlerinde tamamlayıcı bir yöntemdir?",
+        "ETMD."
+      ],
+      [
+        "Aşağıdakilerden hangisi uçak altı bagajda taşınması kesinlikle yasak olan maddedir?",
+        "Her türlü patlayıcı, fünye ve fitiller."
+      ],
+      [
+        "X-ray cihazının çalışma prensibinin doğru sıralanması nedir?",
+        "X ışınlarının eşyadan geçirilmesi, alıcılar vasıtasıyla sinyallerin toplanması, tarayıcının görüntüyü yorumlaması."
+      ],
+      [
+        "Aşağıdakilerden hangisi yönlendirme görevlisinin görevlerindendir?",
+        "Monitör görevlisi ile ilgili şık hariç (I, II, IV)."
+      ],
+      [
+        "Bir X-ray cihazındaki TIP görüntüsünün X-ray operatörüne katkısı nedir?",
+        "Personelin dikkat seviyesini ölçmek."
+      ],
+      [
+        "Patlayıcı İz Tespit (PİT) cihazlarının çalışma prensibi nedir?",
+        "Buhar örnekleri ve iz kalıntılarının analizi."
+      ],
+      [
+        "Aşağıdakilerden hangisi GTA (Güvenlik Tahditli Alanlara) giriş için gereklidir?",
+        "Geçerli kimlik, yolcular için geçerli biniş kartı."
+      ],
+      [
+        "\"............ tanımı verilmiş bir soru. Hangisidir?\"",
+        "Uçak altı bagajının tanımı."
+      ],
+      [
+        "Aşağıdakilerden hangisi yolcu tarama yöntemlerinde destekleyici bir yöntemdir?",
+        "EDS ve EDD."
+      ]
+    ]
+  }
+]
