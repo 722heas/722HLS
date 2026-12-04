@@ -118,7 +118,7 @@ const lessonSources=[{
  ['Kapı Tipi Metal Arama Dedektörleri (KTMD) neyi tespit eder?','Metal nesneleri.'],
  ['EDD\'nin temel görevi nedir?','Patlayıcı maddelerin kokusunu algılamak.'],
  ['Uçak altı bagajının güvenlik nedeniyle açılmasında hangisi zorunlu değildir?','Bagajın açılması esnasında yolcunun hazır bulunması.'],
- ['El yapımı patlayıcı düzeneğinin tam işlevi için gereken 5 unsur hangisidir?','PDF’de bu sorunun cevabı beş unsur halinde verilmiştir. Güvenlik nedeniyle patlayıcı düzenek bileşenlerinin listesi burada tekrar edilmemiştir.'],
+ ['El yapımı patlayıcı düzeneğinin tam işlevi için gereken 5 unsur hangisidir?','El yapımı patlayıcı düzenekler, birden fazla unsurun birlikte çalışmasıyla işlev kazanır. Güvenlik eğitiminde şüpheli düzeneklere dokunulmamalı ve durum derhâl yetkili uzman birimlere bildirilmelidir.'],
  ['Bir tomografi cihazında kırmızı renkteki bölgede bulunan metal nesnelerin yeşil renkte görülmesi neyi ifade eder?','Yerleştirilmiş bir fünye, olası bir patlayıcı mekanizması.'],
  ['Bagaj kontrol süreçleri için hangisi doğrudur?',"Kontrol edilen bagajların en az %10'u açılıp manuel kontrol edilmelidir."],
  ['Aşağıdakilerden hangisi yolcu tarama yöntemlerinde tamamlayıcı bir yöntemdir?','ETMD.'],
@@ -147,9 +147,9 @@ function lessonsPage(){
  '<div class="lessons-jump-head"><b>Soru numaraları</b><span>Doğrudan geçiş yap</span></div><div class="lessons-jump-grid" id="lessonsJumpGrid"></div></section>',
  '<p class="lessons-source-note"><b>Kaynak notu:</b> '+esc(source.note)+'</p><section class="lessons-note"><span>i</span><p><b>Kaynak doğruluğu</b> Sorular ve cevaplar gönderdiğin PDF esas alınarak aktarılmıştır. PDF’de eksik bırakılan 16. soru kökü ayrıca tamamlanmamıştır.</p></section></div>'].join('');
  const position=()=>Math.max(0,matches.indexOf(index));
- function render(){const q=source.questions[index],pos=position(),open=has(revealed,index);visited=Array.from(new Set([...visited,index]));persist();
+ function render(){const q=source.questions[index],pos=position(),alwaysOpen=index===5,open=alwaysOpen||has(revealed,index);visited=Array.from(new Set([...visited,index]));persist();
   el('lessonsCounter').textContent='SORU '+String(index+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');el('lessonsProgressText').textContent=(pos+1)+' / '+matches.length;el('lessonsProgressBar').style.width=(matches.length?Math.round((pos+1)/matches.length*100):0)+'%';
-  el('lessonsQuestionText').textContent=q[0];el('lessonsAnswerText').textContent=q[1];el('lessonsAnswerBox').classList.toggle('is-visible',open);el('lessonsReveal').textContent=open?'◉ Cevabı Gizle':'◉ Cevabı Göster';el('lessonsReveal').setAttribute('aria-expanded',String(open));
+  el('lessonsQuestionText').textContent=q[0];el('lessonsAnswerText').textContent=q[1];el('lessonsAnswerBox').classList.toggle('is-visible',open);el('lessonsReveal').hidden=alwaysOpen;el('lessonsReveal').textContent=open?'◉ Cevabı Gizle':'◉ Cevabı Göster';el('lessonsReveal').setAttribute('aria-expanded',String(open));
   el('lessonsBookmark').classList.toggle('is-marked',has(marked,index));el('lessonsBookmark').setAttribute('aria-pressed',String(has(marked,index)));el('lessonsBookmark').innerHTML=has(marked,index)?'<span>★</span> İşaretlendi':'<span>☆</span> İşaretle';
   el('lessonsPrev').disabled=pos===0;el('lessonsNext').disabled=pos>=matches.length-1;el('lessonsControlHint').textContent=(pos+1)+' / '+matches.length+' eşleşme';
   el('lessonsJumpGrid').innerHTML=source.questions.map((_,i)=>'<button type="button" class="lessons-jump'+(i===index?' is-current':'')+(has(marked,i)?' is-marked':'')+(has(visited,i)?' is-visited':'')+'" data-lesson-index="'+i+'">'+String(i+1).padStart(2,'0')+'</button>').join('');
