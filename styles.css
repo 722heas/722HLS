@@ -2755,7 +2755,7 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
 
 
 /* HG 722 — desktop redesign, clean-sheet layout (mobile/tablet styles above are preserved) */
-@media screen and (min-width:1100px) {
+@media screen and (min-width:900px) {
   :root {
     --wide-bg:#edf1f4;
     --wide-paper:#ffffff;
