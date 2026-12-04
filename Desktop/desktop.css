@@ -314,3 +314,28 @@ body.dark .brand-mark{
   .nav-menu{height:40px}
   .top-actions{flex:0 0 auto;margin-left:0}
 }
+
+
+/* Enlarge only the top-level navigation labels; dropdown contents stay unchanged */
+.main-nav .nav-home,
+.main-nav .nav-menu-trigger{
+  font-size:12px;
+}
+@media (min-width:901px) and (max-width:1180px){
+  .main-nav .nav-home,
+  .main-nav .nav-menu-trigger{
+    font-size:10px;
+  }
+}
+@media (max-width:900px){
+  .main-nav .nav-home,
+  .main-nav .nav-menu-trigger{
+    font-size:10px;
+  }
+}
+@media (max-width:560px){
+  .main-nav .nav-home,
+  .main-nav .nav-menu-trigger{
+    font-size:9px;
+  }
+}
