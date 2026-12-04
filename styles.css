@@ -2203,3 +2203,14 @@ body.light .lessons-hero-copy p{color:#294b5b;text-shadow:none;font-weight:700}
 body.light .lessons-kicker,body.light .lessons-hero-foot{color:#345c68}
 body.light .lessons-aviation-radar{border-color:#368d8c55;box-shadow:0 0 0 11px #368d8c12,0 0 0 23px #368d8c09}
 @media(max-width:390px){.lessons-aviation-scene{flex-basis:91px;height:116px}.lessons-aviation-radar{width:83px;height:83px}.lessons-aviation-shield{width:57px;height:68px}.lessons-aviation-plane{right:0;top:15px;font-size:19px}.lessons-aviation-scan{left:2px;bottom:15px}}
+
+
+/* Homepage Ders Notları shortcut mirrors the Soru Havuzu launch card. */
+.home-lessons-launch-card{min-height:190px;margin:0 0 18px;padding:18px 17px;grid-template-columns:minmax(0,1fr) 125px;gap:8px}
+.home-lessons-launch-card .learning-launch-copy h2{margin:11px 0 7px;font-size:clamp(24px,6.5vw,30px)}
+.home-lessons-launch-card .learning-launch-copy p{max-width:245px}
+.home-lessons-launch-card .home-lessons-link{display:inline-flex;align-items:center;gap:8px;margin-top:13px;color:#83e6d7;font:800 11px Manrope;letter-spacing:.1px}
+.home-lessons-launch-card .home-lessons-link b{display:grid;place-items:center;width:22px;height:22px;border:1px solid #83e6d755;border-radius:50%;font-size:15px}
+.home-lessons-launch-card .learning-launch-art{width:100%;max-width:145px}
+.home-lessons-launch-card .learning-launch-art svg{max-width:145px}
+@media(max-width:390px){.home-lessons-launch-card{min-height:176px;padding:16px 12px;grid-template-columns:minmax(0,1fr) 108px;gap:3px}.home-lessons-launch-card .learning-launch-copy h2{font-size:25px}.home-lessons-launch-card .learning-launch-copy p{font-size:10px}.home-lessons-launch-card .learning-launch-art svg{width:112px}.home-lessons-launch-card .learning-art-caption{font-size:6px}}
