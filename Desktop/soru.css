@@ -125,3 +125,13 @@ body.dark .q-report-dialog select,body.dark .q-report-dialog textarea{background
 @media(max-width:1050px){.desktop-shell{padding-left:26px;padding-right:26px}.q-workspace{grid-template-columns:minmax(0,1fr) 285px;gap:14px}.q-score-content{gap:10px}.q-score-gauge{flex-basis:96px;width:96px;height:96px}.q-score-gauge>div{width:78px;height:78px}.q-score-gauge strong{font-size:25px}.q-number-grid{gap:5px}}
 @media(max-width:850px){.question-page{padding-top:24px}.q-workspace{grid-template-columns:1fr}.q-side-column{position:static;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.q-launch{grid-template-columns:1fr 210px;padding:34px}.q-number-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:620px){.desktop-shell{padding-left:15px;padding-right:15px}.q-page-heading{align-items:flex-start;flex-direction:column}.q-launch{grid-template-columns:1fr;padding:28px 23px;min-height:0}.q-launch-art{display:none}.q-launch h2{font-size:34px}.q-launch-actions{flex-direction:column;align-items:stretch}.q-launch .btn{width:100%}.q-side-column{grid-template-columns:1fr}.q-question-card{padding:22px 19px}.q-question-text{font-size:18px}.q-options-card{padding:12px}.q-choice{grid-template-columns:31px minmax(0,1fr) 16px;gap:9px;padding:10px;min-height:55px;font-size:11px}.q-mark-report{grid-template-columns:1fr}.q-question-actions .btn{min-width:0;flex:1}.q-score-content{justify-content:flex-start}.q-number-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.q-session-overview{padding:15px}.q-complete{margin:20px auto;padding:28px 18px}}
+
+.q-number.empty{border-color:#0d9488;background:#0d9488;color:#fff}
+.q-number-legend i{background:#0d9488}
+.q-number-tools{display:grid;grid-template-columns:auto 54px 42px 1fr;align-items:center;gap:6px;margin-top:12px}
+.q-jump-label{color:var(--muted);font-size:9px;font-weight:800}
+.q-number-tools input{width:100%;min-width:0;height:30px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--page);color:var(--ink);font-family:inherit;font-size:10px;font-weight:600}
+.q-number-tools button{height:30px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:9px;font-weight:800;cursor:pointer;white-space:nowrap}
+.q-number-tools button:last-child{justify-self:end}
+.q-number-tools button:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:390px){.q-number-tools{grid-template-columns:auto 50px 38px 1fr;gap:4px}.q-number-tools button{padding:0 5px;font-size:8px}}
