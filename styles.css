@@ -3419,3 +3419,212 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
   #app:has(.question-workspace) > .question-workspace { grid-template-columns: minmax(0,1fr) 330px !important; }
   #app:has(.question-workspace) .question-navigator-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
 }
+
+
+/* =========================================================
+   HG 722 | Aviation Command Center — özgün masaüstü arayüzü
+   Yalnızca geniş ekranlarda çalışır; mobil/tablet dikey korunur.
+   ========================================================= */
+@media screen and (min-width: 900px) {
+  :root {
+    --desktop-sidebar: 258px;
+    --desktop-ink: #10263b;
+    --desktop-ink-soft: #18364e;
+    --desktop-line: color-mix(in srgb, var(--line) 82%, transparent);
+  }
+  body { background: var(--bg); }
+  .app-shell { width:100%; max-width:none; min-height:100vh; padding:0; }
+  .topbar {
+    height:82px; margin-left:var(--desktop-sidebar); padding:0 42px;
+    position:sticky; top:0; z-index:35;
+    background:color-mix(in srgb,var(--bg) 94%,transparent);
+    border-bottom:1px solid var(--desktop-line);
+    backdrop-filter:blur(18px);
+  }
+  .brand { gap:14px; }
+  .brand-mark { width:46px; height:46px; border-radius:14px; }
+  .brand b { font-size:16px; letter-spacing:.7px; }
+  .brand small { font-size:10px; letter-spacing:.35px; }
+  .topbar-actions { gap:10px; }
+  .menu-toggle { display:none !important; }
+  .icon-btn { width:42px; height:42px; }
+
+  #mainNav.bottom-nav, #mainNav.bottom-nav.open {
+    position:fixed; inset:0 auto 0 0; z-index:45;
+    width:var(--desktop-sidebar); height:100vh; height:100dvh;
+    display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+    gap:19px; padding:25px 17px 30px; overflow:auto;
+    transform:none; border:0; border-right:1px solid var(--desktop-line);
+    border-radius:0; background:var(--panel); box-shadow:10px 0 36px #10263b0a;
+    backdrop-filter:none;
+  }
+  #mainNav::before {
+    content:"HG 722  /  ÇALIŞMA MERKEZİ";
+    display:block; padding:7px 12px 20px; flex:0 0 auto;
+    border-bottom:1px solid var(--desktop-line);
+    color:var(--muted); font:800 9px Manrope,sans-serif; letter-spacing:1.45px;
+  }
+  #mainNav .nav-group {
+    width:100%; display:flex; flex-direction:column; align-items:stretch; gap:5px;
+  }
+  #mainNav .nav-group + .nav-group { padding-top:15px; border-top:1px solid var(--desktop-line); }
+  #mainNav .nav-group-label {
+    display:block; padding:4px 12px 8px; color:var(--muted);
+    font-size:9px; font-weight:800; letter-spacing:1.3px;
+  }
+  #mainNav .nav-item, #mainNav.open .nav-item {
+    width:100%; min-height:45px; flex:0 0 auto; display:flex;
+    flex-direction:row; align-items:center; justify-content:flex-start; gap:13px;
+    padding:9px 12px; border:1px solid transparent; border-radius:11px;
+    background:transparent; color:var(--muted); text-align:left;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  #mainNav .nav-item span { width:23px; flex:0 0 23px; display:grid; place-items:center; font-size:19px; }
+  #mainNav .nav-item small { display:block; font-size:12px; font-weight:700; letter-spacing:0; }
+  #mainNav .nav-item:hover { background:var(--panel2); color:var(--text); }
+  #mainNav .nav-item.active, #mainNav.open .nav-item.active {
+    color:var(--accent); background:color-mix(in srgb,var(--accent) 11%,var(--panel));
+    border-color:color-mix(in srgb,var(--accent) 26%,transparent);
+    box-shadow:inset 3px 0 0 var(--accent);
+  }
+
+  #app.main {
+    width:calc(100% - var(--desktop-sidebar)); max-width:1600px;
+    margin:0 0 0 var(--desktop-sidebar); padding:38px 42px 66px;
+  }
+  .app-footer-v2 {
+    margin-left:var(--desktop-sidebar); padding:24px 42px 30px;
+    border-top:1px solid var(--desktop-line); background:var(--panel);
+  }
+  #app > .eyebrow { font-size:10px; letter-spacing:1.5px; }
+  #app > .page-title { margin:7px 0 10px; font-size:34px; letter-spacing:-1px; }
+  #app > .stats-intro { max-width:760px; font-size:14px; line-height:1.7; }
+
+  /* Ana merkez: ana çalışma kartı ve yardımcı araçlar */
+  #app:has(> .home-learning-launch-card) {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px; align-content:start;
+  }
+  #app:has(> .home-learning-launch-card) > .home-learning-launch-card {
+    grid-column:1 / -1; min-height:340px; margin:0; padding:42px 46px 112px;
+    border-radius:25px; box-shadow:0 24px 55px #06142630;
+  }
+  #app:has(> .home-learning-launch-card) > .home-learning-launch-card .learning-launch-copy h2 {
+    max-width:700px; font-size:clamp(46px,4.1vw,62px); line-height:1.03; letter-spacing:-1.9px;
+  }
+  #app:has(> .home-learning-launch-card) > .home-learning-launch-card .learning-launch-copy p {
+    max-width:570px; font-size:15px; line-height:1.8;
+  }
+  #app:has(> .home-learning-launch-card) > .home-learning-launch-card .learning-launch-art {
+    width:31%; max-width:320px; right:7%; top:25px;
+  }
+  #app:has(> .home-learning-launch-card) > .home-learning-launch-card .home-action-stack {
+    position:absolute; left:46px; right:auto; bottom:32px; width:min(600px,65%);
+    display:flex; flex-direction:row; gap:12px;
+  }
+  #app:has(> .home-learning-launch-card) .home-action-stack .btn { min-height:49px; padding:0 22px; }
+  #app:has(> .home-learning-launch-card) > .home-lessons-launch-card,
+  #app:has(> .home-learning-launch-card) > .home-practical-launch-card {
+    width:100%; min-height:235px; margin:0; padding:25px;
+    display:grid; grid-template-columns:minmax(0,1fr) 145px; align-items:center;
+    border-radius:20px; text-align:left; box-shadow:0 12px 30px #10263b0b;
+  }
+  #app:has(> .home-learning-launch-card) > .home-lessons-launch-card .learning-launch-art,
+  #app:has(> .home-learning-launch-card) > .home-practical-launch-card .learning-launch-art {
+    position:relative; inset:auto; width:140px; max-width:140px; align-self:center;
+  }
+  #app:has(> .home-learning-launch-card) > .home-lessons-launch-card .learning-launch-copy h2,
+  #app:has(> .home-learning-launch-card) > .home-practical-launch-card .learning-launch-copy h2 {
+    font-size:clamp(25px,2.2vw,34px);
+  }
+  #app:has(> .home-learning-launch-card) > .home-lessons-launch-card .learning-launch-copy p,
+  #app:has(> .home-learning-launch-card) > .home-practical-launch-card .learning-launch-copy p {
+    max-width:340px; font-size:12px; line-height:1.7;
+  }
+  #app:has(> .home-learning-launch-card) > .exam-info-card,
+  #app:has(> .home-learning-launch-card) > .how-to-card {
+    min-height:190px; margin:0; padding:25px 27px; border-radius:18px;
+  }
+  #app:has(> .home-learning-launch-card) > .exam-info-card p,
+  #app:has(> .home-learning-launch-card) > .how-to-card .how-to-description {
+    font-size:13px; line-height:1.75;
+  }
+
+  /* İstatistikler: altı metrik + iki analiz sütunu */
+  #app:has(> .stats-overview-card) {
+    display:grid; grid-template-columns:minmax(0,1.25fr) minmax(310px,.75fr);
+    gap:20px; align-content:start;
+  }
+  #app:has(> .stats-overview-card) > .eyebrow,
+  #app:has(> .stats-overview-card) > .page-title,
+  #app:has(> .stats-overview-card) > .stats-intro,
+  #app:has(> .stats-overview-card) > .stats-overview-card { grid-column:1 / -1; }
+  #app:has(> .stats-overview-card) > .stats-overview-card { margin:0; padding:27px; border-radius:21px; }
+  #app:has(> .stats-overview-card) .stats-overview-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+  #app:has(> .stats-overview-card) .stats-grid .stat { min-height:112px; padding:16px 13px; }
+  #app:has(> .stats-overview-card) .stats-grid .stat strong { font-size:28px; }
+  #app:has(> .stats-overview-card) > .stats-detail-card { grid-column:1; margin:0; padding:24px; }
+  #app:has(> .stats-overview-card) > .pool-rate-note { grid-column:2; margin:0; padding:24px; }
+
+  /* Soru çözme: solda içerik, sağda sabit soru haritası */
+  #app:has(> .session-progress-layout) { max-width:none; }
+  #app:has(> .session-progress-layout) > .session-progress-layout {
+    display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:16px;
+    align-items:stretch; margin:0 0 18px;
+  }
+  #app:has(> .session-progress-layout) .session-progress-card { margin:0; border-radius:18px; }
+  #app:has(> .session-progress-layout) .session-progress-actions {
+    display:flex; flex-direction:column; justify-content:center; gap:9px;
+  }
+  #app:has(> .session-progress-layout) .session-action-btn { min-height:46px; justify-content:center; }
+  #app:has(> .session-progress-layout) > .question-workspace {
+    display:grid; grid-template-columns:minmax(0,1fr) 300px;
+    grid-template-rows:auto auto auto auto auto auto; gap:13px 20px;
+    max-width:none; margin:0; align-items:start;
+  }
+  #app:has(> .session-progress-layout) .question-card {
+    grid-column:1; grid-row:1; min-height:190px; padding:29px 34px; border-radius:20px;
+  }
+  #app:has(> .session-progress-layout) .question-card .question {
+    max-width:1000px; font-size:clamp(23px,2vw,29px); line-height:1.55;
+  }
+  #app:has(> .session-progress-layout) .choice-grid {
+    grid-column:1; grid-row:2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px;
+  }
+  #app:has(> .session-progress-layout) .choice { min-height:76px; padding:17px 19px; font-size:14px; }
+  #app:has(> .session-progress-layout) .answer-feedback { grid-column:1; grid-row:3; }
+  #app:has(> .session-progress-layout) .explanation { grid-column:1; grid-row:4; }
+  #app:has(> .session-progress-layout) .question-mark-meta { grid-column:1; grid-row:5; }
+  #app:has(> .session-progress-layout) .q-actions { grid-column:1; grid-row:6; }
+  #app:has(> .session-progress-layout) .question-navigator {
+    grid-column:2; grid-row:1 / span 6; position:sticky; top:102px;
+    margin:0; padding:21px; border-radius:19px; align-self:start;
+  }
+  #app:has(> .session-progress-layout) .question-navigator-grid {
+    display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px;
+  }
+  #app:has(> .session-progress-layout) .question-nav-number { min-height:40px; }
+  #app:has(> .session-progress-layout) .question-navigator-pages { gap:6px; }
+  #app:has(> .session-progress-layout) .question-navigator-pages .btn { padding:10px 8px; font-size:10px; }
+  #app:has(> .session-progress-layout) .question-navigator-tools { display:grid; grid-template-columns:1fr auto auto; gap:7px; }
+  #app:has(> .session-progress-layout) .question-navigator-tools label { grid-column:1/-1; }
+  #app:has(> .session-progress-layout) .exit-session-button { max-width:230px; margin-top:16px; }
+
+  /* İçerik sayfaları masaüstünde okunabilir genişlikte */
+  #app:has(.lessons-page), #app:has(.practical-page), #app:has(.admin-page) { max-width:1480px; }
+  body.light #mainNav { background:#fff; border-right-color:#dce5ed; }
+  body.light #mainNav .nav-item.active { background:#e9f5f3; }
+  body.light .home-learning-launch-card { box-shadow:0 20px 45px #19364b13; }
+  body.light .home-lessons-launch-card, body.light .home-practical-launch-card,
+  body.light .exam-info-card, body.light .how-to-card,
+  body.light .stats-overview-card, body.light .stats-detail-card,
+  body.light .pool-rate-note, body.light .question-card, body.light .question-navigator {
+    border-color:#d9e3eb; box-shadow:0 10px 28px #19364b0b;
+  }
+}
+@media screen and (min-width: 1200px) {
+  :root { --desktop-sidebar:274px; }
+  #app:has(> .session-progress-layout) > .session-progress-layout { grid-template-columns:minmax(0,1fr) 330px; }
+  #app:has(> .session-progress-layout) > .question-workspace { grid-template-columns:minmax(0,1fr) 330px; }
+  #app:has(> .session-progress-layout) .question-navigator-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+}
