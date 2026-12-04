@@ -2424,3 +2424,60 @@ html.light .practical-home-v3 .practical-hero-premium:after{
 @media(max-width:430px){
   .app-footer-v2{font-size:10px;line-height:1.6;padding-top:15px;margin-bottom:20px}
 }
+
+
+/* Ders Notları — amber vurgulu Cevabı Göster butonu */
+.lessons-reveal-btn{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:47px;
+  border:1px solid #d58b18;
+  border-radius:12px;
+  background:linear-gradient(110deg,#e6a02b 0%,#f0ad32 52%,#ffc04d 100%);
+  color:#263746;
+  font:900 11px Manrope,sans-serif;
+  letter-spacing:.12px;
+  text-shadow:0 1px #ffffff45;
+  box-shadow:0 6px 16px #d99a2438,0 0 0 1px #f0ad3218,inset 0 1px #ffffff80;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+  animation:lessons-reveal-pulse 3.4s ease-in-out infinite;
+}
+.lessons-reveal-btn:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-65%;
+  left:-42%;
+  width:34%;
+  height:230%;
+  transform:rotate(22deg);
+  background:linear-gradient(90deg,transparent,#ffffff9c,transparent);
+  animation:lessons-reveal-shine 4.8s ease-in-out infinite;
+  pointer-events:none;
+}
+.lessons-reveal-btn:hover{
+  transform:translateY(-2px);
+  filter:saturate(1.08) brightness(1.04);
+  box-shadow:0 10px 22px #d99a244d,0 0 0 3px #f0ad3228,inset 0 1px #ffffffa0;
+}
+.lessons-reveal-btn:active{
+  transform:translateY(1px) scale(.985);
+  box-shadow:0 3px 8px #d99a2438,inset 0 2px 5px #8a581b35;
+}
+.lessons-reveal-btn:focus-visible{
+  outline:3px solid #168f88;
+  outline-offset:3px;
+}
+@keyframes lessons-reveal-pulse{
+  0%,100%{box-shadow:0 6px 16px #d99a2430,0 0 0 1px #f0ad3215,inset 0 1px #ffffff80}
+  50%{box-shadow:0 8px 20px #d99a2445,0 0 0 4px #f0ad3218,inset 0 1px #ffffffa0}
+}
+@keyframes lessons-reveal-shine{
+  0%,60%{left:-42%;opacity:0}
+  68%{opacity:1}
+  88%,100%{left:125%;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .lessons-reveal-btn,.lessons-reveal-btn:before{animation:none;transition:none}
+}
