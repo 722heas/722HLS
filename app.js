@@ -109,8 +109,41 @@ const practicalLaws=[
 ['GEADB','Güvenlik Eğitim Araştırma ve Denetleme Birimi']
 ];
 function markPracticalText(value,term){const safe=esc(value),needle=esc(term).toLocaleLowerCase('tr-TR');if(!needle)return safe;const lower=safe.toLocaleLowerCase('tr-TR');let out='',from=0,pos;while((pos=lower.indexOf(needle,from))!==-1){out+=safe.slice(from,pos)+'<mark class="practical-search-hit">'+safe.slice(pos,pos+needle.length)+'</mark>';from=pos+needle.length}return out+safe.slice(from)}
+const lessonSources=[{
+ title:'Sivil Havacılık Güvenliği — Çalışma Soruları ve Cevapları',
+ subtitle:'Güvenlik Tarama Sistemleri, Bagaj Kontrolü ve Güvenlik Tahditli Alanlar (GTA)',
+ questions:[
+ ['KTMD\'lerde bulunan "Rastgele Alarm Verme Özelliği\'nin" temel amacı nedir?','Öngörülemezlik ve caydırıcılık katmak.'],
+ ['Kabin bagajı patlayıcı tespit sistemlerinde temel olarak hangi teknolojiye dayanır?','Gelişmiş yazılım analizi ve çift enerjili X-ray.'],
+ ['Kapı Tipi Metal Arama Dedektörleri (KTMD) neyi tespit eder?','Metal nesneleri.'],
+ ['EDD\'nin temel görevi nedir?','Patlayıcı maddelerin kokusunu algılamak.'],
+ ['Uçak altı bagajının güvenlik nedeniyle açılmasında hangisi zorunlu değildir?','Bagajın açılması esnasında yolcunun hazır bulunması.'],
+ ['El yapımı patlayıcı düzeneğinin tam işlevi için gereken 5 unsur hangisidir?','PDF’de bu sorunun cevabı beş unsur halinde verilmiştir. Güvenlik nedeniyle patlayıcı düzenek bileşenlerinin listesi burada tekrar edilmemiştir.'],
+ ['Bir tomografi cihazında kırmızı renkteki bölgede bulunan metal nesnelerin yeşil renkte görülmesi neyi ifade eder?','Yerleştirilmiş bir fünye, olası bir patlayıcı mekanizması.'],
+ ['Bagaj kontrol süreçleri için hangisi doğrudur?',"Kontrol edilen bagajların en az %10'u açılıp manuel kontrol edilmelidir."],
+ ['Aşağıdakilerden hangisi yolcu tarama yöntemlerinde tamamlayıcı bir yöntemdir?','ETMD.'],
+ ['Aşağıdakilerden hangisi uçak altı bagajda taşınması kesinlikle yasak olan maddedir?','Her türlü patlayıcı, fünye ve fitiller.'],
+ ['X-ray cihazının çalışma prensibinin doğru sıralanması nedir?','X ışınlarının eşyadan geçirilmesi, alıcılar vasıtasıyla sinyallerin toplanması, tarayıcının görüntüyü yorumlaması.'],
+ ['Aşağıdakilerden hangisi yönlendirme görevlisinin görevlerindendir?','Monitör görevlisi ile ilgili şık hariç (I, II, IV).'],
+ ['Bir X-ray cihazındaki TIP görüntüsünün X-ray operatörüne katkısı nedir?','Personelin dikkat seviyesini ölçmek.'],
+ ['Patlayıcı İz Tespit (PİT) cihazlarının çalışma prensibi nedir?','Buhar örnekleri ve iz kalıntılarının analizi.'],
+ ['Aşağıdakilerden hangisi GTA (Güvenlik Tahditli Alanlara) giriş için gereklidir?','Geçerli kimlik, yolcular için geçerli biniş kartı.'],
+ ['"............ tanımı verilmiş bir soru. Hangisidir?"','Uçak altı bagajının tanımı.'],
+ ['Aşağıdakilerden hangisi yolcu tarama yöntemlerinde destekleyici bir yöntemdir?','EDS ve EDD.']
+ ],
+ note:"GTA ile ilgili 2 adet soru (KDM.ORG'da ünite sonu sorulardan)."
+}];
 function lessonsPage(){
- app.innerHTML='<div class="lessons-page"><section class="lessons-hero"><div class="lessons-hero-orbit" aria-hidden="true"></div><div class="lessons-kicker"><span class="lessons-kicker-dot"></span> HG 722 · ÇALIŞMA KÜTÜPHANESİ</div><div class="lessons-hero-main"><div class="lessons-hero-copy"><h1>Ders <em>Notları</em></h1><p>PDF kaynaklarından hazırlanan ders içeriklerini tek yerde incele ve sınava planlı şekilde hazırlan.</p><div class="lessons-hero-tags"><span>PDF kaynaklı</span><span>Konu konu düzenli</span></div></div><div class="lessons-hero-art" aria-hidden="true"><div class="lessons-art-ring"></div><div class="lessons-art-paper"><i></i><i></i><i></i><b>PDF</b></div><span class="lessons-art-book">▤</span></div></div><div class="lessons-hero-foot"><span>OKU</span><i></i><span>ÖĞREN</span><i></i><span>TEKRAR ET</span></div></section><section class="lessons-search-panel"><label class="lessons-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Ders notlarında ara..." disabled aria-label="Ders notlarında ara"><kbd>PDF bekleniyor</kbd></label><p>Arama ve konu filtreleri kaynak PDF’ler eklendikten sonra etkinleşecek.</p></section><div class="lessons-section-head"><div><span>İÇERİK ALANI</span><h2>Ders notu kütüphanesi</h2></div><span class="lessons-count">0 KAYNAK</span></div><section class="lessons-empty-card"><div class="lessons-empty-visual"><div class="lessons-empty-glow"></div><div class="lessons-pdf-icon"><span>PDF</span><b>＋</b></div><div class="lessons-floating-line line-one"></div><div class="lessons-floating-line line-two"></div></div><span class="lessons-empty-status"><i></i> KAYNAK DOSYALARI BEKLENİYOR</span><h2>Notlarını burada bulacaksın</h2><p>PDF dosyalarını gönderdiğinde içerikleri kaynak metne sadık kalarak düzenleyeceğim. Başlıklar, konu sıralaması ve açıklamalar PDF’lerdeki yapıya göre oluşturulacak.</p><div class="lessons-empty-steps"><div><b>01</b><span>PDF kaynakları incelenecek</span></div><div><b>02</b><span>Konu başlıkları düzenlenecek</span></div><div><b>03</b><span>Okuma ve tekrar ekranları hazırlanacak</span></div></div></section><section class="lessons-note"><span>i</span><p><b>Kaynak doğruluğu</b> İçerik eklerken PDF’de bulunmayan bilgi veya başlıklar kendiliğinden eklenmeyecek.</p></section></div>';
+ const source=lessonSources[0];
+ app.innerHTML='<div class="lessons-page"><section class="lessons-hero"><div class="lessons-hero-orbit" aria-hidden="true"></div><div class="lessons-kicker"><span class="lessons-kicker-dot"></span> HG 722 · ÇALIŞMA KÜTÜPHANESİ</div><div class="lessons-hero-main"><div class="lessons-hero-copy"><h1>Ders <em>Notları</em></h1><p>PDF kaynaklarından hazırlanan ders içeriklerini tek yerde incele ve sınava planlı şekilde hazırlan.</p><div class="lessons-hero-tags"><span>PDF kaynaklı</span><span>Konu konu düzenli</span></div></div><div class="lessons-hero-art" aria-hidden="true"><div class="lessons-art-ring"></div><div class="lessons-art-paper"><i></i><i></i><i></i><b>PDF</b></div><span class="lessons-art-book">▤</span></div></div><div class="lessons-hero-foot"><span>OKU</span><i></i><span>ÖĞREN</span><i></i><span>TEKRAR ET</span></div></section><section class="lessons-search-panel"><label class="lessons-search"><span aria-hidden="true">⌕</span><input id="lessonsSearch" type="search" placeholder="Soru veya cevap içinde ara..." aria-label="Ders notlarında ara"><kbd>17 SORU</kbd></label><p>Kaynak başlığına, sorulara ve cevaplara göre arama yapabilirsin.</p></section><div class="lessons-section-head"><div><span>PDF KAYNAKLI İÇERİK</span><h2>'+esc(source.title)+'</h2><p class="lessons-source-subtitle">'+esc(source.subtitle)+'</p></div><span class="lessons-count">17 SORU</span></div><section class="lessons-source-card"><div class="lessons-source-top"><span class="lessons-source-icon">PDF</span><div><b>Çalışma Soruları ve Cevapları</b><small>1 kaynak · 17 soru-cevap</small></div><span class="lessons-source-status">EKLENDİ</span></div><div class="lessons-question-list" id="lessonsQuestionList"></div><p class="lessons-source-note"><b>Kaynak notu:</b> '+esc(source.note)+'</p></section><section class="lessons-note"><span>i</span><p><b>Kaynak doğruluğu</b> Sorular ve cevaplar gönderdiğin PDF esas alınarak aktarılmıştır. PDF’de eksik bırakılan 16. soru kökü ayrıca tamamlanmamıştır.</p></section></div>';
+ const list=$('#lessonsQuestionList'),input=$('#lessonsSearch');
+ const renderQuestions=(term='')=>{
+  const needle=term.trim().toLocaleLowerCase('tr-TR');
+  const rows=source.questions.map((q,i)=>({q,i})).filter(x=>!needle||(''+(x.i+1)+' '+x.q[0]+' '+x.q[1]).toLocaleLowerCase('tr-TR').includes(needle));
+  list.innerHTML=rows.length?rows.map(({q,i})=>'<details class="lessons-question"'+(needle?' open':'')+'><summary><span class="lessons-question-number">'+String(i+1).padStart(2,'0')+'</span><span class="lessons-question-text">'+esc(q[0])+'</span><span class="lessons-question-chevron">⌄</span></summary><div class="lessons-answer"><b>CEVAP</b><p>'+esc(q[1])+'</p></div></details>').join(''):'<p class="lessons-no-results">Aramanla eşleşen soru veya cevap bulunamadı.</p>';
+ };
+ input.addEventListener('input',()=>renderQuestions(input.value));
+ renderQuestions();
 }
 function practicalPage(){
  const view=practicalView, isAnnex=view==='annexes', isLaw=view==='laws', isAlarm=view==='alarms';
