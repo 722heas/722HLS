@@ -2987,7 +2987,7 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
     border:1px solid var(--wide-line);
   }
   #app:has(> .stats-overview-card) .stats-overview-grid .stat strong { font-size:31px;color:var(--wide-ink); }
-  #app:has(> . .stats-overview-card) .stats-overview-grid .stat>span { color:var(--wide-muted); }
+  #app:has(> .stats-overview-card) .stats-overview-grid .stat>span { color:var(--wide-muted); }
   #app:has(> .stats-overview-card) .stats-detail-card { margin-top:20px; }
   #app:has(> .stats-overview-card) .stats-detail-head h2,
   #app:has(> .stats-overview-card) .stats-overview-heading h2 { color:var(--wide-ink);font-size:22px; }
