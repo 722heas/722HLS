@@ -121,7 +121,7 @@ function lessonsPage(){
  '<section class="lessons-answer-box" id="lessonsAnswerBox"><div class="lessons-box-label"><span class="lessons-box-icon">✓</span> CEVAP</div><p id="lessonsAnswerText"></p></section>',
  '<button type="button" class="lessons-reveal-btn" id="lessonsReveal">◉ Cevabı Göster</button>',
  '<div class="lessons-study-controls"><button type="button" class="lessons-prev" id="lessonsPrev">← <span>Önceki</span></button><span class="lessons-control-hint" id="lessonsControlHint"></span><button type="button" class="lessons-next" id="lessonsNext"><span>Sonraki</span> →</button></div>',
- '<div class="lessons-jump-head"><b>Soru numaraları</b><span>Doğrudan geçiş yap</span></div><div class="lessons-jump-grid" id="lessonsJumpGrid"></div></section>',
+ '<div class="lessons-jump-head"><b>Soru numaraları</b><span>Doğrudan geçiş yap</span></div><div class="lessons-jump-grid" id="lessonsJumpGrid"></div><div class="lessons-jump-pagination" id="lessonsJumpPagination" hidden></div></section>',
  '<p class="lessons-source-note"><b>Kaynak notu:</b> '+esc(source.note)+'</p><section class="lessons-note"><span>i</span><p><b>Kaynak doğruluğu</b> Sorular ve cevaplar gönderdiğin PDF esas alınarak aktarılmıştır. PDF’de eksik bırakılan 16. soru kökü ayrıca tamamlanmamıştır.</p></section></div>'].join('');
  const position=()=>Math.max(0,matches.indexOf(index));
  function render(){const q=source.questions[index],pos=position(),alwaysOpen=index===5,open=alwaysOpen||has(revealed,index);visited=Array.from(new Set([...visited,index]));persist();
@@ -129,7 +129,9 @@ function lessonsPage(){
   el('lessonsQuestionText').textContent=q[0];el('lessonsAnswerText').textContent=q[1];el('lessonsAnswerBox').classList.toggle('is-visible',open);el('lessonsReveal').hidden=alwaysOpen;el('lessonsReveal').textContent=open?'◉ Cevabı Gizle':'◉ Cevabı Göster';el('lessonsReveal').setAttribute('aria-expanded',String(open));
   el('lessonsBookmark').classList.toggle('is-marked',has(marked,index));el('lessonsBookmark').setAttribute('aria-pressed',String(has(marked,index)));el('lessonsBookmark').innerHTML=has(marked,index)?'<span>★</span> İşaretlendi':'<span>☆</span> İşaretle';
   el('lessonsPrev').disabled=pos===0;el('lessonsNext').disabled=pos>=matches.length-1;el('lessonsControlHint').textContent=(pos+1)+' / '+matches.length+' eşleşme';
-  el('lessonsJumpGrid').innerHTML=source.questions.map((_,i)=>'<button type="button" class="lessons-jump'+(i===index?' is-current':'')+(has(marked,i)?' is-marked':'')+(has(visited,i)?' is-visited':'')+'" data-lesson-index="'+i+'">'+String(i+1).padStart(2,'0')+'</button>').join('');
+  const pageSize=25,pageCount=Math.ceil(total/pageSize),page=Math.floor(index/pageSize),start=page*pageSize,end=Math.min(total,start+pageSize);
+   el('lessonsJumpGrid').innerHTML=source.questions.slice(start,end).map((_,offset)=>{const i=start+offset;return '<button type="button" class="lessons-jump'+(i===index?' is-current':'')+(has(marked,i)?' is-marked':'')+(has(visited,i)?' is-visited':'')+'" data-lesson-index="'+i+'">'+String(i+1).padStart(2,'0')+'</button>'}).join('');
+   const pager=el('lessonsJumpPagination');pager.hidden=pageCount<=1;pager.innerHTML=pageCount>1?'<button type="button" class="lessons-page-step" data-lesson-page="'+(page-1)+'" '+(page===0?'disabled':'')+'>‹</button>'+Array.from({length:pageCount},(_,p)=>'<button type="button" class="lessons-page-number'+(p===page?' is-active':'')+'" data-lesson-page="'+p+'" aria-label="'+(p+1)+'. sayfa" aria-current="'+(p===page?'page':'false')+'">'+(p+1)+'</button>').join('')+'<button type="button" class="lessons-page-step" data-lesson-page="'+(page+1)+'" '+(page===pageCount-1?'disabled':'')+'>›</button>':'';
  }
  function move(dir){const target=matches[position()+dir];if(target===undefined)return;index=target;render()}
 
@@ -137,6 +139,7 @@ function lessonsPage(){
  el('lessonsReveal').addEventListener('click',()=>{revealed=has(revealed,index)?revealed.filter(i=>i!==index):[...revealed,index];render()});
  el('lessonsBookmark').addEventListener('click',()=>{marked=has(marked,index)?marked.filter(i=>i!==index):[...marked,index];render()});
  el('lessonsJumpGrid').addEventListener('click',e=>{const btn=e.target.closest('[data-lesson-index]');if(!btn)return;const n=Number(btn.dataset.lessonIndex);if(matches.includes(n)){index=n;render()}});
+  el('lessonsJumpPagination').addEventListener('click',e=>{const btn=e.target.closest('[data-lesson-page]');if(!btn||btn.disabled)return;const page=Number(btn.dataset.lessonPage),target=page*25;if(Number.isInteger(page)&&target>=0&&target<total){index=target;render()}});
  render();
 }
 function practicalPage(){
