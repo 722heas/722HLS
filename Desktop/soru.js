@@ -53,6 +53,7 @@ function practice(){
  document.getElementById('q-jump-input').onkeydown=e=>{if(e.key==='Enter')document.getElementById('q-jump-button').click()};
  document.getElementById('q-next-empty').onclick=()=>{let target=state.list.findIndex((item,i)=>i>state.index&&!state.answers[String(item)]);if(target<0)target=state.list.findIndex(item=>!state.answers[String(item)]);if(target>=0){state.index=target;state.navPage=Math.floor(target/30);save();practice()}};
  document.getElementById('q-report').onclick=reportDialog;
+ document.getElementById('q-exit').onclick=()=>{if(window.confirm('Devam eden çalışmadan çıkmak istiyor musun?')){state.started=false;save();state=fresh();launch()}};
 }
 function reportDialog(){
  const id=state.list[state.index],q=getQuestion(id);
