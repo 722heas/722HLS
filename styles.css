@@ -2087,3 +2087,67 @@ body:not(.light) .practical-search-results-top .practical-search-result{border-c
 body:not(.light) .practical-search-results-top .practical-search-result span{color:#d3e5e6}
 body:not(.light) .practical-search-hit{background:#205e58;color:#b9fff0}
 body:not(.light) .practical-search-no-result{color:#c1d2d8}
+
+/* HG 722 — Ders Notları başlangıç ekranı */
+.lessons-page{max-width:820px;margin:0 auto}
+.lessons-hero{position:relative;isolation:isolate;overflow:hidden;padding:21px 19px 0;border:1px solid #65d5d14a;border-radius:22px;background:radial-gradient(ellipse at 86% 43%,#1c6470 0,transparent 40%),linear-gradient(128deg,#102b40 0%,#12394b 57%,#102b40 100%);color:#f3fbff;box-shadow:0 16px 35px #02091435}
+.lessons-hero-orbit{position:absolute;z-index:-1;width:225px;height:225px;right:-91px;top:-128px;border:1px solid #83e8d62c;border-radius:50%;box-shadow:0 0 0 22px #83e8d60a,0 0 0 46px #83e8d607}
+.lessons-kicker{display:flex;align-items:center;gap:8px;color:#a8cbd4;font:800 8px Manrope;letter-spacing:1.25px}
+.lessons-kicker-dot{width:7px;height:7px;border-radius:50%;background:#69dec9;box-shadow:0 0 0 4px #69dec91c}
+.lessons-hero-main{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:19px 0 16px}
+.lessons-hero-copy{position:relative;z-index:1;min-width:0;flex:1}
+.lessons-hero h1{margin:0 0 8px;color:#f5fbff;font:850 clamp(28px,7vw,37px)/1.04 Manrope;letter-spacing:-1.1px}
+.lessons-hero h1 em{color:#72dfce;font-style:normal}
+.lessons-hero-copy p{max-width:410px;margin:0;color:#c0d4dd;font:500 11px/1.65 'DM Sans',sans-serif}
+.lessons-hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.lessons-hero-tags span{padding:6px 8px;border:1px solid #8be3d333;border-radius:20px;background:#65d6c414;color:#a5e7dc;font:800 7px Manrope;letter-spacing:.5px}
+.lessons-hero-art{position:relative;display:grid;place-items:center;flex:0 0 118px;height:132px}
+.lessons-art-ring{position:absolute;width:108px;height:108px;border:1px solid #75e0d02b;border-radius:50%;box-shadow:0 0 0 12px #75e0d009,0 0 0 25px #75e0d006}
+.lessons-art-paper{position:relative;width:65px;height:84px;padding:18px 10px 8px;border:1px solid #c7e8e7;border-radius:8px;background:linear-gradient(145deg,#f8ffff,#d9edf0);box-shadow:0 12px 25px #04152155;transform:rotate(-7deg)}
+.lessons-art-paper:before{content:"";position:absolute;left:0;top:0;width:100%;height:10px;border-radius:7px 7px 0 0;background:#65d5d1}
+.lessons-art-paper i{display:block;height:3px;margin:7px 0;border-radius:4px;background:#9abcc3}
+.lessons-art-paper i:nth-child(2){width:80%}.lessons-art-paper i:nth-child(3){width:62%}
+.lessons-art-paper b{position:absolute;right:-9px;bottom:9px;padding:5px 6px;border:1px solid #e6c987;border-radius:5px;background:#f5c66a;color:#26394a;font:900 8px Manrope;transform:rotate(7deg)}
+.lessons-art-book{position:absolute;left:2px;bottom:13px;color:#77e0d1;font-size:27px;text-shadow:0 5px 12px #0005}
+.lessons-hero-foot{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid #ffffff19;color:#9ec4cc;font:800 7px Manrope;letter-spacing:1px}
+.lessons-hero-foot i{width:3px;height:3px;border-radius:50%;background:#70d9c9}
+.lessons-search-panel{margin:13px 0 23px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.lessons-search{display:flex;align-items:center;gap:9px;min-height:43px;padding:0 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--muted)}
+.lessons-search>span{font-size:20px;color:var(--accent)}
+.lessons-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:500 11px 'DM Sans'}
+.lessons-search input:disabled{opacity:.65}
+.lessons-search kbd{padding:5px 7px;border-radius:6px;background:var(--panel);color:var(--muted);font:700 7px Manrope;white-space:nowrap}
+.lessons-search-panel>p{margin:8px 2px 0;color:var(--muted);font-size:9px;line-height:1.5}
+.lessons-section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.lessons-section-head>div>span{color:var(--accent);font:850 8px Manrope;letter-spacing:1.2px}
+.lessons-section-head h2{margin:4px 0 0;color:var(--text);font:800 17px Manrope}
+.lessons-count{padding:6px 8px;border:1px solid var(--line);border-radius:20px;color:var(--muted);font:850 7px Manrope;letter-spacing:.6px}
+.lessons-empty-card{position:relative;overflow:hidden;padding:18px 16px 16px;border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));border-radius:18px;background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--accent) 5%,var(--panel)));text-align:center}
+.lessons-empty-visual{position:relative;display:grid;place-items:center;height:108px;margin-bottom:10px}
+.lessons-empty-glow{position:absolute;width:100px;height:100px;border-radius:50%;background:color-mix(in srgb,var(--accent) 11%,transparent);box-shadow:0 0 0 16px color-mix(in srgb,var(--accent) 4%,transparent),0 0 0 32px color-mix(in srgb,var(--accent) 2%,transparent)}
+.lessons-pdf-icon{position:relative;display:grid;place-items:center;width:62px;height:77px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:9px;background:var(--panel2);box-shadow:0 9px 22px #0002;transform:rotate(-4deg)}
+.lessons-pdf-icon:before{content:"";position:absolute;top:0;left:0;width:100%;height:7px;border-radius:8px 8px 0 0;background:var(--accent)}
+.lessons-pdf-icon span{margin-top:7px;color:var(--accent);font:900 15px Manrope;letter-spacing:1px}
+.lessons-pdf-icon b{position:absolute;right:-10px;bottom:-5px;display:grid;place-items:center;width:24px;height:24px;border:2px solid var(--panel);border-radius:50%;background:var(--accent);color:#082b35;font:900 15px Manrope}
+.lessons-floating-line{position:absolute;width:31px;height:3px;border-radius:5px;background:color-mix(in srgb,var(--accent) 55%,var(--line));opacity:.6}
+.lessons-floating-line.line-one{left:calc(50% - 67px);top:33px;transform:rotate(-18deg)}
+.lessons-floating-line.line-two{right:calc(50% - 69px);bottom:26px;transform:rotate(17deg)}
+.lessons-empty-status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid #d5a94a40;border-radius:30px;background:#d5a94a12;color:#c79b42;font:850 7px Manrope;letter-spacing:.65px}
+.lessons-empty-status i{width:6px;height:6px;border-radius:50%;background:#d9ac4e}
+.lessons-empty-card h2{margin:11px 0 6px;color:var(--text);font:800 17px Manrope}
+.lessons-empty-card>p{max-width:500px;margin:0 auto;color:var(--muted);font-size:10px;line-height:1.7}
+.lessons-empty-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line);text-align:left}
+.lessons-empty-steps>div{display:grid;gap:5px;min-width:0}
+.lessons-empty-steps b{color:var(--accent);font:850 9px Manrope}
+.lessons-empty-steps span{color:var(--muted);font-size:8px;line-height:1.4}
+.lessons-note{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}
+.lessons-note>span{display:grid;place-items:center;flex:0 0 21px;width:21px;height:21px;border-radius:7px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font:900 11px Manrope}
+.lessons-note p{margin:0;color:var(--muted);font-size:9px;line-height:1.6}
+.lessons-note b{color:var(--text)}
+body.light .lessons-hero{background:radial-gradient(ellipse at 86% 43%,#c4e9e3 0,transparent 40%),linear-gradient(128deg,#e7f2f5,#dcefed 57%,#eaf3f5);border-color:#c8e0e1;box-shadow:0 13px 30px #173a4b12}
+body.light .lessons-hero h1{color:#163448}
+body.light .lessons-hero-copy p{color:#526d7b}
+body.light .lessons-kicker,body.light .lessons-hero-foot{color:#557985}
+body.light .lessons-hero-tags span{color:#167b78;border-color:#168e8b33;background:#168e8b0d}
+body.light .lessons-art-paper{box-shadow:0 12px 25px #173a4b20}
+@media(max-width:390px){.lessons-hero{padding:18px 14px 0;border-radius:18px}.lessons-hero-main{gap:1px;padding:17px 0 14px}.lessons-hero-art{flex-basis:91px;height:116px}.lessons-art-ring{width:83px;height:83px}.lessons-art-paper{width:57px;height:75px}.lessons-art-book{left:-1px;bottom:12px;font-size:22px}.lessons-hero h1{font-size:28px}.lessons-hero-copy p{font-size:10px}.lessons-hero-tags span{font-size:6px;padding:5px 7px}.lessons-empty-steps{gap:5px}.lessons-empty-steps span{font-size:7px}}
