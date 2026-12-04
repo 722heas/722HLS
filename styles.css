@@ -2908,3 +2908,90 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
   .app-footer-v2 { margin-left: 278px; }
   .home-learning-launch-card { min-height: 330px; }
 }
+
+
+/* Tablet landscape: use the desktop website layout on wide tablets.
+   Portrait tablets and phones continue using the existing mobile layout. */
+@media (min-width: 900px) and (orientation: landscape) {
+  html { scroll-padding-top: 92px; }
+  body { min-width: 760px; }
+  .app-shell {
+    width: 100%; max-width: none; min-height: 100vh; margin: 0; padding: 0;
+  }
+  .topbar {
+    height: 72px; margin-left: 240px; padding: 0 clamp(22px, 3vw, 48px);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { gap: 12px; }
+  .brand-mark { width: 42px; height: 42px; border-radius: 13px; font-size: 18px; }
+  .brand b { font-size: 14px; }
+  .brand small { font-size: 9px; letter-spacing: 1px; }
+  .topbar-actions { display: flex; align-items: center; gap: 9px; }
+  .menu-toggle { display: none !important; }
+  .icon-btn { width: 40px; height: 40px; cursor: pointer; }
+  .bottom-nav, .bottom-nav.open {
+    position: fixed; inset: 0 auto 0 0; z-index: 30;
+    display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+    gap: 15px; width: 240px; height: 100vh; height: 100dvh; max-height: none;
+    overflow-x: hidden; overflow-y: auto; padding: 22px 13px 26px;
+    border: 0; border-right: 1px solid var(--line); border-radius: 0;
+    background: var(--panel); box-shadow: 10px 0 30px #10283a0b;
+    transform: none; backdrop-filter: none;
+  }
+  .nav-group { display: flex; flex-direction: column; gap: 3px; }
+  .nav-group + .nav-group { padding-top: 12px; border-top: 1px solid var(--line); }
+  .nav-group-label { padding: 5px 11px 7px; font-size: 8px; letter-spacing: 1.3px; }
+  .nav-item, .bottom-nav.open .nav-item {
+    display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
+    gap: 11px; width: 100%; min-height: 42px; padding: 8px 10px;
+    border: 1px solid transparent; border-radius: 10px; color: var(--muted);
+    text-align: left; transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .nav-item span { display: grid; place-items: center; width: 21px; flex: 0 0 21px; font-size: 18px; }
+  .nav-item small { font-size: 11px; font-weight: 700; }
+  .nav-item:hover { color: var(--text); background: var(--panel2); }
+  .nav-item.active, .bottom-nav.open .nav-item.active {
+    color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--panel));
+    border-color: color-mix(in srgb, var(--accent) 23%, transparent);
+  }
+  body.light .bottom-nav, body.light .bottom-nav.open { background: #fff; border-right-color: #dce4ec; }
+  .main {
+    width: min(100% - 240px, 1400px); max-width: 1400px;
+    margin: 0 auto 0 240px; padding: 28px clamp(24px, 3vw, 48px) 48px;
+  }
+  .app-footer-v2 { margin: 0 0 0 240px; padding: 20px 28px 24px; font-size: 10px; }
+  .app-footer-v2 p { max-width: 850px; }
+  .home-learning-launch-card {
+    min-height: 275px; margin-bottom: 18px; padding: 25px 28px 82px; border-radius: 23px;
+  }
+  .home-learning-launch-card .learning-launch-copy h2 { max-width: 560px; font-size: clamp(32px, 3.1vw, 43px); }
+  .home-learning-launch-card .learning-launch-copy p { max-width: 420px; font-size: 12px; }
+  .home-learning-launch-card .learning-launch-art { right: 5%; top: 20px; width: 30%; max-width: 220px; }
+  .home-learning-launch-card .home-action-stack {
+    left: 28px; right: auto; bottom: 21px; width: min(500px, 60%); gap: 10px;
+  }
+  .home-learning-launch-card .home-action-stack .btn { min-height: 46px; font-size: 11px; }
+  .home-lessons-launch-card, .home-practical-launch-card {
+    display: inline-grid; width: calc(50% - 8px); min-height: 195px;
+    margin: 0 12px 17px 0; padding: 17px 16px; vertical-align: top;
+    grid-template-columns: minmax(0, 1fr) 112px; gap: 5px;
+  }
+  .home-practical-launch-card { margin-right: 0; }
+  .home-lessons-launch-card .learning-launch-copy h2,
+  .home-practical-launch-card .learning-launch-copy h2 { font-size: 24px; }
+  .home-lessons-launch-card .learning-launch-copy p,
+  .home-practical-launch-card .learning-launch-copy p { max-width: 220px; font-size: 10px; }
+  .home-lessons-launch-card .learning-launch-art,
+  .home-practical-launch-card .learning-launch-art { max-width: 112px; }
+  .exam-info-card, .how-to-card { margin-top: 15px; padding: 20px 23px; }
+  .exam-info-copy p, .how-to-description { font-size: 12px; }
+  .question-workspace, .session-progress-layout { max-width: 1120px; margin-left: auto; margin-right: auto; }
+  .question-card { padding: 25px 28px; }
+  .question-card .question { font-size: 21px; line-height: 1.5; }
+  .choice-grid { gap: 9px; }
+  .choice { padding: 14px 16px; font-size: 13px; }
+  .question-navigator { padding: 18px; }
+  .panel { padding: 19px; }
+  .page-title { font-size: 27px; }
+}
