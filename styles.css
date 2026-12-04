@@ -2261,3 +2261,73 @@ body.light .home-lessons-launch-card .learning-art-caption{color:#527d83}
 body.light .home-lessons-launch-card .learning-card-corner{color:#258f88}
 body.light .home-lessons-launch-card .learning-launch-art svg{filter:drop-shadow(0 8px 12px #285a5a20)}
 body.light .home-lessons-launch-card:active .home-lessons-link{transform:translateY(1px);box-shadow:0 2px 7px #238f8825}
+
+
+/* Ana sayfa Ders Notları CTA — belirgin, canlı ve tema uyumlu. */
+.home-lessons-launch-card .home-lessons-link{
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  gap:0;
+  overflow:hidden;
+  margin-top:14px;
+  padding:10px 16px;
+  border:1px solid #48dfcf;
+  border-radius:12px;
+  background:linear-gradient(110deg,#18a99f 0%,#25c7b3 52%,#36b8ce 100%);
+  color:#062e39;
+  font:900 11px Manrope,sans-serif;
+  letter-spacing:.12px;
+  text-shadow:0 1px #ffffff35;
+  box-shadow:0 6px 18px #16b9aa40,0 0 0 1px #75f3df20,inset 0 1px #ffffff55;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+  animation:home-lessons-cta-pulse 3.2s ease-in-out infinite;
+}
+.home-lessons-launch-card .home-lessons-link:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-65%;
+  left:-42%;
+  width:34%;
+  height:230%;
+  transform:rotate(22deg);
+  background:linear-gradient(90deg,transparent,#ffffff72,transparent);
+  animation:home-lessons-cta-shine 4.6s ease-in-out infinite;
+  pointer-events:none;
+}
+.home-lessons-launch-card .home-lessons-link:hover{
+  transform:translateY(-2px);
+  filter:saturate(1.12) brightness(1.06);
+  box-shadow:0 10px 24px #16b9aa55,0 0 0 3px #55dfd22a,inset 0 1px #ffffff70;
+}
+.home-lessons-launch-card .home-lessons-link:active{
+  transform:translateY(1px) scale(.985);
+  box-shadow:0 3px 9px #16b9aa38,inset 0 2px 5px #075d6240;
+}
+body.light .home-lessons-launch-card .home-lessons-link{
+  border-color:#168f88;
+  background:linear-gradient(110deg,#168f88 0%,#20a99c 52%,#279db4 100%);
+  color:#fff;
+  text-shadow:0 1px 1px #064b4b55;
+  box-shadow:0 6px 17px #168f8835,0 0 0 1px #168f8815,inset 0 1px #ffffff55;
+}
+body.light .home-lessons-launch-card .home-lessons-link:hover{
+  box-shadow:0 10px 23px #168f8845,0 0 0 3px #168f8820,inset 0 1px #ffffff70;
+}
+@keyframes home-lessons-cta-pulse{
+  0%,100%{box-shadow:0 6px 18px #16b9aa35,0 0 0 1px #75f3df18,inset 0 1px #ffffff55}
+  50%{box-shadow:0 8px 22px #16b9aa58,0 0 0 4px #75f3df18,inset 0 1px #ffffff70}
+}
+@keyframes home-lessons-cta-shine{
+  0%,58%{left:-42%;opacity:0}
+  66%{opacity:1}
+  86%,100%{left:125%;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-lessons-launch-card .home-lessons-link,
+  .home-lessons-launch-card .home-lessons-link:before{animation:none;transition:none}
+}
