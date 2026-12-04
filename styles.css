@@ -2375,3 +2375,17 @@ body.light-theme .practical-home-v3 .practical-hero-premium:after,
 html.light .practical-home-v3 .practical-hero-premium:after{
   border-color:#438d8730;box-shadow:0 0 0 22px #438d870b,0 0 0 48px #438d8708
 }
+
+
+/* Pratik Bilgiler: sadeleştirilmiş üst kart ve geniş arama alanı */
+.practical-home-v3 .practical-hero-premium{padding-top:15px;padding-bottom:14px}
+.practical-home-v3 .practical-hero-premium h1{margin-top:0}
+.practical-home-v3 .practical-search-hero{
+  display:flex;width:100%;min-width:0;box-sizing:border-box;
+  min-height:50px;padding:0 15px;gap:11px
+}
+.practical-home-v3 .practical-search-hero>span{flex:0 0 auto}
+.practical-home-v3 .practical-search-hero input{
+  display:block;flex:1 1 0;width:0;min-width:0;max-width:none;
+  box-sizing:border-box;padding:10px 0;font-size:12px;line-height:1.4
+}
