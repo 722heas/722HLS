@@ -2662,3 +2662,10 @@ body.light .practical-detail-v2 .practical-abbr-row{background:#fff;border-color
  .practical-detail-v2 .practical-abbr-row{grid-template-columns:82px minmax(0,1fr);gap:7px;padding:7px}
  .practical-detail-v2 .practical-abbr-group h2 small{font-size:7px}
 }
+
+/* Session score assessment */
+.result-rating{width:max-content;max-width:100%;margin:14px auto 18px;padding:9px 16px;border-radius:999px;font:800 12px Manrope, sans-serif;letter-spacing:.45px;text-align:center}
+.result-rating.success{color:#087b55;background:#dff7eb;border:1px solid #a8e8c9}
+.result-rating.developing{color:#9a6410;background:#fff2d8;border:1px solid #f0d59b}
+body:not(.light) .result-rating.success{color:#8be8bd;background:#103d32;border-color:#236b54}
+body:not(.light) .result-rating.developing{color:#ffd58a;background:#46351c;border-color:#795a2b}
