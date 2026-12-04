@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f5f8"><meta name="description" content="Havacılık Güvenliği soru çözme uygulaması">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=162"><title>HGSS | Havacılık Güvenliği Soru Çözme</title>
+</head>
+<body>
+<script>try{document.body.classList.toggle('light',localStorage.getItem('hg-theme')!=='dark')}catch{document.body.classList.add('light')}</script>
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="#" aria-label="HGSS ana sayfa"><span class="brand-mark">✈</span><span><b>HG 722</b><small>Havacılık güvenliği soru havuzu</small></span></a>
+  <div class="topbar-actions"><button class="icon-btn menu-toggle" id="navMenuBtn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mainNav">☰</button><button class="icon-btn" id="themeBtn" aria-label="Açık temaya geç" title="Açık tema"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56m11.02 11.02 1.56 1.56M2 12h2.2m15.6 0H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg></button></div>
+</header>
+<main id="app" class="main"></main>
+<footer class="app-footer-v2" id="appFooter">
+  <p>Bu uygulama <a href="mailto:bymuratkilic@hotmail.com" aria-label="Murat KILIÇ adresine e-posta gönder">Murat KILIÇ</a> tarafından hazırlanıp ve geliştirilmiştir. Hata tespit ettiğinizde ve önerileriniz varsa kendisi ile iletişime geçebilirsiniz.</p>
+  <p class="app-footer-device">iPhone ve iPad için lütfen <strong>Chrome tarayıcısından</strong> açınız.</p>
+  <p class="app-footer-status">Bu uygulama şuan <strong>test ve geliştirme aşamasındadır.</strong></p>
+</footer>
+<nav class="bottom-nav" id="mainNav" aria-label="Ana gezinme"><div class="nav-group"><div class="nav-group-label">ANA MERKEZ</div><button class="nav-item active" data-page="home"><span>⌂</span><small>Anasayfa</small></button><button class="nav-item" data-page="stats"><span>▥</span><small>İstatistikler</small></button></div><div class="nav-group"><div class="nav-group-label">SORU ÇÖZME</div><button class="nav-item" data-page="training"><span>✈</span><small>Soru Çözme Merkezi</small></button></div><div class="nav-group"><div class="nav-group-label">ÇALIŞMA ARAÇLARI</div><button class="nav-item" data-page="review"><span>✧</span><small>Tekrar Kartları</small></button><button class="nav-item" data-page="marked"><span>☆</span><small>İşaretlenenler</small></button><button class="nav-item" data-page="practical"><span>✦</span><small>Pratik Bilgiler</small></button><button class="nav-item" data-page="lessons"><span>▤</span><small>Ders Notları</small></button></div><div class="nav-group"><div class="nav-group-label">YÖNETİM</div><button class="nav-item" data-page="admin"><span>⚙</span><small>Yönetim</small></button></div></nav>
+</div>
+<script src="questions.js?v=27"></script><script src="local-db.js?v=26"></script><script src="content-bootstrap.js?v=3"></script>
+</body></html>
