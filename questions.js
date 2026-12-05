@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 69,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Aşağıdakilerden hangisi gözetim ve devriyelerin etkisini artıran unsurlardan biridir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Terminal genişliği"
+      },
+      {
+        "key": "B",
+        "text": "Bilet kontrolü"
+      },
+      {
+        "key": "C",
+        "text": "Öngörülemezlik"
+      },
+      {
+        "key": "D",
+        "text": "Yoğunluk azaltma"
+      },
+      {
+        "key": "E",
+        "text": "Yolcu Profili"
+      }
+    ],
+    "answer": "D",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 68,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Yalnızca tek bir kişiye ait olduğu ve eşsiz olarak değerlendirilen özellikler olarak parmak izi, yüz hatları ve iris yapısı kullanılabilir veriler olarak tanımlanan giriş kontrol yöntemi aşağıdakilerden hangisidir?",
