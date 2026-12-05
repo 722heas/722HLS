@@ -18,7 +18,7 @@ const defaultContentSnapshot={bank:JSON.parse(JSON.stringify(window.__HGSS_BUNDL
 async function saveContentOverrides(){if(!window.__HGSS_CONTENT_SYNC_READY__)throw new Error('GitHub içeriği doğrulanamadı. Sayfayı yenileyip tekrar deneyin.');const payload={action:'save',bank:JSON.parse(JSON.stringify(bank)),notes:JSON.parse(JSON.stringify(examNotesData)),lessons:JSON.parse(JSON.stringify(lessonSources))};let token=await getSupabaseAccessToken();let r=await fetch(SUPABASE_URL+'/functions/v1/content-sync',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'});if(r.status===401){token=await getSupabaseAccessToken(true);r=await fetch(SUPABASE_URL+'/functions/v1/content-sync',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'})}let d={};try{d=await r.json()}catch{}if(!r.ok||!d.ok)throw new Error(d.error||'GitHub kaydı tamamlanamadı. HTTP '+r.status);try{localStorage.setItem('hg-admin-last-sync',new Date().toISOString())}catch{}return d}
 
 function resetContentOverrides(){bank.splice(0,bank.length,...JSON.parse(JSON.stringify(defaultContentSnapshot.bank)))}
-let state={page:'home',mode:'learn',list:bank.map(q=>q.id),index:0,selected:null,checked:false,answers:{},learningCorrectCount:0,runAnswers:{},runTimes:{},reviewCards:{},reviewDismissed:{},topicStats:{},reviewIndex:0,reviewTotal:0,reviewFlipped:false,markedIndex:0,markedFlipped:false,markedQuestions:{},markedPool:{},visited:{},navPage:0,markedPage:1,markedSearch:'',markedCategory:'Tümü',dailyRun:false,filter:'Tümü',started:false,questionStartedAt:0,optionSeed:1};
+let state={page:window.__HGSS_MAINTENANCE_ADMIN_LOGIN__?'admin':'home',mode:'learn',list:bank.map(q=>q.id),index:0,selected:null,checked:false,answers:{},learningCorrectCount:0,runAnswers:{},runTimes:{},reviewCards:{},reviewDismissed:{},topicStats:{},reviewIndex:0,reviewTotal:0,reviewFlipped:false,markedIndex:0,markedFlipped:false,markedQuestions:{},markedPool:{},visited:{},navPage:0,markedPage:1,markedSearch:'',markedCategory:'Tümü',dailyRun:false,filter:'Tümü',started:false,questionStartedAt:0,optionSeed:1};
 const $=s=>document.querySelector(s);
 function recordTopicResult(q,correct){const key=String(q.id),v=state.topicStats[key]||{correct:0,wrong:0,attempts:0};v.attempts++;if(correct)v.correct++;else v.wrong++;v.lastAt=Date.now();state.topicStats[key]=v}
 function topicMapData(){const ids=bank.map(q=>q.id),g={name:'Tüm sorular',ids,correct:0,wrong:0,attempts:0};ids.forEach(id=>{const v=state.topicStats[String(id)]||{};g.correct+=v.correct||0;g.wrong+=v.wrong||0;g.attempts+=v.attempts||0});return [{...g,total:ids.length,rate:g.attempts?Math.round(g.correct/g.attempts*100):0,coverage:ids.filter(id=>(state.topicStats[String(id)]?.attempts||0)>0).length}]}
@@ -68,7 +68,7 @@ function showAdminLogin(){
 function go(page){if(page==='admin'&&!adminUnlocked){state.page='admin';history.pushState({page:'admin'},'','#admin/home');showAdminLogin();return}if(state.started&&state.page==='practice'&&page!=='practice')persist(true);if(page==='review'){state.reviewIndex=0;state.reviewTotal=dueReviewCards().length;state.reviewFlipped=false}state.page=page;if(page==='admin'){adminContentTab='home';adminContentView='list';adminSelectedId=null;pushAdminRoute()}else{const target='#'+page;if(location.hash!==target){location.hash=page;return}}document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
 function current(){return bank.find(q=>q.id===state.list[state.index])}
 function displayOptions(q){let items=q.options.slice(),h=2166136261;for(const ch of String(state.optionSeed||1)+':'+String(q.id)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}let seed=h>>>0;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};for(let i=items.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items.map((o,i)=>({...o,label:String.fromCharCode(65+i)}))}
-function render(){if(state.page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.page==='home')home();else if(state.page==='stats')stats();else if(state.page==='training')training();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='practical')practicalPage();else if(state.page==='lessons')lessonsPage();else if(state.page==='admin')adminPanel();else home()}
+function render(){if(window.__HGSS_MAINTENANCE_ACTIVE__&&!adminUnlocked){if(state.page==='admin')showAdminLogin();else if(window.__HGSS_RENDER_MAINTENANCE__)window.__HGSS_RENDER_MAINTENANCE__();return}if(state.page==='admin'&&!adminUnlocked){showAdminLogin();return}if(state.page==='home')home();else if(state.page==='stats')stats();else if(state.page==='training')training();else if(state.page==='practice')practice();else if(state.page==='result')result();else if(state.page==='review')review();else if(state.page==='marked')markedQuestionsPage();else if(state.page==='practical')practicalPage();else if(state.page==='lessons')lessonsPage();else if(state.page==='admin')adminPanel();else home()}
 
 
 
@@ -199,8 +199,8 @@ function showAdminUndoToast(){let old=document.getElementById('adminUndoToast');
 
 function adminRoute(){return 'admin/'+adminContentTab+(adminContentTab==='home'?'':'/'+adminContentView)+(adminContentView==='edit'&&adminSelectedId!==null?'/'+encodeURIComponent(String(adminSelectedId)):'')}
 function saveAdminSession(){try{const old=JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY)||'{}');if(adminUnlocked)localStorage.setItem(ADMIN_SESSION_KEY,JSON.stringify({...old,expiresAt:Date.now()+ADMIN_IDLE_MS,route:adminRoute(),tab:adminContentTab,view:adminContentView,selectedId:adminSelectedId,search:adminContentSearch,}))}catch{}}
-function startAdminSession(){adminUnlocked=true;saveAdminSession();armAdminIdleTimer()}
-function clearAdminSession(){adminUnlocked=false;supabaseSession=null;try{localStorage.removeItem(ADMIN_SESSION_KEY);sessionStorage.removeItem(SUPABASE_SESSION_KEY)}catch{}if(adminIdleTimer)clearTimeout(adminIdleTimer);adminIdleTimer=null}
+function startAdminSession(){adminUnlocked=true;window.__HGSS_ADMIN_ACTIVE__=true;saveAdminSession();armAdminIdleTimer()}
+function clearAdminSession(){adminUnlocked=false;window.__HGSS_ADMIN_ACTIVE__=false;supabaseSession=null;try{localStorage.removeItem(ADMIN_SESSION_KEY);sessionStorage.removeItem(SUPABASE_SESSION_KEY)}catch{}if(adminIdleTimer)clearTimeout(adminIdleTimer);adminIdleTimer=null}
 function armAdminIdleTimer(){if(adminIdleTimer)clearTimeout(adminIdleTimer);if(!adminUnlocked)return;adminIdleTimer=setTimeout(()=>{const session=readAdminSession();if(!session||session.expiresAt<=Date.now()){clearAdminSession();state.page='admin';history.replaceState({page:'admin'},'','#admin/login');showAdminLogin()}else armAdminIdleTimer()},Math.max(250,readAdminSession()?.expiresAt-Date.now()||0))}
 function readAdminSession(){try{const v=JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY)||'null');return v&&Number(v.expiresAt)>Date.now()?v:null}catch{return null}}
 function pushAdminRoute(){saveAdminSession();history.pushState({page:'admin',adminRoute:adminRoute()},'', '#'+adminRoute())}
@@ -338,6 +338,32 @@ async function adminVisitorsPanel(styles,top){
  refresh.onclick=load;visitorStatsRefreshTimer=setInterval(()=>{if(state.page==='admin'&&adminContentTab==='visitors')load()},60000);await load();
 }
 
+
+async function loadMaintenanceAdmin(){
+ const status=$('#maintenanceCurrentStatus'),enabled=$('#maintenanceEnabled'),title=$('#maintenanceTitle'),message=$('#maintenanceMessage'),save=$('#maintenanceSave'),info=$('#maintenanceSaveInfo');
+ if(!status||!enabled||!title||!message||!save||!info)return;
+ const endpoint=SUPABASE_URL+'/functions/v1/maintenance-control';
+ const showStatus=value=>{status.textContent=value?'BAKIM AÇIK':'SİTE AÇIK';status.style.background=value?'rgba(220,150,45,.16)':'rgba(45,187,131,.14)';status.style.color=value?'#d69a35':'#2dbb83'};
+ try{
+  const response=await fetch(endpoint,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY},cache:'no-store'});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Bakım durumu alınamadı.');
+  enabled.value=String(!!data.enabled);title.value=data.title||'Bakım ve güncelleme çalışması';message.value=data.message||'';showStatus(!!data.enabled);
+ }catch(error){status.textContent='DURUM ALINAMADI';info.textContent=error.message||'Bağlantıyı kontrol edin.';return}
+ save.onclick=async()=>{
+  const turnOn=enabled.value==='true';
+  if(turnOn&&!confirm('Bakım modunu etkinleştirmek istiyor musun? Ziyaretçiler uygulama yerine bakım ekranını görecek.'))return;
+  if(!turnOn&&!confirm('Bakım modunu kapatıp siteyi ziyaretçilere yeniden açmak istiyor musun?'))return;
+  save.disabled=true;save.textContent='Kaydediliyor…';info.textContent='';
+  try{
+   const token=await getSupabaseAccessToken();
+   const response=await fetch(endpoint,{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({enabled:turnOn,title:title.value,message:message.value}),cache:'no-store'});
+   const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'Ayar kaydedilemedi.');
+   showStatus(!!data.enabled);info.textContent=data.enabled?'Bakım modu etkinleştirildi. Ziyaretçiler bilgilendirme ekranını görecek.':'Bakım modu kapatıldı. Site ziyaretçilere açık.';info.style.color=data.enabled?'#d69a35':'#2dbb83';
+  }catch(error){info.textContent=error.message||'Kaydetme başarısız.';info.style.color='#e36b6b'}
+  finally{save.disabled=false;save.textContent='Bakım ayarlarını kaydet'}
+ };
+}
+
 function adminPanel(){
  const db=window.AeroGuardLocalDB;
  if(!db){app.innerHTML='<div class="panel"><h2>Yönetim verisi kullanılamıyor</h2><p class="muted">Yerel veri modülü yüklenemedi.</p></div>';return}
@@ -373,6 +399,11 @@ function adminPanel(){
    '<div class="adm-grid" style="margin-top:12px">'+
    '<div class="adm-card"><strong>GitHub içerik bağlantısı</strong><span class="adm-count" id="adminSyncStatus" style="font-size:18px">'+(window.__HGSS_CONTENT_SYNC_READY__?'Hazır':'Kontrol gerekli')+'</span><small id="adminSyncDetail">'+(window.__HGSS_CONTENT_SYNC_READY__?'Uzak içerik başarıyla yüklendi':'Uzak içerik doğrulanamadı')+'</small></div>'+
    '</div></section>'+
+   '<section class="panel" id="maintenanceAdminPanel"><div class="adm-list-head"><div><h2 class="adm-section-title">Bakım ve Güncelleme Modu</h2><span class="muted small">Ziyaretçilerin uygulamaya erişimini buradan yönet.</span></div><span class="admin-role" id="maintenanceCurrentStatus">Durum yükleniyor</span></div>'+
+   '<div style="display:grid;gap:12px;margin-top:14px"><label class="adm-field-label">Bakım modu<select class="adm-field" id="maintenanceEnabled"><option value="false">Kapalı · Site ziyaretçilere açık</option><option value="true">Açık · Ziyaretçiler bakım ekranını görür</option></select></label>'+
+   '<label class="adm-field-label">Ekran başlığı<input class="adm-field" id="maintenanceTitle" maxlength="100" value="Bakım ve güncelleme çalışması"></label>'+
+   '<label class="adm-field-label">Ziyaretçilere gösterilecek açıklama<textarea class="adm-field" id="maintenanceMessage" rows="4" maxlength="600">Daha iyi bir HG 722 deneyimi için çalışmalarımız devam ediyor. Uygulamamız kısa süreliğine hizmet dışıdır. Çalışmalar tamamlandığında yeniden erişime açılacaktır. Anlayışınız için teşekkür ederiz.</textarea></label>'+
+   '<button type="button" class="btn btn-primary" id="maintenanceSave">Bakım ayarlarını kaydet</button><p class="muted small" id="maintenanceSaveInfo" role="status" aria-live="polite">Bakım modu varsayılan olarak kapalıdır. Kaydettiğinde ayar tüm ziyaretçiler için geçerli olur.</p></div></section>'+
    '<section class="panel"><h2 class="adm-section-title">Yedekleme ve yayınlama</h2><p class="muted small">İçeriklerini cihazına indir veya tüm kullanıcılar için yayınlanmaya hazırla.</p><div class="adm-tools">'+
    '<button type="button" class="adm-tool" data-export="bank-json"><span class="adm-tool-icon">↓</span><span><b>Soru havuzu JSON</b><small>Soru verilerini indir</small></span></button>'+
    '<button type="button" class="adm-tool" data-export="bank-pdf"><span class="adm-tool-icon">▤</span><span><b>Soru havuzu PDF</b><small>Yazdır veya PDF kaydet</small></span></button>'+
@@ -387,6 +418,7 @@ function adminPanel(){
   const openReports=$('[data-open-reports]');if(openReports)openReports.onclick=()=>adminNavigate('reports','list',null);
    const openVisitors=$('[data-open-visitors]');if(openVisitors)openVisitors.onclick=()=>adminNavigate('visitors','list',null);
   const openLessons=$('[data-open-lessons]');if(openLessons)openLessons.onclick=()=>adminNavigate('lessons','list',null);
+  loadMaintenanceAdmin();
   const clearHistory=$('#adminClearHistory');if(clearHistory)clearHistory.onclick=()=>{if(!confirm('İşlem geçmişinin tamamı silinsin mi?'))return;localStorage.removeItem(ADMIN_HISTORY_KEY);adminPanel()};
  }else if(adminContentTab==='reports'){
   renderQuestionReports(styles,top);
@@ -740,7 +772,7 @@ const initialPage=initialRoute.split('/')[0];
 if(validPages.includes(initialPage))state.page=initialPage;
 if(state.page==='admin'){
  const adminSession=readAdminSession();
- if(adminSession&&supabaseSession?.refresh_token){adminUnlocked=true;getSupabaseAccessToken().catch(()=>{clearAdminSession();state.page='admin';showAdminLogin()});restoreAdminRoute(initialRoute.startsWith('admin/')?initialRoute:adminSession.route||'admin/home');armAdminIdleTimer()}
+ if(adminSession&&supabaseSession?.refresh_token){adminUnlocked=true;window.__HGSS_ADMIN_ACTIVE__=true;getSupabaseAccessToken().catch(()=>{clearAdminSession();state.page='admin';showAdminLogin()});restoreAdminRoute(initialRoute.startsWith('admin/')?initialRoute:adminSession.route||'admin/home');armAdminIdleTimer()}
  else{clearAdminSession();adminUnlocked=false;restoreAdminRoute('admin/home')}
 }
 if(state.page==='practice'&&savedSession&&Array.isArray(savedSession.list)&&savedSession.list.length){
@@ -749,7 +781,7 @@ if(state.page==='practice'&&savedSession&&Array.isArray(savedSession.list)&&save
  else state.page='home';
 }else if(state.page==='practice'){state.page='home'}
 if(!validPages.includes(location.hash.replace(/^#/,'' ).split('/')[0]))history.replaceState({page:state.page},'',`#${state.page}`);
-window.addEventListener('hashchange',()=>{const route=location.hash.replace(/^#/,''),page=route.split('/')[0];if(!validPages.includes(page))return;if(state.started&&state.page==='practice'&&page!=='practice')persist(true);if(page==='admin'){const session=readAdminSession();if(!session){clearAdminSession();adminUnlocked=false;state.page='admin';showAdminLogin();return}adminUnlocked=true;restoreAdminRoute(route);armAdminIdleTimer()}else if(state.page==='admin'&&page!=='admin'){/* Keep the short-lived session so Back can return without another login. */}state.page=page;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()});
+window.addEventListener('hashchange',()=>{const route=location.hash.replace(/^#/,''),page=route.split('/')[0];if(!validPages.includes(page))return;if(state.started&&state.page==='practice'&&page!=='practice')persist(true);if(page==='admin'){const session=readAdminSession();if(!session){clearAdminSession();adminUnlocked=false;state.page='admin';showAdminLogin();return}adminUnlocked=true;window.__HGSS_ADMIN_ACTIVE__=true;restoreAdminRoute(route);armAdminIdleTimer()}else if(state.page==='admin'&&page!=='admin'){/* Keep the short-lived session so Back can return without another login. */}state.page=page;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()});
 window.addEventListener('pagehide',()=>{try{sessionStorage.setItem('hg-scroll-'+state.page,String(window.scrollY))}catch{}});
 window.addEventListener('pageshow',()=>{try{const y=Number(sessionStorage.getItem('hg-scroll-'+state.page));if(Number.isFinite(y)&&y>0)window.scrollTo(0,y)}catch{}});
 document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===state.page));
