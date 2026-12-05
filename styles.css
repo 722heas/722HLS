@@ -2770,3 +2770,65 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
     margin-left:auto;
   }
 }
+
+/* HG 722 — geniş ekran masaüstü yerleşimi
+   Mobil/tablet düzenine dokunmadan masaüstünde kullanılabilir alanı değerlendir. */
+@media (min-width: 900px){
+  .app-shell{
+    width:min(1500px,calc(100% - 64px));
+    max-width:none;
+    padding-bottom:30px;
+  }
+  .topbar{
+    padding-inline:clamp(24px,3vw,48px);
+  }
+  .main{
+    padding:32px clamp(24px,3vw,48px) 44px;
+  }
+
+  /* Sayfa içindeki eski mobil odaklı maksimum genişlikleri kaldır. */
+  .lessons-page,
+  .practical-page-shell,
+  .practical-home-v2,
+  .practical-detail-v2,
+  .practical-home-v3{
+    width:100%;
+    max-width:none;
+  }
+
+  /* Açılır hamburger menüsü, genişletilen uygulama kapsayıcısının sağında hizalansın. */
+  .bottom-nav{
+    right:max(32px,calc((100vw - 1500px)/2 + 32px));
+    width:min(320px,calc(100vw - 64px));
+  }
+
+  /* Anasayfada eğitim kartları iki sütunda dengeli dağılsın. */
+  .main:has(.home-learning-launch-card){
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-content:start;
+    gap:16px;
+  }
+  .main:has(.home-learning-launch-card) > .home-learning-launch-card,
+  .main:has(.home-learning-launch-card) > .exam-info-card,
+  .main:has(.home-learning-launch-card) > .how-to-card{
+    grid-column:1 / -1;
+  }
+  .main:has(.home-learning-launch-card) > .home-lessons-launch-card,
+  .main:has(.home-learning-launch-card) > .home-practical-launch-card{
+    min-width:0;
+    margin:0;
+    height:100%;
+  }
+  .main:has(.home-learning-launch-card) > .exam-info-card,
+  .main:has(.home-learning-launch-card) > .how-to-card{
+    margin:0;
+    width:100%;
+  }
+}
+
+@media (min-width: 1500px){
+  .main{
+    padding-inline:48px;
+  }
+}
