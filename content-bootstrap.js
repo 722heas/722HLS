@@ -25,7 +25,7 @@ try{
   if(data.enabled){
    maintenanceActive=true;window.__HGSS_MAINTENANCE_ACTIVE__=true;window.__HGSS_MAINTENANCE_DATA__=data;
    const adminLogin=new URLSearchParams(location.search).get('admin')==='1';
-   if(!adminLogin){renderMaintenanceNotice(data);return}
+   if(!adminLogin){renderMaintenanceNotice(data);const monitor=setInterval(async()=>{try{const check=await fetch(maintenanceEndpoint,{headers:{apikey:K},cache:'no-store'});if(check.ok){const latest=await check.json();if(!latest.enabled){clearInterval(monitor);location.reload()}}}catch{}},30000);return}
    window.__HGSS_MAINTENANCE_ADMIN_LOGIN__=true;
   }
  }
