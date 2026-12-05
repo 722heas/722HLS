@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 70,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Aşağıdakilerden hangisi jel/jöle/macun kategorisinde yer almaktadır?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Deodarant"
+      },
+      {
+        "key": "B",
+        "text": "Bebek maması"
+      },
+      {
+        "key": "C",
+        "text": "Boya"
+      },
+      {
+        "key": "D",
+        "text": "Parfüm"
+      },
+      {
+        "key": "E",
+        "text": "Şampuan"
+      }
+    ],
+    "answer": "E",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 69,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Aşağıdakilerden hangisi gözetim ve devriyelerin etkisini artıran unsurlardan biridir?",
