@@ -22,7 +22,7 @@ window.QUESTION_BANK = [
       },
       {
         "key": "E",
-        "text": "X-Ray ekranında siyah olarak görünen opak maddeler, ışığı tamamen geçirmez ve arkalarında gölge oluştururlar"
+        "text": "X-Ray ekranında siyah olarak görünen opak maddeler, ışığı tamamen geçidikleri için arkalarında gölge oluşturmazlar."
       }
     ],
     "answer": "E",
