@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 75,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "\"Opak\" nesneler ile ilgili olarak aşağıdakilerden hangisi yanlıştır?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Opak/yoğun nesneler X-Ray ekranına genellikle siyah ve tonları olarak yansır"
+      },
+      {
+        "key": "B",
+        "text": "X-Ray cihazının görüntüleyemediği kurşun ve kristal içerisindeki maddeler için bagaj mutlaka açtırılarak elle aranmalıdır"
+      },
+      {
+        "key": "C",
+        "text": "Çok karmaşık veya çok yoğun metallerin bulunduğu paketlerin manuel kontrol edilmesi tavsiye edilir"
+      },
+      {
+        "key": "D",
+        "text": "Ulusal ve uluslararası kurallar çerçevesinde, opak madde içeren bagajların %100'nün açılması gerekmektedir"
+      },
+      {
+        "key": "E",
+        "text": "X-Ray ekranında siyah olarak görünen opak maddeler, ışığı tamamen geçirmez ve arkalarında gölge oluştururlar"
+      }
+    ],
+    "answer": "E",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 74,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Aşağıdakilerden hangisi fünyelerin patlayıcı sistemlerdeki temel işlevini en doğru şekilde ifade eder?",
