@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 65,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Aşağıdaki ICAO Ek'lerinden hangisi Uluslararası Sivil Havacılığın yasadışı müdahale eylemlerine karşı korunması hakkında uluslararası standartlar ve kurallara ilişkin düzenlemeleri içermektedir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "EK 17"
+      },
+      {
+        "key": "B",
+        "text": "EK 19"
+      },
+      {
+        "key": "C",
+        "text": "EK 18"
+      },
+      {
+        "key": "D",
+        "text": "EK 11"
+      },
+      {
+        "key": "E",
+        "text": "EK 13"
+      }
+    ],
+    "answer": "A",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 64,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "ECAC'ın havacılık güvenliğine ilişkin dokümanı aşağıdakilerden hangisidir?",
