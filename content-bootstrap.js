@@ -19,17 +19,18 @@ function renderMaintenanceNotice(data){
 window.__HGSS_RENDER_MAINTENANCE__=()=>renderMaintenanceNotice(window.__HGSS_MAINTENANCE_DATA__||{});
 let maintenanceActive=false;
 try{
- const response=await fetch(maintenanceEndpoint,{headers:{apikey:K},cache:'no-store'});
+ const maintenanceCheck=new AbortController(),maintenanceTimeout=setTimeout(()=>maintenanceCheck.abort(),5000);
+ let response;try{response=await fetch(maintenanceEndpoint,{headers:{apikey:K},cache:'no-store',signal:maintenanceCheck.signal})}finally{clearTimeout(maintenanceTimeout)}
  if(response.ok){
   const data=await response.json();
   if(data.enabled){
    maintenanceActive=true;window.__HGSS_MAINTENANCE_ACTIVE__=true;window.__HGSS_MAINTENANCE_DATA__=data;
    const adminLogin=new URLSearchParams(location.search).get('admin')==='1';
    if(!adminLogin){renderMaintenanceNotice(data);const monitor=setInterval(async()=>{try{const check=await fetch(maintenanceEndpoint,{headers:{apikey:K},cache:'no-store'});if(check.ok){const latest=await check.json();if(!latest.enabled){clearInterval(monitor);location.reload()}}}catch{}},30000);return}
-   window.__HGSS_MAINTENANCE_ADMIN_LOGIN__=true;
-  }
- }
-}catch(error){console.warn('Bakım durumu kontrol edilemedi; normal uygulama yüklemesi sürdürülecek.',error)}
+   window.__HGSS_MAINTENANCE_ADMIN_LOGIN__=true;document.body.classList.remove('maintenance-pending');
+  }else{document.body.classList.remove('maintenance-pending')}
+ }else{document.body.classList.remove('maintenance-pending')}
+}catch(error){document.body.classList.remove('maintenance-pending');console.warn('Bakım durumu kontrol edilemedi; normal uygulama yüklemesi sürdürülecek.',error)}
 const bundled=Array.isArray(window.QUESTION_BANK)?JSON.parse(JSON.stringify(window.QUESTION_BANK)):[];
 window.__HGSS_BUNDLED_BANK__=bundled;
 window.QUESTION_BANK=bundled;
