@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 67,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Havalimanı giriş kartı sahibi hangi yükümlülüklere sahiptir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kartı görünür şekilde takmalıdır"
+      },
+      {
+        "key": "B",
+        "text": "Kartı her zaman yanında taşımalıdır"
+      },
+      {
+        "key": "C",
+        "text": "Kartı başkasına devretmemelidir"
+      },
+      {
+        "key": "D",
+        "text": "Hepsi"
+      },
+      {
+        "key": "E",
+        "text": "Güvenlik kurallarına uymalıdır"
+      }
+    ],
+    "answer": "D",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 66,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Aşağıdakilerden hangisi ULUSLARARASI SİVİL HAVACILIK ÖRGÜTÜ (ICAO)'nun görevlerinden değildir?",
