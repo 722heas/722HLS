@@ -199,8 +199,8 @@ function showAdminUndoToast(){let old=document.getElementById('adminUndoToast');
 
 function adminRoute(){return 'admin/'+adminContentTab+(adminContentTab==='home'?'':'/'+adminContentView)+(adminContentView==='edit'&&adminSelectedId!==null?'/'+encodeURIComponent(String(adminSelectedId)):'')}
 function saveAdminSession(){try{const old=JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY)||'{}');if(adminUnlocked)localStorage.setItem(ADMIN_SESSION_KEY,JSON.stringify({...old,expiresAt:Date.now()+ADMIN_IDLE_MS,route:adminRoute(),tab:adminContentTab,view:adminContentView,selectedId:adminSelectedId,search:adminContentSearch,}))}catch{}}
-function startAdminSession(){adminUnlocked=true;saveAdminSession();armAdminIdleTimer()}
-function clearAdminSession(){adminUnlocked=false;supabaseSession=null;try{localStorage.removeItem(ADMIN_SESSION_KEY);sessionStorage.removeItem(SUPABASE_SESSION_KEY)}catch{}if(adminIdleTimer)clearTimeout(adminIdleTimer);adminIdleTimer=null}
+function startAdminSession(){adminUnlocked=true;window.__HGSS_ADMIN_ACTIVE__=true;saveAdminSession();armAdminIdleTimer()}
+function clearAdminSession(){adminUnlocked=false;window.__HGSS_ADMIN_ACTIVE__=false;supabaseSession=null;try{localStorage.removeItem(ADMIN_SESSION_KEY);sessionStorage.removeItem(SUPABASE_SESSION_KEY)}catch{}if(adminIdleTimer)clearTimeout(adminIdleTimer);adminIdleTimer=null}
 function armAdminIdleTimer(){if(adminIdleTimer)clearTimeout(adminIdleTimer);if(!adminUnlocked)return;adminIdleTimer=setTimeout(()=>{const session=readAdminSession();if(!session||session.expiresAt<=Date.now()){clearAdminSession();state.page='admin';history.replaceState({page:'admin'},'','#admin/login');showAdminLogin()}else armAdminIdleTimer()},Math.max(250,readAdminSession()?.expiresAt-Date.now()||0))}
 function readAdminSession(){try{const v=JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY)||'null');return v&&Number(v.expiresAt)>Date.now()?v:null}catch{return null}}
 function pushAdminRoute(){saveAdminSession();history.pushState({page:'admin',adminRoute:adminRoute()},'', '#'+adminRoute())}
@@ -772,7 +772,7 @@ const initialPage=initialRoute.split('/')[0];
 if(validPages.includes(initialPage))state.page=initialPage;
 if(state.page==='admin'){
  const adminSession=readAdminSession();
- if(adminSession&&supabaseSession?.refresh_token){adminUnlocked=true;getSupabaseAccessToken().catch(()=>{clearAdminSession();state.page='admin';showAdminLogin()});restoreAdminRoute(initialRoute.startsWith('admin/')?initialRoute:adminSession.route||'admin/home');armAdminIdleTimer()}
+ if(adminSession&&supabaseSession?.refresh_token){adminUnlocked=true;window.__HGSS_ADMIN_ACTIVE__=true;getSupabaseAccessToken().catch(()=>{clearAdminSession();state.page='admin';showAdminLogin()});restoreAdminRoute(initialRoute.startsWith('admin/')?initialRoute:adminSession.route||'admin/home');armAdminIdleTimer()}
  else{clearAdminSession();adminUnlocked=false;restoreAdminRoute('admin/home')}
 }
 if(state.page==='practice'&&savedSession&&Array.isArray(savedSession.list)&&savedSession.list.length){
@@ -781,7 +781,7 @@ if(state.page==='practice'&&savedSession&&Array.isArray(savedSession.list)&&save
  else state.page='home';
 }else if(state.page==='practice'){state.page='home'}
 if(!validPages.includes(location.hash.replace(/^#/,'' ).split('/')[0]))history.replaceState({page:state.page},'',`#${state.page}`);
-window.addEventListener('hashchange',()=>{const route=location.hash.replace(/^#/,''),page=route.split('/')[0];if(!validPages.includes(page))return;if(state.started&&state.page==='practice'&&page!=='practice')persist(true);if(page==='admin'){const session=readAdminSession();if(!session){clearAdminSession();adminUnlocked=false;state.page='admin';showAdminLogin();return}adminUnlocked=true;restoreAdminRoute(route);armAdminIdleTimer()}else if(state.page==='admin'&&page!=='admin'){/* Keep the short-lived session so Back can return without another login. */}state.page=page;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()});
+window.addEventListener('hashchange',()=>{const route=location.hash.replace(/^#/,''),page=route.split('/')[0];if(!validPages.includes(page))return;if(state.started&&state.page==='practice'&&page!=='practice')persist(true);if(page==='admin'){const session=readAdminSession();if(!session){clearAdminSession();adminUnlocked=false;state.page='admin';showAdminLogin();return}adminUnlocked=true;window.__HGSS_ADMIN_ACTIVE__=true;restoreAdminRoute(route);armAdminIdleTimer()}else if(state.page==='admin'&&page!=='admin'){/* Keep the short-lived session so Back can return without another login. */}state.page=page;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()});
 window.addEventListener('pagehide',()=>{try{sessionStorage.setItem('hg-scroll-'+state.page,String(window.scrollY))}catch{}});
 window.addEventListener('pageshow',()=>{try{const y=Number(sessionStorage.getItem('hg-scroll-'+state.page));if(Number.isFinite(y)&&y>0)window.scrollTo(0,y)}catch{}});
 document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===state.page));
