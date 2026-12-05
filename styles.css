@@ -2832,3 +2832,13 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
     padding-inline:48px;
   }
 }
+
+
+/* Masaüstü: anasayfa Pratik Bilgiler başlığını tek satırda tut. */
+@media (min-width: 900px){
+  .home-practical-launch-card .learning-launch-copy h2{
+    white-space:nowrap;
+    font-size:clamp(24px,2.15vw,32px);
+    letter-spacing:-1.25px;
+  }
+}
