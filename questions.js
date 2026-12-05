@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 74,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Aşağıdakilerden hangisi fünyelerin patlayıcı sistemlerdeki temel işlevini en doğru şekilde ifade eder?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Patlayıcıyı kontrollü şekilde başlatmak"
+      },
+      {
+        "key": "B",
+        "text": "Patlama şiddetini artırmak"
+      },
+      {
+        "key": "C",
+        "text": "Patlayıcıyı etkisiz hâle getirmek"
+      },
+      {
+        "key": "D",
+        "text": "Patlamanın yönünü belirlemek"
+      },
+      {
+        "key": "E",
+        "text": "Ana patlayıcıyı depolamak"
+      }
+    ],
+    "answer": "A",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 73,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "3 boyutlu bagaj tarama cihazlarını geleneksel 2 boyutlu cihazlardan ayıran ve operatörlere yorumlama kolaylığı sağlayan en temel özellik aşağıdakilerden hangisidir?",
