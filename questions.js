@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 68,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Yalnızca tek bir kişiye ait olduğu ve eşsiz olarak değerlendirilen özellikler olarak parmak izi, yüz hatları ve iris yapısı kullanılabilir veriler olarak tanımlanan giriş kontrol yöntemi aşağıdakilerden hangisidir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Karma Kontrol"
+      },
+      {
+        "key": "B",
+        "text": "Biyometrik Kontrol"
+      },
+      {
+        "key": "C",
+        "text": "Fiziki Kontrol"
+      },
+      {
+        "key": "D",
+        "text": "Elektronik Kontrol"
+      },
+      {
+        "key": "E",
+        "text": "Görsel Kontrol"
+      }
+    ],
+    "answer": "B",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 67,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Havalimanı giriş kartı sahibi hangi yükümlülüklere sahiptir?",
