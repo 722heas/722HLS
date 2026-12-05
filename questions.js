@@ -54,7 +54,7 @@ window.QUESTION_BANK = [
         "text": "Yolcu Profili"
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
   },
   {
