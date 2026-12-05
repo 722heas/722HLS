@@ -2751,3 +2751,22 @@ body:not(.light) .session-score-status{color:#f2c16b;background:#d99b251c;border
 .session-score-status.is-success{color:#15945d;background:#19a56718;border-color:#19a56755}
 body:not(.light) .session-score-status.is-fail{color:#ff7777;background:#e0444422;border-color:#e0444466}
 body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a56722;border-color:#19a56766}
+
+
+/* Ana sayfa Pratik Bilgiler görseli: masaüstünde sağ kenara sabitle. */
+@media(min-width:600px){
+  .home-practical-launch-card .learning-launch-art{
+    justify-self:end;
+    align-self:center;
+    width:100%;
+    max-width:145px;
+    margin-right:0;
+    transform:none;
+  }
+  .home-practical-launch-card .learning-launch-art svg{
+    display:block;
+    width:100%;
+    max-width:145px;
+    margin-left:auto;
+  }
+}
