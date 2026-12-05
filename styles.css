@@ -2942,3 +2942,5 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
 @media(max-width:480px){.maintenance-screen{padding:20px 15px}.maintenance-card{border-radius:22px;padding:27px 21px}.maintenance-brand{margin-bottom:27px}.maintenance-message{font-size:14px}}
 
 .maintenance-pending .app-shell{visibility:hidden}
+
+.adm-field-label{display:grid;gap:7px;color:var(--muted);font-size:13px;font-weight:700}
