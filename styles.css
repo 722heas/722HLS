@@ -2900,3 +2900,11 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
     line-height:1.75 !important;
   }
 }
+
+/* HG 722 — mobilde cevap seçeneklerinin okunabilirliğini bir kademe artır. */
+@media (max-width: 599px){
+  .main .choice{
+    font-size:14px !important;
+    line-height:1.6 !important;
+  }
+}
