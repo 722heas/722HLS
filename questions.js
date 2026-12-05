@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 66,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Aşağıdakilerden hangisi ULUSLARARASI SİVİL HAVACILIK ÖRGÜTÜ (ICAO)'nun görevlerinden değildir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Yolcu bagajı, bilet ve yolcu haklarının korunmasını sağlamak"
+      },
+      {
+        "key": "B",
+        "text": "Uçuş ve havaalanı güvenliğinin sağlanmasına destek olmak,"
+      },
+      {
+        "key": "C",
+        "text": "Sivil havacılığın uluslararası bağlamda ve küresel ölçekte güvenli ve düzenli gelişimini sağlamak,"
+      },
+      {
+        "key": "D",
+        "text": "Hava araçlarının barışsever amaçlar için yapım ve işletimlerini desteklemek,"
+      },
+      {
+        "key": "E",
+        "text": "Uçuş emniyetini geliştirmek,"
+      }
+    ],
+    "answer": "A",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 65,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Aşağıdaki ICAO Ek'lerinden hangisi Uluslararası Sivil Havacılığın yasadışı müdahale eylemlerine karşı korunması hakkında uluslararası standartlar ve kurallara ilişkin düzenlemeleri içermektedir?",
