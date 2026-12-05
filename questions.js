@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 72,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Işığın içinden geçebildiği cam, su ve hava gibi maddelere verilen teknik ad aşağıdakilerden hangisidir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Opak madde"
+      },
+      {
+        "key": "B",
+        "text": "İnorganik madde"
+      },
+      {
+        "key": "C",
+        "text": "Yoğun madde"
+      },
+      {
+        "key": "D",
+        "text": "Yarı saydam madde"
+      },
+      {
+        "key": "E",
+        "text": "Saydam madde"
+      }
+    ],
+    "answer": "E",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 71,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Hangi durumda 100 ml'den büyük sıvıların el bagajında taşınmasına izin verilir?",
