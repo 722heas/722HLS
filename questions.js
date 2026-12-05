@@ -1,5 +1,63 @@
 window.QUESTION_BANK = [
   {
+    "id": 64,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "ECAC'ın havacılık güvenliğine ilişkin dokümanı aşağıdakilerden hangisidir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Doc. 40 Kısım II"
+      },
+      {
+        "key": "B",
+        "text": "Doc. 30 Kısım I"
+      },
+      {
+        "key": "C",
+        "text": "Doc. 20 Kısım I"
+      },
+      {
+        "key": "D",
+        "text": "Doc. 30 Kısım II"
+      },
+      {
+        "key": "E",
+        "text": "Doc. 40 Kısım I"
+      }
+    ],
+    "answer": "D",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
+    "id": 63,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "",
+    "options": [
+      {
+        "key": "A",
+        "text": ""
+      },
+      {
+        "key": "B",
+        "text": ""
+      },
+      {
+        "key": "C",
+        "text": ""
+      },
+      {
+        "key": "D",
+        "text": ""
+      },
+      {
+        "key": "E",
+        "text": ""
+      }
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
     "id": 62,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Kontrol noktalarında, operasyon saatleri dışında veya kontrol noktasının kapalı olduğu zaman dilimlerinde, uygulanması gereken yapısal tedbir nedir?",
