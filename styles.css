@@ -2908,3 +2908,12 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
     line-height:1.6 !important;
   }
 }
+
+/* HG 722 — tablette cevap seçeneklerinin okunabilirliğini artır. */
+@media (min-width: 600px) and (max-width: 899px){
+  .main .choice,
+  .main .question-workspace .choice{
+    font-size:14px !important;
+    line-height:1.6 !important;
+  }
+}
