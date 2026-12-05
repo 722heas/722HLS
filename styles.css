@@ -2940,3 +2940,5 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
 .maintenance-footer{margin-top:27px;color:#879bad;font-size:11px;line-height:1.8}.maintenance-footer b{color:#b7c7d5}
 .maintenance-admin-link{display:inline-block;margin-top:26px;color:#8ea5ba;font-size:11px;text-decoration:none;opacity:.65}.maintenance-admin-link:hover{opacity:1;text-decoration:underline}
 @media(max-width:480px){.maintenance-screen{padding:20px 15px}.maintenance-card{border-radius:22px;padding:27px 21px}.maintenance-brand{margin-bottom:27px}.maintenance-message{font-size:14px}}
+
+.maintenance-pending .app-shell{visibility:hidden}
