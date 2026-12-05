@@ -2917,3 +2917,26 @@ body:not(.light) .session-score-status.is-success{color:#50d99a;background:#19a5
     line-height:1.6 !important;
   }
 }
+
+
+/* HG 722 — visitor maintenance screen */
+.maintenance-active{min-height:100%;background:#0b1726!important;color:#edf4fb!important}
+.maintenance-screen{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;display:grid;place-items:center;padding:28px 18px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 12%,rgba(55,113,150,.22),transparent 48%),linear-gradient(145deg,#0b1726 0%,#10243a 55%,#0b1726 100%);font-family:inherit;color:#edf4fb}
+.maintenance-orbit{position:absolute;z-index:-1;border:1px solid rgba(139,181,210,.10);border-radius:50%;pointer-events:none}
+.maintenance-orbit-one{width:min(90vw,760px);aspect-ratio:1;top:-42%;right:-25%}
+.maintenance-orbit-two{width:min(72vw,580px);aspect-ratio:1;bottom:-48%;left:-24%}
+.maintenance-card{width:min(100%,540px);box-sizing:border-box;padding:clamp(25px,6vw,48px);border:1px solid rgba(175,204,226,.17);border-radius:26px;background:rgba(17,35,54,.82);box-shadow:0 28px 90px rgba(0,0,0,.28);backdrop-filter:blur(16px);text-align:center}
+.maintenance-brand{display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:32px;text-align:left}
+.maintenance-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#e5b65e,#bb8432);color:#172638;font-size:22px;box-shadow:0 7px 22px rgba(208,157,72,.2)}
+.maintenance-brand b,.maintenance-brand small{display:block}.maintenance-brand b{font-size:17px;letter-spacing:.08em}.maintenance-brand small{margin-top:3px;color:#9db0c2;font-size:11px}
+.maintenance-symbol{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 22px;border-radius:24px;background:rgba(218,168,82,.12);color:#e0b35e}
+.maintenance-symbol svg{width:48px;height:48px}
+.maintenance-eyebrow{color:#d9ad5e;font-size:10px;font-weight:800;letter-spacing:.17em}
+.maintenance-card h1{margin:12px 0 12px;font-size:clamp(25px,5vw,34px);line-height:1.2;letter-spacing:-.035em;color:#f4f7fb}
+.maintenance-message{max-width:410px;margin:0 auto;color:#b9c8d6;font-size:15px;line-height:1.8;white-space:pre-wrap}
+.maintenance-divider{height:1px;margin:26px 0 18px;background:linear-gradient(90deg,transparent,rgba(185,205,222,.2),transparent)}
+.maintenance-note{display:flex;align-items:center;justify-content:center;gap:9px;color:#dce5ed;font-size:12px;line-height:1.6}
+.maintenance-pulse{width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:#d9ad5e;box-shadow:0 0 0 5px rgba(217,173,94,.12)}
+.maintenance-footer{margin-top:27px;color:#879bad;font-size:11px;line-height:1.8}.maintenance-footer b{color:#b7c7d5}
+.maintenance-admin-link{display:inline-block;margin-top:26px;color:#8ea5ba;font-size:11px;text-decoration:none;opacity:.65}.maintenance-admin-link:hover{opacity:1;text-decoration:underline}
+@media(max-width:480px){.maintenance-screen{padding:20px 15px}.maintenance-card{border-radius:22px;padding:27px 21px}.maintenance-brand{margin-bottom:27px}.maintenance-message{font-size:14px}}
