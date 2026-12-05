@@ -63,3 +63,5 @@ revoke all on function public.consume_visitor_rate_limit(text, timestamptz, inte
   from public, anon, authenticated;
 grant execute on function public.consume_visitor_rate_limit(text, timestamptz, integer)
   to service_role;
+
+notify pgrst, 'reload schema';
