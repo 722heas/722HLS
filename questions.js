@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 73,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "3 boyutlu bagaj tarama cihazlarını geleneksel 2 boyutlu cihazlardan ayıran ve operatörlere yorumlama kolaylığı sağlayan en temel özellik aşağıdakilerden hangisidir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Nesnelerin şekil ve konumunu farklı açılardan döndürerek inceleme imkanı sunması"
+      },
+      {
+        "key": "B",
+        "text": "Yolcu kimlik bilgilerini bagajla eşleştirmesi"
+      },
+      {
+        "key": "C",
+        "text": "Sadece siyah-beyaz yüksek çözünürlüklü görüntü sunması"
+      },
+      {
+        "key": "D",
+        "text": "Bagajın ağırlığını otomatik olarak ölçmesi"
+      },
+      {
+        "key": "E",
+        "text": "Bagaj içindeki nesneleri sadece üstten görünümle kısıtlaması"
+      }
+    ],
+    "answer": "A",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 72,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Işığın içinden geçebildiği cam, su ve hava gibi maddelere verilen teknik ad aşağıdakilerden hangisidir?",
