@@ -1,5 +1,34 @@
 window.QUESTION_BANK = [
   {
+    "id": 71,
+    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
+    "question": "Hangi durumda 100 ml'den büyük sıvıların el bagajında taşınmasına izin verilir?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Havalimanı görevlileri izin verirse"
+      },
+      {
+        "key": "B",
+        "text": "Kabin ekipleri onaylarsa"
+      },
+      {
+        "key": "C",
+        "text": "Yolcu talep ederse"
+      },
+      {
+        "key": "D",
+        "text": "Bebek maması veya bebek beslenmesi amaçlıysa"
+      },
+      {
+        "key": "E",
+        "text": "Sadece yurtiçi uçuşlarda"
+      }
+    ],
+    "answer": "D",
+    "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
+  },
+  {
     "id": 70,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Aşağıdakilerden hangisi jel/jöle/macun kategorisinde yer almaktadır?",
