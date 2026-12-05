@@ -29,35 +29,6 @@ window.QUESTION_BANK = [
     "explanation": "Bu soru \"SHGM KDM\" Katalog bölümündeki  EBOOK sayfasından alınmıştır."
   },
   {
-    "id": 63,
-    "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
-    "question": "",
-    "options": [
-      {
-        "key": "A",
-        "text": ""
-      },
-      {
-        "key": "B",
-        "text": ""
-      },
-      {
-        "key": "C",
-        "text": ""
-      },
-      {
-        "key": "D",
-        "text": ""
-      },
-      {
-        "key": "E",
-        "text": ""
-      }
-    ],
-    "answer": "A",
-    "explanation": ""
-  },
-  {
     "id": 62,
     "category": "Havacılık Güvenliğinde Tarama Uygulamaları (U 01 E HG 722)",
     "question": "Kontrol noktalarında, operasyon saatleri dışında veya kontrol noktasının kapalı olduğu zaman dilimlerinde, uygulanması gereken yapısal tedbir nedir?",
